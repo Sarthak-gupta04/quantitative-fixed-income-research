@@ -1,0 +1,169 @@
+{
+ "meta": {
+  "generated_at_utc": "2026-12-07T13:55:58.960421+00:00",
+  "window": {
+   "start_date": "2004-03-01",
+   "end_date": "2026-12-04"
+  },
+  "configurations": [
+   "mom_40_vol_20",
+   "mom_40_vol_40",
+   "mom_60_vol_20",
+   "mom_60_vol_40",
+   "mom_90_vol_20",
+   "mom_90_vol_40"
+  ],
+  "baseline_configuration_id": "mom_60_vol_20",
+  "trials_assumption": "The six pre-specified configurations are treated as the number of trials. If more variants were explored informally, the true penalty is larger; dsr_by_trials shows how the result changes with the trial count.",
+  "references": [
+   "Bailey & L\u00f3pez de Prado (2012), The Sharpe Ratio Efficient Frontier \u2014 probabilistic Sharpe ratio.",
+   "Bailey & L\u00f3pez de Prado (2014), The Deflated Sharpe Ratio, Journal of Portfolio Management.",
+   "Bailey, Borwein, L\u00f3pez de Prado & Zhu (2017), The Probability of Backtest Overfitting, Journal of Computational Finance."
+  ],
+  "note": "Sharpe ratios are per-day in the formulas and annualised (\u00d7\u221a252) only for display. Kurtosis is non-excess."
+ },
+ "tbill_excess": {
+  "convention": "Daily returns in excess of 3-month T-bills (DTB3)",
+  "observations": 5729,
+  "baseline_sharpe_annualised": 0.171849295502238,
+  "sharpe_by_configuration_annualised": {
+   "mom_40_vol_20": 0.11940966331260068,
+   "mom_40_vol_40": 0.13746492437384406,
+   "mom_60_vol_20": 0.171849295502238,
+   "mom_60_vol_40": 0.1938585174399463,
+   "mom_90_vol_20": 0.10235628686139848,
+   "mom_90_vol_40": 0.117169284882185
+  },
+  "variance_of_trial_sharpes_daily": 4.986552538529481e-06,
+  "skewness": 0.22764220007079972,
+  "kurtosis": 10.107586804449273,
+  "psr_vs_zero": 0.7939526804115151,
+  "dsr_six_trials": 0.7258268110782486,
+  "expected_max_sharpe_six_trials_annualised": 0.04608831739766983,
+  "dsr_by_trials": [
+   {
+    "trials": 1,
+    "expected_max_sharpe_annualised": 0.0,
+    "dsr": 0.7939526804115151
+   },
+   {
+    "trials": 2,
+    "expected_max_sharpe_annualised": 0.018424657929572034,
+    "dsr": 0.7679995501913854
+   },
+   {
+    "trials": 6,
+    "expected_max_sharpe_annualised": 0.04608831739766983,
+    "dsr": 0.7258268110782486
+   },
+   {
+    "trials": 10,
+    "expected_max_sharpe_annualised": 0.05581748297160093,
+    "dsr": 0.7101434741129782
+   },
+   {
+    "trials": 20,
+    "expected_max_sharpe_annualised": 0.06737765029237587,
+    "dsr": 0.6909795506281059
+   },
+   {
+    "trials": 50,
+    "expected_max_sharpe_annualised": 0.08069201462150792,
+    "dsr": 0.6682482504620558
+   },
+   {
+    "trials": 100,
+    "expected_max_sharpe_annualised": 0.08970661519096419,
+    "dsr": 0.6524914836304052
+   },
+   {
+    "trials": 250,
+    "expected_max_sharpe_annualised": 0.10059199971170994,
+    "dsr": 0.6331098746226611
+   },
+   {
+    "trials": 1000,
+    "expected_max_sharpe_annualised": 0.11538986769102748,
+    "dsr": 0.6062171789868968
+   }
+  ],
+  "pbo": {
+   "pbo": 0.397979797979798,
+   "splits": 12870,
+   "blocks": 16,
+   "median_logit": 0.28768207245178085
+  }
+ },
+ "zero_risk_free": {
+  "convention": "Daily returns with a 0% risk-free rate (baseline convention)",
+  "observations": 5729,
+  "baseline_sharpe_annualised": 0.8805980040934882,
+  "sharpe_by_configuration_annualised": {
+   "mom_40_vol_20": 0.8327402535508165,
+   "mom_40_vol_40": 0.8520222563721546,
+   "mom_60_vol_20": 0.8805980040934882,
+   "mom_60_vol_40": 0.9044449324144949,
+   "mom_90_vol_20": 0.7955235801606168,
+   "mom_90_vol_40": 0.8111369966791894
+  },
+  "variance_of_trial_sharpes_daily": 6.8160176380663086e-06,
+  "skewness": 0.25218991703505256,
+  "kurtosis": 10.187574499973264,
+  "psr_vs_zero": 0.9999873976219029,
+  "dsr_six_trials": 0.9999617596666208,
+  "expected_max_sharpe_six_trials_annualised": 0.05388352590370435,
+  "dsr_by_trials": [
+   {
+    "trials": 1,
+    "expected_max_sharpe_annualised": 0.0,
+    "dsr": 0.9999873976219029
+   },
+   {
+    "trials": 2,
+    "expected_max_sharpe_annualised": 0.021540936811574304,
+    "dsr": 0.9999802086602869
+   },
+   {
+    "trials": 6,
+    "expected_max_sharpe_annualised": 0.05388352590370435,
+    "dsr": 0.9999617596666208
+   },
+   {
+    "trials": 10,
+    "expected_max_sharpe_annualised": 0.06525824676194185,
+    "dsr": 0.9999520523778129
+   },
+   {
+    "trials": 20,
+    "expected_max_sharpe_annualised": 0.07877365826862502,
+    "dsr": 0.9999374955113616
+   },
+   {
+    "trials": 50,
+    "expected_max_sharpe_annualised": 0.0943399652142636,
+    "dsr": 0.9999155907683084
+   },
+   {
+    "trials": 100,
+    "expected_max_sharpe_annualised": 0.10487926217111897,
+    "dsr": 0.9998968583670081
+   },
+   {
+    "trials": 250,
+    "expected_max_sharpe_annualised": 0.11760576059661888,
+    "dsr": 0.999869037327113
+   },
+   {
+    "trials": 1000,
+    "expected_max_sharpe_annualised": 0.13490648554396675,
+    "dsr": 0.9998198247937633
+   }
+  ],
+  "pbo": {
+   "pbo": 0.3083139083139083,
+   "splits": 12870,
+   "blocks": 16,
+   "median_logit": 0.28768207245178085
+  }
+ }
+}
