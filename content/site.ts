@@ -1,0 +1,282 @@
+// Website copy for the redesigned site.
+//
+// Rules (enforced by tests/test_site_content.py):
+//  * No hand-typed statistics. Every number is a placeholder {{path|format}}
+//    resolved by lib/content.ts against the published data files.
+//  * Every qualitative statement that depends on the data ("lost less than
+//    bonds", "beat AGG in the holdout") is listed in `claims` with a condition
+//    that the tests evaluate, so a data refresh cannot silently make it false.
+//  * `simple` is for readers with no finance background; `expert` is for
+//    practitioners. Both must be true; neither may overstate the evidence.
+//
+// Placeholder roots: s (metrics.series), years (calendar years by year),
+// crisis (episodes by id), rb (robustness), funds, summary (summary_stats),
+// meta, holdout (holdout periods), latest (latest signal), sens (sensitivity),
+// start_dollars, rebalances, beat_agg_years, years_count, corr.
+// Formats: pct0 pct1 pct2 (percent), spct1 (signed), apct1 (absolute value),
+// usd0 (dollars), num2, int, pp2 (percentage points), date, year.
+
+export type Copy = { simple: string; expert: string };
+
+export const person = {
+  name: "Sarthak Gupta",
+  degree: "BBA — Decision Science",
+  university: "CHRIST University, Bengaluru",
+  github: "https://github.com/Sarthak-gupta04",
+  linkedin: "https://www.linkedin.com/in/sarthak-gupta-10868624b",
+  repository: "https://github.com/Sarthak-gupta04/quantitative-fixed-income-research",
+  cv: null as string | null, // add a CV link when available
+  skills: ["Python", "pandas", "NumPy", "pytest", "TypeScript", "React", "Next.js", "Backtesting", "Risk metrics", "Statistical testing", "Data validation"],
+};
+
+export const hero = {
+  eyebrow: "Independent quantitative research",
+  headline: {
+    simple: "A simple rule that protected savings when bonds crashed.",
+    expert: "Trend and volatility rules on U.S. Treasuries, tested honestly.",
+  } satisfies Copy,
+  sub: {
+    simple: "I built and tested a rule that moves money between safer and riskier U.S. government bonds every month. In 2022, the worst year for U.S. bonds on record, it lost {{crisis.2022.returns.strategy|apct1}} while the bond market lost {{crisis.2022.returns.agg|apct1}}.",
+    expert: "Monthly {{meta.momentum_window_days|int}}-day momentum filter and inverse {{meta.volatility_window_days|int}}-day volatility sizing across SHY, IEF and TLT, {{meta.start_date|year}}–{{meta.end_date|year}}, net of costs, with a holdout, T-bill-adjusted Sharpe, Deflated Sharpe and CSCV overfitting tests.",
+  } satisfies Copy,
+  proof: [
+    { label: "Worst fall", value: "{{s.strategy.max_drawdown|pct1}}", context: "Bond market (AGG): {{s.agg.max_drawdown|pct1}}" },
+    { label: "2022", value: "{{crisis.2022.returns.strategy|spct1}}", context: "Bond market: {{crisis.2022.returns.agg|spct1}}" },
+    { label: "Years tested", value: "{{meta.start_date|year}}–{{meta.end_date|year}}", context: "{{rebalances|int}} monthly decisions" },
+  ],
+};
+
+export const chapters = {
+  bonds: {
+    title: "Bonds in 60 seconds",
+    steps: [
+      { simple: "A bond is a loan. You lend money to the U.S. government; it pays you interest and returns your money at the end.",
+        expert: "Treasuries are default-free nominal claims; returns come from coupon income and price changes driven by yields." },
+      { simple: "When interest rates rise, older bonds paying less interest become less attractive, so their price falls. Rates and bond prices move like a seesaw.",
+        expert: "Price sensitivity to a parallel yield shift is approximately −duration × Δy (first order; convexity ignored)." },
+      { simple: "The longer the loan, the bigger the swing. A 20-year bond moves far more than a 2-year bond when rates change.",
+        expert: "Effective durations: SHY {{funds.SHY.facts.effective_duration_years|num2}}y, IEF {{funds.IEF.facts.effective_duration_years|num2}}y, TLT {{funds.TLT.facts.effective_duration_years|num2}}y (iShares)." },
+      { simple: "This project chooses between three funds of government bonds: short (safest), medium, and long (most sensitive).",
+        expert: "Universe: SHY (1–3y), IEF (7–10y), TLT (20y+); benchmark AGG (U.S. aggregate investment grade)." },
+    ] satisfies Copy[],
+  },
+
+  rule: {
+    title: "The rule",
+    steps: [
+      { simple: "Once a month, look at whether each bond fund has been rising or falling over roughly the last three months.",
+        expert: "At each month-end close compute {{meta.momentum_window_days|int}}-trading-day total-return momentum P_t / P_(t−L) − 1." },
+      { simple: "Only hold the medium and long funds if they have been rising. The short fund is always allowed — it is the safe harbour.",
+        expert: "IEF and TLT are eligible iff momentum > 0; SHY is always eligible. If neither is eligible, hold only SHY." },
+      { simple: "Put more money in the calmer funds and less in the jumpy ones.",
+        expert: "Weights ∝ 1 / σ, with σ the annualised {{meta.volatility_window_days|int}}-day realised volatility of each eligible fund." },
+      { simple: "Make the trade the next day, and pay a small cost every time money moves.",
+        expert: "Signals at the close of t take effect on the next trading day's return; {{meta.transaction_cost_bps|num2}} bps × gross traded notional." },
+    ] satisfies Copy[],
+  },
+
+  result: {
+    title: "What happened",
+    growth: {
+      simple: "{{start_dollars|usd0}} invested at the start of {{meta.start_date|year}} grew to {{s.strategy.final_value_of_10000|usd0}} with the rule, versus {{s.agg.final_value_of_10000|usd0}} in the bond market and {{s.cash.final_value_of_10000|usd0}} in cash.",
+      expert: "Net CAGR {{s.strategy.cagr|pct2}} vs AGG {{s.agg.cagr|pct2}} and T-bills {{s.cash.cagr|pct2}}; volatility {{s.strategy.annualized_volatility|pct2}} vs {{s.agg.annualized_volatility|pct2}}; max drawdown {{s.strategy.max_drawdown|pct1}} vs {{s.agg.max_drawdown|pct1}}.",
+    } satisfies Copy,
+    tradeoff: {
+      simple: "The rule gave up some growth in exchange for a much smoother ride. Its worst fall was {{s.strategy.max_drawdown|apct1}}; the bond market's was {{s.agg.max_drawdown|apct1}}.",
+      expert: "The trade-off is risk, not return: lower CAGR than AGG, roughly half the volatility, and about a third of the maximum drawdown.",
+    } satisfies Copy,
+    stocks: {
+      simple: "Stocks (the S&P 500) grew far more — to {{s.spy.final_value_of_10000|usd0}} — but fell {{s.spy.max_drawdown|apct1}} at their worst. This rule is about protecting the safe part of a portfolio, not beating stocks.",
+      expert: "SPY is shown for context only (CAGR {{s.spy.cagr|pct1}}, max drawdown {{s.spy.max_drawdown|pct1}}). Daily correlation of the strategy with SPY is {{corr.strategy_spy|num2}}.",
+    } satisfies Copy,
+  },
+
+  crises: {
+    title: "Five moments that tested it",
+    episodes: [
+      { id: "gfc",
+        simple: "As stocks fell {{crisis.gfc.returns.spy|apct1}}, the rule gained {{crisis.gfc.returns.strategy|pct1}}, more than the bond market's {{crisis.gfc.returns.agg|pct1}}.",
+        expert: "{{crisis.gfc.start_date|date}} → {{crisis.gfc.end_date|date}}: strategy {{crisis.gfc.returns.strategy|spct1}}, AGG {{crisis.gfc.returns.agg|spct1}}, SPY {{crisis.gfc.returns.spy|spct1}}; 10Y yield {{crisis.gfc.ten_year_yield.change_pp|pp2}}.",
+      },
+      { id: "lag-years",
+        simple: "The honest part: after the crisis, the rule mostly sat in the safe fund and missed a long rally. It made {{crisis.lag-years.returns.strategy|pct1}} in four years; the bond market made {{crisis.lag-years.returns.agg|pct1}}.",
+        expert: "2009–2012: average SHY weight {{crisis.lag-years.average_allocation.SHY|pct0}}; strategy {{crisis.lag-years.returns.strategy|spct1}} vs AGG {{crisis.lag-years.returns.agg|spct1}}. Defensive positioning lagged a falling-yield regime.",
+      },
+      { id: "taper",
+        simple: "In 2013, rates jumped when the Federal Reserve hinted at slowing its support. The bond market fell {{crisis.taper.returns.agg|apct1}}; the rule lost only {{crisis.taper.returns.strategy|apct1}}.",
+        expert: "Taper tantrum ({{crisis.taper.start_date|date}} → {{crisis.taper.end_date|date}}): 10Y {{crisis.taper.ten_year_yield.change_pp|pp2}}; strategy {{crisis.taper.returns.strategy|spct1}} vs AGG {{crisis.taper.returns.agg|spct1}}.",
+      },
+      { id: "covid",
+        simple: "In the COVID crash, stocks fell {{crisis.covid.returns.spy|apct1}} in about a month. The rule gained {{crisis.covid.returns.strategy|pct1}}; even the bond market slipped {{crisis.covid.returns.agg|apct1}}.",
+        expert: "{{crisis.covid.start_date|date}} → {{crisis.covid.end_date|date}}: strategy {{crisis.covid.returns.strategy|spct1}}, AGG {{crisis.covid.returns.agg|spct1}}, SPY {{crisis.covid.returns.spy|spct1}}.",
+      },
+      { id: "2022",
+        simple: "2022 was the worst year for U.S. bonds on record, and stocks fell too. The bond market lost {{crisis.2022.returns.agg|apct1}}; the rule lost {{crisis.2022.returns.strategy|apct1}}, because it had moved almost entirely into the safe fund.",
+        expert: "Calendar 2022: 10Y {{crisis.2022.ten_year_yield.change_pp|pp2}}; average SHY weight {{crisis.2022.average_allocation.SHY|pct0}}; strategy {{crisis.2022.returns.strategy|spct1}} vs AGG {{crisis.2022.returns.agg|spct1}} and SPY {{crisis.2022.returns.spy|spct1}}.",
+      },
+    ] satisfies (Copy & { id: string })[],
+  },
+
+  honesty: {
+    title: "What it did not do",
+    points: [
+      { simple: "Over the whole period it grew only a little faster than cash: {{s.strategy.cagr|pct1}} a year versus {{s.cash.cagr|pct1}} for Treasury bills.",
+        expert: "Excess return over T-bills is small: CAGR {{s.strategy.cagr|pct2}} vs {{s.cash.cagr|pct2}}." },
+      { simple: "After inflation, it slightly lost purchasing power ({{s.strategy.real.real_cagr|spct1}} a year). So did cash.",
+        expert: "Real CAGR (CPI-U) {{s.strategy.real.real_cagr|spct2}} vs AGG {{s.agg.real.real_cagr|spct2}} and T-bills {{s.cash.real.real_cagr|spct2}}." },
+      { simple: "Measured against a savings-account rate instead of zero, its reward-for-risk score is modest — slightly below the bond market's.",
+        expert: "Sharpe vs T-bills {{s.strategy.sharpe_tbill|num2}} (AGG {{s.agg.sharpe_tbill|num2}}); the headline {{s.strategy.sharpe_rf0|num2}} assumes a {{meta.risk_free_rate_annual|pct0}} risk-free rate." },
+      { simple: "It trailed the bond market in most calendar years. Its value showed up mainly in bad years.",
+        expert: "Strategy beat AGG in {{beat_agg_years|int}} of {{years_count|int}} calendar years; its contribution is concentrated in drawdown periods." },
+    ] satisfies Copy[],
+  },
+
+  evidence: {
+    title: "Is it real, or luck?",
+    holdout: {
+      simple: "The rule's settings were never tuned to the data. Looking separately at the most recent stretch, {{holdout.holdout.start_date|year}}–{{holdout.holdout.end_date|year}}, it grew {{holdout.holdout.strategy.cagr|pct1}} a year versus {{holdout.holdout.benchmark.cagr|pct1}} for the bond market.",
+      expert: "Holdout {{holdout.holdout.start_date|date}} → {{holdout.holdout.end_date|date}} with fixed parameters: CAGR {{holdout.holdout.strategy.cagr|pct2}} vs {{holdout.holdout.benchmark.cagr|pct2}}, max drawdown {{holdout.holdout.strategy.maximum_drawdown|pct1}} vs {{holdout.holdout.benchmark.maximum_drawdown|pct1}}. Not an optimised out-of-sample test: parameters were never fitted.",
+    } satisfies Copy,
+    confidence: {
+      simple: "Statistics can estimate how likely a result is just luck. Allowing for the fact that {{rb.meta.configurations.length|int}} versions of the rule were tested, the evidence that it beats cash is suggestive, not conclusive.",
+      expert: "On T-bill excess returns: PSR(0) {{rb.tbill_excess.psr_vs_zero|num2}}, Deflated Sharpe over {{rb.meta.configurations.length|int}} trials {{rb.tbill_excess.dsr_six_trials|num2}}, CSCV PBO {{rb.tbill_excess.pbo.pbo|num2}} ({{rb.tbill_excess.pbo.splits|int}} splits). Below the 0.95 significance convention.",
+    } satisfies Copy,
+    meter: {
+      simple: "Try it yourself in the lab: every version you test makes a good-looking result more likely to be luck. The meter shows how much.",
+      expert: "The lab recomputes the Deflated Sharpe Ratio from your own trials: the expected maximum Sharpe of N unskilled trials rises with N and with the dispersion of the trial Sharpes.",
+    } satisfies Copy,
+  },
+
+  game: {
+    title: "Beat the model",
+    intro: {
+      simple: "Each round shows you one real month from history and two clues per fund: is it trending up or down, and is it calm or choppy? Split your money, then see what actually happened — and what the rule did.",
+      expert: "Rounds replay saved month-end states. Clues are the model's own momentum sign and volatility versus that fund's prior median; outcomes are realised holding-period total returns.",
+    } satisfies Copy,
+  },
+
+  lab: {
+    title: "Strategy lab",
+    intro: {
+      simple: "Change the rule and the whole history reruns instantly in your browser — the same calculation as the research code, checked to match it exactly.",
+      expert: "A TypeScript port of the Python engine runs client-side; a parity test requires agreement to 1e-9 for every daily NAV, rebalance and metric.",
+    } satisfies Copy,
+  },
+
+  current: {
+    title: "Where the model stands now",
+    text: {
+      simple: "At the latest data point the rule holds mostly the short, safe fund: {{latest.target_weights.SHY|pct0}} short, {{latest.target_weights.IEF|pct0}} medium, {{latest.target_weights.TLT|pct0}} long. This is a description of a historical model, not advice.",
+      expert: "Latest target weights (data through {{meta.end_date|date}}): SHY {{latest.target_weights.SHY|pct1}}, IEF {{latest.target_weights.IEF|pct1}}, TLT {{latest.target_weights.TLT|pct1}}. Not investment advice.",
+    } satisfies Copy,
+  },
+};
+
+export const research = {
+  title: "Where this fits in the research",
+  intro: {
+    simple: "This project builds on published finance research — including studies that question it.",
+    expert: "The rule combines two well-studied ideas, time-series momentum and volatility scaling. The evidence for both is real but contested, and this project's results sit inside that debate.",
+  } satisfies Copy,
+  papers: [
+    { cite: "Moskowitz, Ooi & Pedersen (2012). Time Series Momentum. Journal of Financial Economics 104(2), 228–250.",
+      finding: "An asset's own past 12-month return predicts its future return across 58 futures markets, including government bonds.",
+      relation: "The eligibility rule is a time-series momentum filter, using a shorter lookback.", stance: "supports" },
+    { cite: "Hurst, Ooi & Pedersen (2017). A Century of Evidence on Trend-Following Investing. Journal of Portfolio Management.",
+      finding: "Trend following was profitable over more than a century and tended to do well in major crises.",
+      relation: "Consistent with this project's crisis behaviour, though on a much narrower universe.", stance: "supports" },
+    { cite: "Huang, Li, Wang & Zhou (2020). Time Series Momentum: Is It There? Journal of Financial Economics 135(3), 774–794.",
+      finding: "Asset-by-asset tests find little predictability; the strategy's profits can be matched without it.",
+      relation: "A reason to read this project's results as modest and uncertain.", stance: "challenges" },
+    { cite: "Faber (2007). A Quantitative Approach to Tactical Asset Allocation. Journal of Wealth Management.",
+      finding: "A simple monthly trend filter reduced drawdowns across asset classes with similar returns.",
+      relation: "Same spirit: a transparent, monthly, rules-based risk filter.", stance: "supports" },
+    { cite: "Antonacci (2014). Dual Momentum Investing. McGraw-Hill.",
+      finding: "Combines absolute (trend) and relative momentum, with short-to-intermediate bonds as the defensive asset.",
+      relation: "The SHY 'safe harbour' mirrors the use of short bonds as a defensive asset.", stance: "related" },
+    { cite: "Keller & Keuning (2018). Breadth Momentum and the Canary Universe: Defensive Asset Allocation. SSRN working paper.",
+      finding: "Uses short and intermediate Treasuries (SHY, IEF) as the defensive universe when risk signals turn negative.",
+      relation: "A close cousin: Treasury ETFs as the destination of a momentum-based defensive switch.", stance: "related" },
+    { cite: "Moreira & Muir (2017). Volatility-Managed Portfolios. Journal of Finance 72(4), 1611–1644.",
+      finding: "Scaling exposure down when recent volatility is high improved risk-adjusted returns for equity factors.",
+      relation: "Motivates sizing by inverse realised volatility.", stance: "supports" },
+    { cite: "Harvey et al. (2018). The Impact of Volatility Targeting. Journal of Portfolio Management 45(1), 14–33.",
+      finding: "Volatility targeting helps risk assets but has a negligible effect on Sharpe ratios for bonds.",
+      relation: "Suggests the volatility sizing here mainly shapes risk rather than adds return.", stance: "challenges" },
+    { cite: "Cederburg, O'Doherty, Wang & Yan (2020). On the Performance of Volatility-Managed Portfolios. Journal of Financial Economics 138(1), 95–117.",
+      finding: "Across 103 strategies, volatility-managed versions do not systematically beat unmanaged ones out of sample.",
+      relation: "Another reason not to overstate the sizing rule.", stance: "challenges" },
+    { cite: "Bailey & López de Prado (2014). The Deflated Sharpe Ratio. Journal of Portfolio Management 40(5), 94–107.",
+      finding: "Corrects a Sharpe ratio for the number of strategies tried and for non-normal returns.",
+      relation: "Applied here to the six pre-specified configurations and in the lab's overfitting meter.", stance: "method" },
+    { cite: "Bailey, Borwein, López de Prado & Zhu (2017). The Probability of Backtest Overfitting. Journal of Computational Finance.",
+      finding: "Combinatorially symmetric cross-validation estimates how often the in-sample winner underperforms out of sample.",
+      relation: "Applied here across the six configurations.", stance: "method" },
+    { cite: "Bailey & López de Prado (2012). The Sharpe Ratio Efficient Frontier. Journal of Risk.",
+      finding: "Introduces the Probabilistic Sharpe Ratio, accounting for track length, skewness and kurtosis.",
+      relation: "Used for the confidence that the true Sharpe exceeds zero.", stance: "method" },
+  ],
+};
+
+export const glossary: { term: string; simple: string; expert: string }[] = [
+  { term: "Bond", simple: "A loan you make to a government or company, which pays you interest.", expert: "A fixed-income claim paying coupons and principal." },
+  { term: "Treasury", simple: "A bond issued by the U.S. government — considered among the safest investments.", expert: "U.S. government debt; default-free in nominal terms." },
+  { term: "ETF", simple: "A fund that trades like a stock and holds a basket of investments.", expert: "Exchange-traded fund; here, iShares Treasury and aggregate bond ETFs." },
+  { term: "Yield", simple: "The interest rate a bond effectively pays you if you buy it today.", expert: "Par yield / yield to maturity, in percent per year." },
+  { term: "Duration", simple: "How much a bond's price moves when interest rates change. Bigger number, bigger swing.", expert: "Effective duration: approximate % price change for a 1 percentage-point parallel yield shift." },
+  { term: "Yield curve", simple: "A line showing interest rates for short and long loans side by side.", expert: "Treasury par yields across maturities (1 month to 30 years)." },
+  { term: "Inverted yield curve", simple: "When short-term rates are higher than long-term ones — often seen before recessions.", expert: "Negative 2s10s slope (10Y − 2Y < 0)." },
+  { term: "Momentum", simple: "Whether something has been rising or falling recently.", expert: "Trailing total return over a lookback window; here P_t / P_(t−L) − 1." },
+  { term: "Volatility", simple: "How jumpy an investment's price is.", expert: "Annualised standard deviation of daily returns." },
+  { term: "Inverse-volatility weighting", simple: "Giving more money to calmer investments and less to jumpy ones.", expert: "w_i ∝ 1/σ_i across the eligible set." },
+  { term: "Rebalancing", simple: "Resetting how money is split between investments, here once a month.", expert: "Monthly target update, effective the next trading day." },
+  { term: "Backtest", simple: "Testing a rule on past data to see how it would have behaved.", expert: "Historical simulation of a rule-based strategy; not a live track record." },
+  { term: "Look-ahead bias", simple: "Accidentally using information you could not have known at the time. This project checks for it automatically.", expert: "Using data from after the decision time; prevented here by a one-day execution lag and a programmatic audit." },
+  { term: "Transaction cost", simple: "The small fee paid each time money is moved.", expert: "Modelled as bps × gross traded notional." },
+  { term: "Drawdown", simple: "How far an investment has fallen from its previous high.", expert: "NAV_t / max(NAV_0..t) − 1." },
+  { term: "CAGR", simple: "The average yearly growth rate, as if growth were smooth.", expert: "(NAV_T / NAV_0)^(252/N) − 1." },
+  { term: "Sharpe ratio", simple: "Reward per unit of risk. Higher is better.", expert: "Annualised mean excess return divided by its standard deviation." },
+  { term: "Risk-free rate", simple: "What you could earn with almost no risk, like a Treasury bill.", expert: "3-month T-bill (FRED DTB3), converted to a bond-equivalent yield." },
+  { term: "Real return", simple: "Growth after accounting for rising prices (inflation).", expert: "Nominal growth deflated by CPI-U." },
+  { term: "Benchmark", simple: "What you compare against — here, the whole U.S. bond market (AGG).", expert: "Passive buy-and-hold AGG, no costs." },
+  { term: "Holdout", simple: "A later period kept aside to check the rule without changing it.", expert: "2020-onward evaluation with parameters fixed in advance." },
+  { term: "Overfitting", simple: "Tuning a rule until it fits the past by luck — and then it fails in the future.", expert: "Selection bias from multiple testing on the same history." },
+  { term: "Deflated Sharpe Ratio", simple: "A Sharpe ratio corrected for how many versions of the rule were tried.", expert: "PSR against the expected maximum Sharpe of N unskilled trials (Bailey & López de Prado, 2014)." },
+  { term: "Probability of backtest overfitting", simple: "How often the best-looking version in one half of history disappoints in the other half.", expert: "CSCV estimate of P(in-sample best ranks below median out of sample)." },
+];
+
+// Facts that come from outside this project's data, with sources.
+export const externalFacts: { id: string; text: string; sources: string[] }[] = [
+  { id: "2022-worst-bond-year", text: "2022 was the worst year for U.S. bonds on record.",
+    sources: ["https://www.bloomberg.com/news/articles/2022-12-31/treasuries-post-biggest-annual-loss-ever-as-inflation-takes-toll",
+              "https://www.cnbc.com/2023/01/07/2022-was-the-worst-ever-year-for-us-bonds-how-to-position-for-2023.html"] },
+  { id: "taper-tantrum", text: "In 2013, yields jumped after the Federal Reserve signalled it could slow its bond purchases (the 'taper tantrum').",
+    sources: ["https://www.brookings.edu/articles/what-does-the-federal-reserve-mean-when-it-talks-about-tapering/",
+              "https://www.stlouisfed.org/on-the-economy/2014/may/a-tame-taper"] },
+  { id: "oct-2025-cpi", text: "No CPI value exists for October 2025 in FRED; the inflation line leaves that month blank.",
+    sources: ["https://fred.stlouisfed.org/series/CPIAUCSL"] },
+];
+
+// Qualitative statements above, as conditions on the data. Each must be true.
+export const claims: { id: string; text: string; check: string }[] = [
+  { id: "2022-less-than-agg", text: "In 2022 the rule lost less than the bond market.", check: "crisis.2022.returns.strategy > crisis.2022.returns.agg" },
+  { id: "2022-mostly-shy", text: "In 2022 it had moved almost entirely into the safe fund.", check: "crisis.2022.average_allocation.SHY >= 0.9" },
+  { id: "2022-stocks-fell", text: "In 2022 stocks fell too.", check: "crisis.2022.returns.spy < 0" },
+  { id: "mdd-better", text: "Its worst fall was smaller than the bond market's.", check: "s.strategy.max_drawdown > s.agg.max_drawdown" },
+  { id: "mdd-third", text: "About a third of AGG's maximum drawdown.", check: "s.strategy.max_drawdown / s.agg.max_drawdown < 0.45" },
+  { id: "vol-half", text: "Roughly half the volatility.", check: "s.strategy.annualized_volatility / s.agg.annualized_volatility < 0.6" },
+  { id: "lower-cagr", text: "Lower growth than the bond market.", check: "s.strategy.cagr < s.agg.cagr" },
+  { id: "spy-more", text: "Stocks grew far more.", check: "s.spy.final_value_of_10000 > 2 * s.strategy.final_value_of_10000" },
+  { id: "gfc-gain", text: "The rule gained during the 2008 crisis, more than bonds.", check: "crisis.gfc.returns.strategy > crisis.gfc.returns.agg and crisis.gfc.returns.strategy > 0" },
+  { id: "lag-missed", text: "2009–2012: it lagged the bond market, mostly in the safe fund.", check: "crisis.lag-years.returns.strategy < crisis.lag-years.returns.agg and crisis.lag-years.average_allocation.SHY > 0.5" },
+  { id: "lag-falling-yields", text: "2009–2012 was a falling-yield regime.", check: "crisis.lag-years.ten_year_yield.change_pp < 0" },
+  { id: "taper-only", text: "Taper tantrum: lost less than the bond market.", check: "crisis.taper.returns.strategy > crisis.taper.returns.agg and crisis.taper.returns.strategy < 0" },
+  { id: "covid", text: "COVID: the rule gained while bonds slipped.", check: "crisis.covid.returns.strategy > 0 and crisis.covid.returns.agg < 0" },
+  { id: "beats-cash-slightly", text: "Grew only a little faster than cash.", check: "s.strategy.cagr > s.cash.cagr and s.strategy.cagr - s.cash.cagr < 0.01" },
+  { id: "real-negative", text: "Slightly lost purchasing power after inflation; so did cash.", check: "s.strategy.real.real_cagr < 0 and s.cash.real.real_cagr < 0" },
+  { id: "sharpe-below-agg", text: "T-bill Sharpe slightly below the bond market's.", check: "s.strategy.sharpe_tbill < s.agg.sharpe_tbill" },
+  { id: "trailed-most-years", text: "It trailed the bond market in most calendar years.", check: "beat_agg_years < years_count / 2" },
+  { id: "holdout-beat", text: "In the holdout it grew faster than the bond market.", check: "holdout.holdout.strategy.cagr > holdout.holdout.benchmark.cagr" },
+  { id: "not-significant", text: "Evidence is suggestive, not conclusive (below 0.95).", check: "rb.tbill_excess.dsr_six_trials < 0.95 and rb.tbill_excess.psr_vs_zero < 0.95" },
+  { id: "now-mostly-short", text: "The rule currently holds mostly the short fund.", check: "latest.target_weights.SHY > 0.5" },
+];

@@ -209,6 +209,30 @@ Treasury source: [U.S. Treasury daily rates](https://home.treasury.gov/resource-
 
 ---
 
+## Website data layer (redesign, phase 2)
+
+The redesigned site reads `public/data/site/*.json`, built on top of the
+validated baseline. Nothing in this layer changes the strategy or the files
+above. See `docs/PHASE2_DATA_LAYER.md` for what each file contains and how it
+was checked.
+
+```bash
+python -m analytics.fetch_site_data   # external sources -> data/external/ (manifest + hashes)
+python run_pipeline.py                # baseline (pinned to 2026-12-04 in analytics/config.py)
+python -m analytics.research_outputs  # supplemental research outputs
+python -m analytics.site_data         # growth, metrics, crises, curve, funds, game, engine
+python -m analytics.robustness        # PSR, Deflated Sharpe, PBO
+pytest -q                             # engine parity and content tests need Node.js >= 22.6
+```
+
+- `lib/engine.ts` is a TypeScript port of the backtest for the in-browser lab;
+  `tests/test_engine_parity.py` requires it to match the Python engine to 1e-9.
+- `content/site.ts` holds all site copy (plain and expert versions). Numbers are
+  placeholders filled from the data; every qualitative claim has a checked
+  condition (`tests/test_site_content.py`).
+
+---
+
 ## Reproducibility
 
 ### Prerequisites
