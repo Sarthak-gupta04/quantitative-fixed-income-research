@@ -406,6 +406,31 @@ def build_game(run: BacktestRun, prices: pd.DataFrame, returns: pd.DataFrame) ->
 # Main
 # ---------------------------------------------------------------------------
 
+def build_engine_data(prices: pd.DataFrame, run: BacktestRun) -> dict:
+    """Inputs for the in-browser engine: full-precision cleaned prices and T-bill returns.
+
+    Prices are the exact values in data/processed/prices_clean.csv (JSON keeps
+    the shortest round-trip representation of each float). cash[i] is the T-bill
+    return earned on dates[i] (null for the first date).
+    """
+    columns = [*TICKERS, BENCHMARK]
+    if prices[columns].isna().any().any():
+        raise ValueError("Engine prices must be complete")
+    dates = prices.index
+    cash = tbill_daily_returns(dates, load_fred("DTB3"))
+    first = run.nav_base_date
+    if cash.loc[dates > first].isna().any():
+        raise ValueError("T-bill returns missing inside the evaluation window")
+    return {
+        "meta": {"note": build_engine_data.__doc__.strip().replace("\n    ", " "),
+                 "tickers": columns, "defensive_asset": "SHY", "annualization_factor": ANNUALIZATION_FACTOR,
+                 "baseline": {"momentum_window": 60, "volatility_window": 20, "transaction_cost_bps": 2.0}},
+        "dates": [d.date().isoformat() for d in dates],
+        "prices": {t: [float(v) for v in prices[t].to_numpy()] for t in columns},
+        "cash": [None if pd.isna(v) else float(v) for v in cash.to_numpy()],
+    }
+
+
 def _write(name: str, content: dict) -> None:
     SITE_DIR.mkdir(parents=True, exist_ok=True)
     path = SITE_DIR / name
@@ -432,6 +457,7 @@ def build_all() -> dict:
         "curve.json": build_curve(),
         "funds.json": build_funds(prices, run),
         "game.json": build_game(run, prices, returns),
+        "engine.json": build_engine_data(prices, run),
     }
     for name, content in outputs.items():
         _write(name, content)
