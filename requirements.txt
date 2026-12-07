@@ -4,6 +4,7 @@
 
 # Data acquisition
 yfinance>=0.2.54
+requests>=2.31.0
 
 # Data manipulation & numerics
 pandas>=2.0.0
