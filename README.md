@@ -23,7 +23,7 @@ This project implements and backtests a quantitative fixed-income strategy acros
 
 *Does a simple momentum-based strategy across U.S. Treasury ETFs, sized by inverse realized volatility, deliver a materially different risk/return profile compared to a passive aggregate bond benchmark?*
 
-Answer (honest): The strategy underperforms the AGG benchmark in absolute return (~2.27% CAGR vs. ~2.93% CAGR) but achieves meaningfully lower volatility (2.54% vs. 5.17%) and maximum drawdown (7.08% vs. 18.43%), resulting in a higher Sharpe ratio (0.89 vs. 0.59). The information ratio is negative, indicating active returns are not sufficient to justify the tracking error.
+Answer (honest): The strategy underperforms the AGG benchmark in absolute return (~2.27% CAGR vs. ~2.96% CAGR) but achieves meaningfully lower volatility (2.54% vs. 5.17%) and maximum drawdown (7.08% vs. 18.43%), resulting in a higher Sharpe ratio (0.90 vs. 0.59). The information ratio is negative, indicating active returns are not sufficient to justify the tracking error.
 
 ---
 
@@ -120,18 +120,18 @@ not CAGR divided by volatility.
 
 ---
 
-## Backtest Results (2004-01-02 → 2026-09-25)
+## Backtest Results (2004-01-02 → 2026-12-04)
 
 | Metric | Strategy (Net) | Benchmark (AGG) |
 |--------|----------------|-----------------|
-| Cumulative Return | ~66.4% | ~92.7% |
-| Ann. Return (CAGR) | ~2.27% | ~2.93% |
+| Cumulative Return | ~67.2% | ~95.1% |
+| Ann. Return (CAGR) | ~2.27% | ~2.96% |
 | Ann. Volatility | ~2.54% | ~5.17% |
-| Sharpe Ratio (Rf=0) | ~0.89 | ~0.59 |
+| Sharpe Ratio (Rf=0) | ~0.90 | ~0.59 |
 | Max Drawdown | ~-7.1% | ~-18.4% |
 | Calmar Ratio | ~0.32 | ~0.16 |
 | Win Rate | ~51.4% | ~52.5% |
-| Historical VaR 95% (daily) | ~-0.23% | ~-0.44% |
+| Historical VaR 95% (daily) | ~-0.23% | ~-0.45% |
 
 VaR is the historical 5th percentile of daily returns; CVaR is the mean of
 returns at or below that threshold. Results are computed from the included data
@@ -161,7 +161,7 @@ or validated baseline result.
 - **Treasury curve:** The official U.S. Treasury daily par-yield feed supplies
   2-, 5-, and 10-year constant-maturity yields (the Treasury counterparts to
   FRED DGS2/DGS5/DGS10). The saved sample runs from 2003-01-02 through
-  2026-09-25. Yields are percentage points. Level = 10Y, 2s10s = 10Y − 2Y,
+  2026-12-03 (latest Treasury observation in the fetched feed). Yields are percentage points. Level = 10Y, 2s10s = 10Y − 2Y,
   5s10s = 10Y − 5Y, and butterfly curvature = 2×5Y − 2Y − 10Y. Rows missing
   any required tenor are excluded; no tenor or date is fabricated. Curve and
   model allocation are joined on exact dates only. The relationship is
@@ -175,8 +175,8 @@ or validated baseline result.
   the split are retained for indicator warm-up. Period NAVs are rebased at the
   preceding trading date. No parameters are fitted or chosen using either
   window, so this is not presented as optimized out-of-sample testing.
-- **Rate shock:** Issuer-published effective durations as of 2026-09-25 are
-  SHY 1.79, IEF 6.86, and TLT 14.84 years. Fund-page source URLs are in
+- **Rate shock:** Issuer-published effective durations as of 2026-12-03/04 are
+  SHY 1.83, IEF 6.93, and TLT 14.88 years. Fund-page source URLs are in
   `public/data/rate_shock.json`. Each hypothetical parallel shift uses
   approximate price return `−duration × (basis points / 10,000)`, then weights
   the three impacts by current target or latest effective model allocation.

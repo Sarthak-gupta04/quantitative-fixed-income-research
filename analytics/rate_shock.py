@@ -11,11 +11,13 @@ from datetime import date, datetime, timezone
 
 from analytics.config import TICKERS
 
-AS_OF = date(2026, 9, 25)
+# iShares pages state SHY/TLT durations as of 2026-12-03 and IEF as of
+# 2026-12-04 (see data/external/ishares/fund_facts.json).
+AS_OF = date(2026, 12, 4)
 DURATIONS = {
-    "SHY": {"years": 1.79, "source": "https://www.ishares.com/us/products/239452/ishares-1-3-year-treasury-bond-etf"},
-    "IEF": {"years": 6.86, "source": "https://www.ishares.com/us/products/239456/ishares-710-year-treasury-bond-etf"},
-    "TLT": {"years": 14.84, "source": "https://www.ishares.com/us/products/239454/ishares-20-year-treasury-bond-etf"},
+    "SHY": {"years": 1.83, "source": "https://www.ishares.com/us/products/239452/ishares-1-3-year-treasury-bond-etf"},
+    "IEF": {"years": 6.93, "source": "https://www.ishares.com/us/products/239456/ishares-710-year-treasury-bond-etf"},
+    "TLT": {"years": 14.88, "source": "https://www.ishares.com/us/products/239454/ishares-20-year-treasury-bond-etf"},
 }
 SHOCKS_BPS = (-100, -50, 0, 50, 100)
 

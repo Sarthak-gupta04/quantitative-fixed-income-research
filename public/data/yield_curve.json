@@ -11,266 +11,266 @@
     "convention": "Level = 10Y; 2s10s = 10Y \u2212 2Y; 5s10s = 10Y \u2212 5Y; curvature = 2\u00d75Y \u2212 2Y \u2212 10Y.",
     "alignment": "Only dates with all three published tenors are used. Allocation context uses exact date intersections, with no missing-value imputation. Monthly charts use the last actual observation of each month.",
     "research_limit": "Curve/allocation comparisons are historical co-occurrences, not causal estimates.",
-    "pandas_version": "3.0.1"
+    "pandas_version": "3.0.5"
   },
   "source_files": [
     {
       "year": 2003,
       "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2003",
-      "retrieved_at_utc": "2026-09-28T05:54:12.817811+00:00",
-      "sha256": "f463e337835e3f1fd3c04725e8ae12a64697efccd84aa1b279980a3fd820fadf",
+      "retrieved_at_utc": "2026-12-07T13:50:28.732493+00:00",
+      "sha256": "d3d8fd9a4b9b614d3e0d968ca87b6ac5e2718c1940a9eec9a4cb19034853f267",
       "rows": 250,
       "first_date": "2003-01-02",
       "last_date": "2003-12-31",
-      "local_file": "data\\raw\\treasury_curve\\treasury_curve_2003.xml"
+      "local_file": "data/raw/treasury_curve/treasury_curve_2003.xml"
     },
     {
       "year": 2004,
       "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2004",
-      "retrieved_at_utc": "2026-09-28T05:54:30.806934+00:00",
-      "sha256": "92735a9b40c70fe33cc2dd766e25e0997a81506b8a881bf72aeec0f007b4e33b",
+      "retrieved_at_utc": "2026-12-07T13:50:28.713352+00:00",
+      "sha256": "26b0ad61ea750b88ee74450da40b0b8d45d0b6de0e6242c5e85919360db01098",
       "rows": 250,
       "first_date": "2004-01-02",
       "last_date": "2004-12-31",
-      "local_file": "data\\raw\\treasury_curve\\treasury_curve_2004.xml"
+      "local_file": "data/raw/treasury_curve/treasury_curve_2004.xml"
     },
     {
       "year": 2005,
       "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2005",
-      "retrieved_at_utc": "2026-09-28T05:54:47.553047+00:00",
-      "sha256": "9733f6c5e1f8cc620e3ac24f5837d961a6fc4d7aee84059a1f2616ab974e7c63",
+      "retrieved_at_utc": "2026-12-07T13:50:28.656557+00:00",
+      "sha256": "52a1cbef2e4ec0b54f46b6f8461d5c87ae0737f75d7c462f910bb43c2e671f74",
       "rows": 250,
       "first_date": "2005-01-03",
       "last_date": "2005-12-30",
-      "local_file": "data\\raw\\treasury_curve\\treasury_curve_2005.xml"
+      "local_file": "data/raw/treasury_curve/treasury_curve_2005.xml"
     },
     {
       "year": 2006,
       "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2006",
-      "retrieved_at_utc": "2026-09-28T05:55:05.321260+00:00",
-      "sha256": "2dfcff2ceea6fa8176dbbe653ab06052dba39e137f3a69ee6b6dad5dcba2232c",
+      "retrieved_at_utc": "2026-12-07T13:50:28.721521+00:00",
+      "sha256": "2b4530870e63619215e70d917e84a1311f8f20f567cb8dd4e0d3a7fcdb0091f6",
       "rows": 250,
       "first_date": "2006-01-03",
       "last_date": "2006-12-29",
-      "local_file": "data\\raw\\treasury_curve\\treasury_curve_2006.xml"
+      "local_file": "data/raw/treasury_curve/treasury_curve_2006.xml"
     },
     {
       "year": 2007,
       "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2007",
-      "retrieved_at_utc": "2026-09-28T05:55:24.263154+00:00",
-      "sha256": "428fd3c08c36ed85eda819bbc5150420845756c378d6989f0d33f94fb545820e",
+      "retrieved_at_utc": "2026-12-07T13:50:28.677677+00:00",
+      "sha256": "a3da2897d93a2cfd19fd7e03c52ab6be2ba933ceef3394a3bbcb09b0886e2927",
       "rows": 251,
       "first_date": "2007-01-02",
       "last_date": "2007-12-31",
-      "local_file": "data\\raw\\treasury_curve\\treasury_curve_2007.xml"
+      "local_file": "data/raw/treasury_curve/treasury_curve_2007.xml"
     },
     {
       "year": 2008,
       "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2008",
-      "retrieved_at_utc": "2026-09-28T05:55:42.211061+00:00",
-      "sha256": "b85819bbf75170bbd2eb1ac140694ae5f16164ffae63f01f490ec4e86b1fd31d",
+      "retrieved_at_utc": "2026-12-07T13:50:28.754736+00:00",
+      "sha256": "818c3544acf711b9171a4f2a40650fc85f09fa5eaf2f5f1fcb890167d91481f0",
       "rows": 251,
       "first_date": "2008-01-02",
       "last_date": "2008-12-31",
-      "local_file": "data\\raw\\treasury_curve\\treasury_curve_2008.xml"
+      "local_file": "data/raw/treasury_curve/treasury_curve_2008.xml"
     },
     {
       "year": 2009,
       "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2009",
-      "retrieved_at_utc": "2026-09-28T05:55:59.967047+00:00",
-      "sha256": "b48aad6f386192067ddc896fa8fe62c7b249a5b7377e41f936f47ea257c3f091",
+      "retrieved_at_utc": "2026-12-07T13:50:28.862734+00:00",
+      "sha256": "116b63ea9631813e7c4622c070e625e990da6903cfb6b56804ee564a297521f1",
       "rows": 250,
       "first_date": "2009-01-02",
       "last_date": "2009-12-31",
-      "local_file": "data\\raw\\treasury_curve\\treasury_curve_2009.xml"
+      "local_file": "data/raw/treasury_curve/treasury_curve_2009.xml"
     },
     {
       "year": 2010,
       "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2010",
-      "retrieved_at_utc": "2026-09-28T05:56:19.733207+00:00",
-      "sha256": "bfe879489a81914089800db9223b27d401f26f97a901fb9d610031ab384c7d30",
+      "retrieved_at_utc": "2026-12-07T13:50:28.881699+00:00",
+      "sha256": "8933d454837d0096c52ad4147ce767b5b828ec3c259118106939376da16ba43a",
       "rows": 252,
       "first_date": "2010-01-04",
       "last_date": "2010-12-31",
-      "local_file": "data\\raw\\treasury_curve\\treasury_curve_2010.xml"
+      "local_file": "data/raw/treasury_curve/treasury_curve_2010.xml"
     },
     {
       "year": 2011,
       "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2011",
-      "retrieved_at_utc": "2026-09-28T05:57:16.809049+00:00",
-      "sha256": "29bef99a4c34194b14e4a0d7abe1a7457e2add1d3aa3f66d7299942b1806836d",
+      "retrieved_at_utc": "2026-12-07T13:50:29.744547+00:00",
+      "sha256": "ce0031a25f633e5937b15e4a9e182987b7ec78c2bae850f1c7bde93340757593",
       "rows": 250,
       "first_date": "2011-01-03",
       "last_date": "2011-12-30",
-      "local_file": "data\\raw\\treasury_curve\\treasury_curve_2011.xml"
+      "local_file": "data/raw/treasury_curve/treasury_curve_2011.xml"
     },
     {
       "year": 2012,
       "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2012",
-      "retrieved_at_utc": "2026-09-28T05:57:18.479989+00:00",
-      "sha256": "01fa38bbec0f3c23b77d3a1d460e11075c5253234620de15bb8bd1843b051ce5",
+      "retrieved_at_utc": "2026-12-07T13:50:28.949073+00:00",
+      "sha256": "b7b9edb38e0e9911b031ca9d4506d7604dbce6b56385dd4dc0c012196af07eab",
       "rows": 250,
       "first_date": "2012-01-03",
       "last_date": "2012-12-31",
-      "local_file": "data\\raw\\treasury_curve\\treasury_curve_2012.xml"
+      "local_file": "data/raw/treasury_curve/treasury_curve_2012.xml"
     },
     {
       "year": 2013,
       "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2013",
-      "retrieved_at_utc": "2026-09-28T05:57:17.009758+00:00",
-      "sha256": "c74dd3849b8c36074f26ffd35e30190a2b2a550bdf3c3bb8c47617a7d339e0d7",
+      "retrieved_at_utc": "2026-12-07T13:50:28.929158+00:00",
+      "sha256": "85102bf3be66c1b7eb96a718e7ee5c7bb033f838c92052d4af10aa605578469f",
       "rows": 250,
       "first_date": "2013-01-02",
       "last_date": "2013-12-31",
-      "local_file": "data\\raw\\treasury_curve\\treasury_curve_2013.xml"
+      "local_file": "data/raw/treasury_curve/treasury_curve_2013.xml"
     },
     {
       "year": 2014,
       "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2014",
-      "retrieved_at_utc": "2026-09-28T05:57:19.921757+00:00",
-      "sha256": "fec9bc425c232eea8532d033440ed40d64429304307bb018fbe9270dbe5962bf",
+      "retrieved_at_utc": "2026-12-07T13:50:28.969843+00:00",
+      "sha256": "61e61a0224de926642eceedfba541c91e3b8fbad8c13a3e9263948d9e9ab5ef3",
       "rows": 250,
       "first_date": "2014-01-02",
       "last_date": "2014-12-31",
-      "local_file": "data\\raw\\treasury_curve\\treasury_curve_2014.xml"
+      "local_file": "data/raw/treasury_curve/treasury_curve_2014.xml"
     },
     {
       "year": 2015,
       "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2015",
-      "retrieved_at_utc": "2026-09-28T05:57:17.868087+00:00",
-      "sha256": "5e7877a921778422c32437826ee5c248209091b2c9c0af6183eb45b704cca93d",
+      "retrieved_at_utc": "2026-12-07T13:50:29.106750+00:00",
+      "sha256": "ad46fbd9535e09927775e6cdfe6dc9e871fe911a21e5ba4549a272e9beec0f6b",
       "rows": 251,
       "first_date": "2015-01-02",
       "last_date": "2015-12-31",
-      "local_file": "data\\raw\\treasury_curve\\treasury_curve_2015.xml"
+      "local_file": "data/raw/treasury_curve/treasury_curve_2015.xml"
     },
     {
       "year": 2016,
       "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2016",
-      "retrieved_at_utc": "2026-09-28T05:57:17.785958+00:00",
-      "sha256": "3dbafa98c12df0263ad0721ca194e2934b57a23b64948e355b898f9b649249f2",
+      "retrieved_at_utc": "2026-12-07T13:50:29.153671+00:00",
+      "sha256": "a642d27190edc3300d129e7d438f89aaadb8e710b2f19f5a67d4f41be7af81f1",
       "rows": 250,
       "first_date": "2016-01-04",
       "last_date": "2016-12-30",
-      "local_file": "data\\raw\\treasury_curve\\treasury_curve_2016.xml"
+      "local_file": "data/raw/treasury_curve/treasury_curve_2016.xml"
     },
     {
       "year": 2017,
       "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2017",
-      "retrieved_at_utc": "2026-09-28T05:57:35.500915+00:00",
-      "sha256": "33c6ee315b46193c396fb25f6a5c92234ffc4965fc3d4ae60b47800a822e01a6",
+      "retrieved_at_utc": "2026-12-07T13:50:29.138974+00:00",
+      "sha256": "ab84933e840ff4772b1e34a8998f60dc69533533bc16cba4df3e3dbd6de1fbec",
       "rows": 250,
       "first_date": "2017-01-03",
       "last_date": "2017-12-29",
-      "local_file": "data\\raw\\treasury_curve\\treasury_curve_2017.xml"
+      "local_file": "data/raw/treasury_curve/treasury_curve_2017.xml"
     },
     {
       "year": 2018,
       "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2018",
-      "retrieved_at_utc": "2026-09-28T05:57:34.858766+00:00",
-      "sha256": "1c73bd4c91b30f62fde453fc2800371b4a0737a5c7e146d1624f2109615d7c10",
+      "retrieved_at_utc": "2026-12-07T13:50:29.177064+00:00",
+      "sha256": "7a5d05e7425195784ffb6108f87bdcfe79fc6c54c38a0bd39890b5e17d03e062",
       "rows": 249,
       "first_date": "2018-01-02",
       "last_date": "2018-12-31",
-      "local_file": "data\\raw\\treasury_curve\\treasury_curve_2018.xml"
+      "local_file": "data/raw/treasury_curve/treasury_curve_2018.xml"
     },
     {
       "year": 2019,
       "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2019",
-      "retrieved_at_utc": "2026-09-28T05:57:38.570550+00:00",
-      "sha256": "99500b758fe54d9060bfeecf38153a634b157c7322cda34bfb75eb0cd9f44fa2",
+      "retrieved_at_utc": "2026-12-07T13:50:29.192887+00:00",
+      "sha256": "526ee267e36f080d5519445b711a09683dcd01df2f71775424280d126cff0561",
       "rows": 250,
       "first_date": "2019-01-02",
       "last_date": "2019-12-31",
-      "local_file": "data\\raw\\treasury_curve\\treasury_curve_2019.xml"
+      "local_file": "data/raw/treasury_curve/treasury_curve_2019.xml"
     },
     {
       "year": 2020,
       "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2020",
-      "retrieved_at_utc": "2026-09-28T05:57:37.949140+00:00",
-      "sha256": "b33bfc9367a4da365831218ae4c4420542d9d521cbab64bab814a2a61586eb14",
+      "retrieved_at_utc": "2026-12-07T13:50:29.309546+00:00",
+      "sha256": "59444366e710574c87cce249192d24dcb688915df77533757d0786e6f3cc9736",
       "rows": 251,
       "first_date": "2020-01-02",
       "last_date": "2020-12-31",
-      "local_file": "data\\raw\\treasury_curve\\treasury_curve_2020.xml"
+      "local_file": "data/raw/treasury_curve/treasury_curve_2020.xml"
     },
     {
       "year": 2021,
       "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2021",
-      "retrieved_at_utc": "2026-09-28T05:57:37.277685+00:00",
-      "sha256": "8a30d3ea3b733efb303fe854767aefdc6991d44237e8da7dd15ba2655e5bf39f",
+      "retrieved_at_utc": "2026-12-07T13:50:29.344916+00:00",
+      "sha256": "879fb2f5bb2f0cee08971ba17fd2e98f304342c64622ce2ecad267a40ad430ef",
       "rows": 251,
       "first_date": "2021-01-04",
       "last_date": "2021-12-31",
-      "local_file": "data\\raw\\treasury_curve\\treasury_curve_2021.xml"
+      "local_file": "data/raw/treasury_curve/treasury_curve_2021.xml"
     },
     {
       "year": 2022,
       "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2022",
-      "retrieved_at_utc": "2026-09-28T05:57:41.029423+00:00",
-      "sha256": "78586e2f3e009b1c7b72c5ae98f29d9bb5763fcc0610884f3753931b30c13cc6",
+      "retrieved_at_utc": "2026-12-07T13:50:29.370933+00:00",
+      "sha256": "481fd6befcc78ab9b33733b66145d2dc0f8f9998297f821177abb10e0ea3a6ea",
       "rows": 249,
       "first_date": "2022-01-03",
       "last_date": "2022-12-30",
-      "local_file": "data\\raw\\treasury_curve\\treasury_curve_2022.xml"
+      "local_file": "data/raw/treasury_curve/treasury_curve_2022.xml"
     },
     {
       "year": 2023,
       "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2023",
-      "retrieved_at_utc": "2026-09-28T05:57:52.632192+00:00",
-      "sha256": "17cac37828c003778c61255c3e21b4636dd3c46259087b13d0872a4fdfdb7df9",
+      "retrieved_at_utc": "2026-12-07T13:50:29.403970+00:00",
+      "sha256": "51247a31172f9b0e9b33d81d270f148b97b58b6e935a4ecf31991ed9e017eed8",
       "rows": 250,
       "first_date": "2023-01-03",
       "last_date": "2023-12-29",
-      "local_file": "data\\raw\\treasury_curve\\treasury_curve_2023.xml"
+      "local_file": "data/raw/treasury_curve/treasury_curve_2023.xml"
     },
     {
       "year": 2024,
       "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2024",
-      "retrieved_at_utc": "2026-09-28T05:57:54.233564+00:00",
-      "sha256": "8fad964ccf07da8fd259dd66e4b67d8d631d89c3ee1fd70e82cc90201644a8dd",
+      "retrieved_at_utc": "2026-12-07T13:50:29.388808+00:00",
+      "sha256": "f83cea1dd355da1d341bb8d939479e4e3cfe7720b043b4b8d2e80b230819dc3a",
       "rows": 250,
       "first_date": "2024-01-02",
       "last_date": "2024-12-31",
-      "local_file": "data\\raw\\treasury_curve\\treasury_curve_2024.xml"
+      "local_file": "data/raw/treasury_curve/treasury_curve_2024.xml"
     },
     {
       "year": 2025,
       "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2025",
-      "retrieved_at_utc": "2026-09-28T05:57:56.004041+00:00",
-      "sha256": "0ed3275d16dd7f991ed893d2382ad961ac3abc5656c744067f62cd90d1e2f5c1",
+      "retrieved_at_utc": "2026-12-07T13:50:29.555431+00:00",
+      "sha256": "cc5379ee3ddf6f0abc6af82804a67a1d0a85f9b9b5c2fcc9d6755615c2e56972",
       "rows": 249,
       "first_date": "2025-01-02",
       "last_date": "2025-12-31",
-      "local_file": "data\\raw\\treasury_curve\\treasury_curve_2025.xml"
+      "local_file": "data/raw/treasury_curve/treasury_curve_2025.xml"
     },
     {
       "year": 2026,
       "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2026",
-      "retrieved_at_utc": "2026-09-28T05:57:57.608389+00:00",
-      "sha256": "4743d9954b92116967de6e96a14635ca16edce6e11842ea7653c2d2fde407933",
-      "rows": 185,
+      "retrieved_at_utc": "2026-12-07T13:50:29.541918+00:00",
+      "sha256": "cda4ef1c03a198c8d4f157aa191b7d36a981ddbf363bb12651c87c79341c125e",
+      "rows": 231,
       "first_date": "2026-01-02",
-      "last_date": "2026-09-25",
-      "local_file": "data\\raw\\treasury_curve\\treasury_curve_2026.xml"
+      "last_date": "2026-12-03",
+      "local_file": "data/raw/treasury_curve/treasury_curve_2026.xml"
     }
   ],
   "first_date": "2003-01-02",
-  "last_date": "2026-09-25",
-  "daily_observations": 5938,
+  "last_date": "2026-12-03",
+  "daily_observations": 5984,
   "latest": {
-    "date": "2026-09-25",
-    "two_year": 4.81,
-    "five_year": 4.98,
-    "ten_year": 5.17,
-    "level": 5.17,
-    "slope_2s10s": 0.3600000000000003,
-    "slope_5s10s": 0.1899999999999995,
-    "curvature": -0.019999999999998685,
-    "change_level": -0.009999999999999787,
-    "change_slope_2s10s": 0.05000000000000071,
-    "change_slope_5s10s": 0.040000000000000036,
-    "change_curvature": -0.02999999999999936
+    "date": "2026-12-03",
+    "two_year": 4.86,
+    "five_year": 4.92,
+    "ten_year": 5.08,
+    "level": 5.08,
+    "slope_2s10s": 0.21999999999999975,
+    "slope_5s10s": 0.16000000000000014,
+    "curvature": -0.10000000000000053,
+    "change_level": 0.009999999999999787,
+    "change_slope_2s10s": 0.009999999999999787,
+    "change_slope_5s10s": 0.0,
+    "change_curvature": 0.009999999999999787
   },
   "monthly_series": [
     {
@@ -3114,14 +3114,44 @@
       "curvature": -0.10999999999999943
     },
     {
-      "date": "2026-09-25",
-      "two_year": 4.81,
-      "five_year": 4.98,
-      "ten_year": 5.17,
-      "level": 5.17,
-      "slope_2s10s": 0.3600000000000003,
-      "slope_5s10s": 0.1899999999999995,
-      "curvature": -0.019999999999998685
+      "date": "2026-09-30",
+      "two_year": 4.88,
+      "five_year": 5.09,
+      "ten_year": 5.29,
+      "level": 5.29,
+      "slope_2s10s": 0.41000000000000014,
+      "slope_5s10s": 0.20000000000000018,
+      "curvature": 0.009999999999999787
+    },
+    {
+      "date": "2026-10-30",
+      "two_year": 4.56,
+      "five_year": 4.71,
+      "ten_year": 4.94,
+      "level": 4.94,
+      "slope_2s10s": 0.3800000000000008,
+      "slope_5s10s": 0.23000000000000043,
+      "curvature": -0.08000000000000007
+    },
+    {
+      "date": "2026-11-30",
+      "two_year": 4.74,
+      "five_year": 4.76,
+      "ten_year": 4.93,
+      "level": 4.93,
+      "slope_2s10s": 0.1899999999999995,
+      "slope_5s10s": 0.16999999999999993,
+      "curvature": -0.15000000000000036
+    },
+    {
+      "date": "2026-12-03",
+      "two_year": 4.86,
+      "five_year": 4.92,
+      "ten_year": 5.08,
+      "level": 5.08,
+      "slope_2s10s": 0.21999999999999975,
+      "slope_5s10s": 0.16000000000000014,
+      "curvature": -0.10000000000000053
     }
   ],
   "allocation_context": [
@@ -3130,36 +3160,36 @@
       "level": 4.16,
       "slope_2s10s": 2.3200000000000003,
       "curvature": 0.33999999999999986,
-      "SHY": 0.6520028882761,
-      "IEF": 0.1974136356548623,
-      "TLT": 0.15058347606903785
+      "SHY": 0.6520110966053415,
+      "IEF": 0.19740954584219958,
+      "TLT": 0.15057935755245894
     },
     {
       "date": "2004-02-27",
       "level": 3.99,
       "slope_2s10s": 2.33,
       "curvature": 0.3699999999999992,
-      "SHY": 0.7137728844249778,
-      "IEF": 0.17103981551670958,
-      "TLT": 0.11518730005831267
+      "SHY": 0.7137635368913237,
+      "IEF": 0.17104401241247455,
+      "TLT": 0.11519245069620183
     },
     {
       "date": "2004-03-31",
       "level": 3.86,
       "slope_2s10s": 2.26,
       "curvature": 0.13999999999999968,
-      "SHY": 0.6818611863243975,
-      "IEF": 0.20167022175240057,
-      "TLT": 0.11646859192320189
+      "SHY": 0.6819587172440549,
+      "IEF": 0.20160734903332297,
+      "TLT": 0.11643393372262213
     },
     {
       "date": "2004-04-30",
       "level": 4.53,
       "slope_2s10s": 2.22,
       "curvature": 0.41999999999999904,
-      "SHY": 0.7607296091711605,
-      "IEF": 0.14673801071675951,
-      "TLT": 0.09253238011207998
+      "SHY": 0.7607821183923349,
+      "IEF": 0.14670684818927301,
+      "TLT": 0.09251103341839201
     },
     {
       "date": "2004-05-28",
@@ -3193,126 +3223,126 @@
       "level": 4.13,
       "slope_2s10s": 1.7199999999999998,
       "curvature": 0.1200000000000001,
-      "SHY": 0.7145037651472324,
-      "IEF": 0.1701099461859551,
-      "TLT": 0.11538628866681255
+      "SHY": 0.7145207441651025,
+      "IEF": 0.1700965869044675,
+      "TLT": 0.11538266893043002
     },
     {
       "date": "2004-09-30",
       "level": 4.14,
       "slope_2s10s": 1.5099999999999998,
       "curvature": -0.009999999999999787,
-      "SHY": 0.6579135891403435,
-      "IEF": 0.19015706286383866,
-      "TLT": 0.15192934799581773
+      "SHY": 0.6579544400801662,
+      "IEF": 0.19013708141697386,
+      "TLT": 0.15190847850285977
     },
     {
       "date": "2004-10-29",
       "level": 4.05,
       "slope_2s10s": 1.4899999999999998,
       "curvature": -0.010000000000000675,
-      "SHY": 0.6780483858944145,
-      "IEF": 0.2026664528349845,
-      "TLT": 0.11928516127060089
+      "SHY": 0.678017526245348,
+      "IEF": 0.20267949994105788,
+      "TLT": 0.11930297381359416
     },
     {
       "date": "2004-11-30",
       "level": 4.36,
       "slope_2s10s": 1.3400000000000003,
       "curvature": 0.05999999999999961,
-      "SHY": 0.6916109699469395,
-      "IEF": 0.18442806522379504,
-      "TLT": 0.12396096482926544
+      "SHY": 0.6915886509175057,
+      "IEF": 0.18444435368783152,
+      "TLT": 0.12396699539466284
     },
     {
       "date": "2004-12-31",
       "level": 4.24,
       "slope_2s10s": 1.1600000000000001,
       "curvature": -0.0600000000000005,
-      "SHY": 0.6897090187493162,
-      "IEF": 0.19994569513088778,
-      "TLT": 0.11034528611979601
+      "SHY": 0.6896950714234292,
+      "IEF": 0.19995175052363678,
+      "TLT": 0.11035317805293408
     },
     {
       "date": "2005-01-31",
       "level": 4.14,
       "slope_2s10s": 0.8499999999999996,
       "curvature": -0.009999999999999787,
-      "SHY": 0.7871096476825407,
-      "IEF": 0.13950483701704866,
-      "TLT": 0.07338551530041063
+      "SHY": 0.7871410945389073,
+      "IEF": 0.13948475457583168,
+      "TLT": 0.07337415088526109
     },
     {
       "date": "2005-02-28",
       "level": 4.36,
       "slope_2s10s": 0.7700000000000005,
       "curvature": 0.04999999999999982,
-      "SHY": 0.6921356548256556,
-      "IEF": 0.20513824416232848,
-      "TLT": 0.10272610101201592
+      "SHY": 0.6922971758239697,
+      "IEF": 0.20504316878807669,
+      "TLT": 0.10265965538795357
     },
     {
       "date": "2005-03-31",
       "level": 4.5,
       "slope_2s10s": 0.7000000000000002,
       "curvature": 0.05999999999999961,
-      "SHY": 0.754628356752337,
-      "IEF": 0.16641242084787228,
-      "TLT": 0.07895922239979082
+      "SHY": 0.7546703364167809,
+      "IEF": 0.16638828797506633,
+      "TLT": 0.07894137560815273
     },
     {
       "date": "2005-04-29",
       "level": 4.21,
       "slope_2s10s": 0.5499999999999998,
       "curvature": -0.07000000000000028,
-      "SHY": 0.9118011425366573,
+      "SHY": 0.9118340678026975,
       "IEF": 0.0,
-      "TLT": 0.08819885746334269
+      "TLT": 0.08816593219730252
     },
     {
       "date": "2005-05-31",
       "level": 4.0,
       "slope_2s10s": 0.3999999999999999,
       "curvature": -0.08000000000000052,
-      "SHY": 0.7334708672035599,
-      "IEF": 0.16641206488434765,
-      "TLT": 0.10011706791209257
+      "SHY": 0.7334838069632131,
+      "IEF": 0.16639952147245038,
+      "TLT": 0.10011667156433646
     },
     {
       "date": "2005-06-30",
       "level": 3.94,
       "slope_2s10s": 0.2799999999999998,
       "curvature": -0.1599999999999997,
-      "SHY": 0.6904497586148558,
-      "IEF": 0.1992107082991383,
-      "TLT": 0.11033953308600597
+      "SHY": 0.6905042179563714,
+      "IEF": 0.19917723544891852,
+      "TLT": 0.11031854659470997
     },
     {
       "date": "2005-07-29",
       "level": 4.28,
       "slope_2s10s": 0.2600000000000007,
       "curvature": -0.05999999999999961,
-      "SHY": 0.7442193937231961,
-      "IEF": 0.16722610849220249,
-      "TLT": 0.08855449778460131
+      "SHY": 0.7441777267412071,
+      "IEF": 0.1672529744382886,
+      "TLT": 0.08856929882050424
     },
     {
       "date": "2005-08-31",
       "level": 4.02,
       "slope_2s10s": 0.17999999999999972,
       "curvature": -0.11999999999999922,
-      "SHY": 0.8890410765110298,
+      "SHY": 0.8890090271713799,
       "IEF": 0.0,
-      "TLT": 0.11095892348897021
+      "TLT": 0.1109909728286202
     },
     {
       "date": "2005-09-30",
       "level": 4.34,
       "slope_2s10s": 0.16000000000000014,
       "curvature": -0.16000000000000014,
-      "SHY": 0.8487631465843759,
+      "SHY": 0.8487372999861991,
       "IEF": 0.0,
-      "TLT": 0.15123685341562412
+      "TLT": 0.15126270001380093
     },
     {
       "date": "2005-10-31",
@@ -3346,27 +3376,27 @@
       "level": 4.53,
       "slope_2s10s": -0.009999999999999787,
       "curvature": -0.13000000000000078,
-      "SHY": 0.715703186919979,
-      "IEF": 0.1804727515044308,
-      "TLT": 0.10382406157559013
+      "SHY": 0.7156266568797374,
+      "IEF": 0.18052058860925768,
+      "TLT": 0.10385275451100509
     },
     {
       "date": "2006-02-28",
       "level": 4.55,
       "slope_2s10s": -0.14000000000000057,
       "curvature": -0.019999999999999574,
-      "SHY": 0.6689440076904293,
-      "IEF": 0.2088633339165246,
-      "TLT": 0.12219265839304619
+      "SHY": 0.6688699559263375,
+      "IEF": 0.20889937548339102,
+      "TLT": 0.12223066859027143
     },
     {
       "date": "2006-03-31",
       "level": 4.86,
       "slope_2s10s": 0.040000000000000036,
       "curvature": -0.040000000000000036,
-      "SHY": 0.6887939040805857,
-      "IEF": 0.20130536126302603,
-      "TLT": 0.10990073465638821
+      "SHY": 0.6889193927638732,
+      "IEF": 0.20122175837536266,
+      "TLT": 0.10985884886076412
     },
     {
       "date": "2006-04-28",
@@ -3409,45 +3439,45 @@
       "level": 4.74,
       "slope_2s10s": -0.04999999999999982,
       "curvature": -0.1299999999999999,
-      "SHY": 0.690446562252212,
-      "IEF": 0.20327013290779897,
-      "TLT": 0.10628330483998909
+      "SHY": 0.6905859816043302,
+      "IEF": 0.20318810728623474,
+      "TLT": 0.10622591110943518
     },
     {
       "date": "2006-09-29",
       "level": 4.64,
       "slope_2s10s": -0.07000000000000028,
       "curvature": -0.16999999999999993,
-      "SHY": 0.678881025279647,
-      "IEF": 0.1951539250939659,
-      "TLT": 0.12596504962638705
+      "SHY": 0.6788446158473395,
+      "IEF": 0.1951757810932749,
+      "TLT": 0.1259796030593857
     },
     {
       "date": "2006-10-31",
       "level": 4.61,
       "slope_2s10s": -0.09999999999999964,
       "curvature": -0.17999999999999972,
-      "SHY": 0.6789094567408521,
-      "IEF": 0.1990840461359088,
-      "TLT": 0.12200649712323897
+      "SHY": 0.6789845336425376,
+      "IEF": 0.19902958310948998,
+      "TLT": 0.12198588324797235
     },
     {
       "date": "2006-11-30",
       "level": 4.46,
       "slope_2s10s": -0.16000000000000014,
       "curvature": -0.17999999999999972,
-      "SHY": 0.6912733918986376,
-      "IEF": 0.19753148161699535,
-      "TLT": 0.11119512648436715
+      "SHY": 0.6912983475993554,
+      "IEF": 0.19750974003492716,
+      "TLT": 0.11119191236571745
     },
     {
       "date": "2006-12-29",
       "level": 4.71,
       "slope_2s10s": -0.11000000000000032,
       "curvature": -0.1299999999999999,
-      "SHY": 0.7058997865917225,
-      "IEF": 0.1786394029489063,
-      "TLT": 0.1154608104593713
+      "SHY": 0.7058399461350213,
+      "IEF": 0.17868428798228714,
+      "TLT": 0.11547576588269165
     },
     {
       "date": "2007-01-31",
@@ -3472,17 +3502,17 @@
       "level": 4.65,
       "slope_2s10s": 0.07000000000000028,
       "curvature": -0.15000000000000036,
-      "SHY": 0.6786208337152001,
-      "IEF": 0.20371706126136058,
-      "TLT": 0.11766210502343928
+      "SHY": 0.6786441415578872,
+      "IEF": 0.20370292210551702,
+      "TLT": 0.11765293633659567
     },
     {
       "date": "2007-04-30",
       "level": 4.63,
       "slope_2s10s": 0.03000000000000025,
       "curvature": -0.20999999999999996,
-      "SHY": 0.7128134366691175,
-      "IEF": 0.2871865633308826,
+      "SHY": 0.7128502105607648,
+      "IEF": 0.2871497894392353,
       "TLT": 0.0
     },
     {
@@ -3490,9 +3520,9 @@
       "level": 4.9,
       "slope_2s10s": -0.019999999999999574,
       "curvature": -0.09999999999999964,
-      "SHY": 0.6364510052339978,
-      "IEF": 0.2394715574440518,
-      "TLT": 0.12407743732195044
+      "SHY": 0.6364675360416445,
+      "IEF": 0.23947036683490994,
+      "TLT": 0.12406209712344553
     },
     {
       "date": "2007-06-29",
@@ -3517,8 +3547,8 @@
       "level": 4.54,
       "slope_2s10s": 0.3899999999999997,
       "curvature": -0.1900000000000004,
-      "SHY": 0.772978848985331,
-      "IEF": 0.227021151014669,
+      "SHY": 0.7729958371321968,
+      "IEF": 0.2270041628678032,
       "TLT": 0.0
     },
     {
@@ -3526,80 +3556,80 @@
       "level": 4.59,
       "slope_2s10s": 0.6199999999999997,
       "curvature": -0.09999999999999964,
-      "SHY": 0.5966387799053398,
-      "IEF": 0.2415498857482154,
-      "TLT": 0.1618113343464447
+      "SHY": 0.5966540863342819,
+      "IEF": 0.241539842306166,
+      "TLT": 0.16180607135955208
     },
     {
       "date": "2007-10-31",
       "level": 4.48,
       "slope_2s10s": 0.5400000000000005,
       "curvature": -0.09999999999999964,
-      "SHY": 0.6650567585203243,
-      "IEF": 0.20946649044790205,
-      "TLT": 0.1254767510317736
+      "SHY": 0.6650574039507658,
+      "IEF": 0.2094658197827532,
+      "TLT": 0.12547677626648093
     },
     {
       "date": "2007-11-30",
       "level": 3.97,
       "slope_2s10s": 0.9300000000000002,
       "curvature": -0.18999999999999995,
-      "SHY": 0.6584132653756074,
-      "IEF": 0.2022854920016318,
-      "TLT": 0.13930124262276095
+      "SHY": 0.6584173587688971,
+      "IEF": 0.20228512360101567,
+      "TLT": 0.1392975176300874
     },
     {
       "date": "2007-12-31",
       "level": 4.04,
       "slope_2s10s": 0.9900000000000002,
       "curvature": -0.1899999999999995,
-      "SHY": 0.604092687390635,
-      "IEF": 0.22222772700354015,
-      "TLT": 0.1736795856058249
+      "SHY": 0.6040571372259805,
+      "IEF": 0.22225324602120697,
+      "TLT": 0.17368961675281244
     },
     {
       "date": "2008-01-31",
       "level": 3.67,
       "slope_2s10s": 1.5,
       "curvature": -0.20000000000000018,
-      "SHY": 0.6750422084727383,
-      "IEF": 0.20337534825825135,
-      "TLT": 0.12158244326901023
+      "SHY": 0.6750247444422194,
+      "IEF": 0.20338542139185106,
+      "TLT": 0.12158983416592943
     },
     {
       "date": "2008-02-29",
       "level": 3.53,
       "slope_2s10s": 1.88,
       "curvature": -0.17999999999999972,
-      "SHY": 0.6822185849781824,
-      "IEF": 0.2030912072297107,
-      "TLT": 0.11469020779210683
+      "SHY": 0.6822313447043719,
+      "IEF": 0.2030846402798716,
+      "TLT": 0.11468401501575651
     },
     {
       "date": "2008-03-31",
       "level": 3.45,
       "slope_2s10s": 1.83,
       "curvature": -0.15000000000000036,
-      "SHY": 0.731630634898043,
-      "IEF": 0.16656307886574148,
-      "TLT": 0.1018062862362155
+      "SHY": 0.7316360142148338,
+      "IEF": 0.1665604281600303,
+      "TLT": 0.10180355762513596
     },
     {
       "date": "2008-04-30",
       "level": 3.77,
       "slope_2s10s": 1.48,
       "curvature": -4.440892098500626e-16,
-      "SHY": 0.6545726487825606,
-      "IEF": 0.2017448538187533,
-      "TLT": 0.1436824973986861
+      "SHY": 0.6545611575495159,
+      "IEF": 0.20175424998335653,
+      "TLT": 0.1436845924671274
     },
     {
       "date": "2008-05-30",
       "level": 4.06,
       "slope_2s10s": 1.3999999999999995,
       "curvature": 0.10000000000000053,
-      "SHY": 0.7465064626729463,
-      "IEF": 0.25349353732705376,
+      "SHY": 0.746556396995381,
+      "IEF": 0.2534436030046189,
       "TLT": 0.0
     },
     {
@@ -3625,63 +3655,63 @@
       "level": 3.83,
       "slope_2s10s": 1.4700000000000002,
       "curvature": 0.010000000000000231,
-      "SHY": 0.6748037458410359,
-      "IEF": 0.19490205085910672,
-      "TLT": 0.13029420329985736
+      "SHY": 0.6748164924843152,
+      "IEF": 0.19489915462082952,
+      "TLT": 0.13028435289485527
     },
     {
       "date": "2008-09-30",
       "level": 3.85,
       "slope_2s10s": 1.85,
       "curvature": 0.10999999999999988,
-      "SHY": 0.6958330615555479,
-      "IEF": 0.19033270149133277,
-      "TLT": 0.11383423695311923
+      "SHY": 0.6957318426817739,
+      "IEF": 0.1903978416237145,
+      "TLT": 0.11387031569451148
     },
     {
       "date": "2008-10-31",
       "level": 4.01,
       "slope_2s10s": 2.4499999999999997,
       "curvature": 0.02999999999999936,
-      "SHY": 0.640491277981706,
-      "IEF": 0.228428428774456,
-      "TLT": 0.13108029324383796
+      "SHY": 0.6405104695986124,
+      "IEF": 0.22841827501218334,
+      "TLT": 0.1310712553892042
     },
     {
       "date": "2008-11-28",
       "level": 2.93,
       "slope_2s10s": 1.9300000000000002,
       "curvature": -0.07000000000000028,
-      "SHY": 0.6819295859750827,
-      "IEF": 0.1905593672205734,
-      "TLT": 0.1275110468043438
+      "SHY": 0.6819340233639951,
+      "IEF": 0.19055723124094223,
+      "TLT": 0.12750874539506266
     },
     {
       "date": "2008-12-31",
       "level": 2.25,
       "slope_2s10s": 1.49,
       "curvature": 0.08999999999999986,
-      "SHY": 0.7711127914110822,
-      "IEF": 0.1573782591383855,
-      "TLT": 0.07150894945053231
+      "SHY": 0.7711139253222848,
+      "IEF": 0.1573775022276869,
+      "TLT": 0.07150857245002826
     },
     {
       "date": "2009-01-30",
       "level": 2.87,
       "slope_2s10s": 1.9300000000000002,
       "curvature": -0.10999999999999988,
-      "SHY": 0.7513115807676561,
-      "IEF": 0.16723279710486663,
-      "TLT": 0.08145562212747728
+      "SHY": 0.751308861234218,
+      "IEF": 0.16723534106837615,
+      "TLT": 0.08145579769740594
     },
     {
       "date": "2009-02-27",
       "level": 3.02,
       "slope_2s10s": 2.02,
       "curvature": -0.040000000000000036,
-      "SHY": 0.7372531710716734,
-      "IEF": 0.18723503238982445,
-      "TLT": 0.07551179653850207
+      "SHY": 0.7372414520921904,
+      "IEF": 0.18724352786370954,
+      "TLT": 0.07551502004410013
     },
     {
       "date": "2009-03-31",
@@ -3742,36 +3772,36 @@
       "level": 3.31,
       "slope_2s10s": 2.3600000000000003,
       "curvature": 0.3599999999999999,
-      "SHY": 0.7860124143630005,
-      "IEF": 0.14488061679401734,
-      "TLT": 0.06910696884298208
+      "SHY": 0.7860125223885523,
+      "IEF": 0.14487781113217607,
+      "TLT": 0.06910966647927157
     },
     {
       "date": "2009-10-30",
       "level": 3.41,
       "slope_2s10s": 2.5100000000000002,
       "curvature": 0.31000000000000005,
-      "SHY": 0.7724080680545178,
-      "IEF": 0.16004962904622233,
-      "TLT": 0.06754230289925982
+      "SHY": 0.7724459030522454,
+      "IEF": 0.16002321452166376,
+      "TLT": 0.06753088242609084
     },
     {
       "date": "2009-11-30",
       "level": 3.21,
       "slope_2s10s": 2.54,
       "curvature": 0.13999999999999968,
-      "SHY": 0.7602259679551177,
-      "IEF": 0.1615436255423108,
-      "TLT": 0.07823040650257154
+      "SHY": 0.7602902723317669,
+      "IEF": 0.16149689362851902,
+      "TLT": 0.07821283403971417
     },
     {
       "date": "2009-12-31",
       "level": 3.85,
       "slope_2s10s": 2.71,
       "curvature": 0.3900000000000001,
-      "SHY": 0.811254598610849,
-      "IEF": 0.12743491350739145,
-      "TLT": 0.061310487881759655
+      "SHY": 0.8112812250264885,
+      "IEF": 0.1274173953700054,
+      "TLT": 0.06130137960350604
     },
     {
       "date": "2010-01-29",
@@ -3787,8 +3817,8 @@
       "level": 3.61,
       "slope_2s10s": 2.8,
       "curvature": 0.17999999999999972,
-      "SHY": 0.8249846545085872,
-      "IEF": 0.17501534549141282,
+      "SHY": 0.8249884010513835,
+      "IEF": 0.17501159894861656,
       "TLT": 0.0
     },
     {
@@ -3805,80 +3835,80 @@
       "level": 3.69,
       "slope_2s10s": 2.7199999999999998,
       "curvature": 0.20000000000000062,
-      "SHY": 0.7738714301912292,
-      "IEF": 0.15129133596546504,
-      "TLT": 0.07483723384330587
+      "SHY": 0.7738001514503823,
+      "IEF": 0.15133943719311438,
+      "TLT": 0.07486041135650326
     },
     {
       "date": "2010-05-28",
       "level": 3.31,
       "slope_2s10s": 2.55,
       "curvature": 0.13000000000000034,
-      "SHY": 0.7260289195901277,
-      "IEF": 0.17351777720402708,
-      "TLT": 0.1004533032058452
+      "SHY": 0.7260397398481239,
+      "IEF": 0.17351370769665742,
+      "TLT": 0.10044655245521882
     },
     {
       "date": "2010-06-30",
       "level": 2.97,
       "slope_2s10s": 2.3600000000000003,
       "curvature": 0.0,
-      "SHY": 0.7919199950321572,
-      "IEF": 0.14884505258428005,
-      "TLT": 0.059234952383562856
+      "SHY": 0.7918728270797286,
+      "IEF": 0.14887760280714335,
+      "TLT": 0.05924957011312799
     },
     {
       "date": "2010-07-30",
       "level": 2.94,
       "slope_2s10s": 2.3899999999999997,
       "curvature": -0.2899999999999996,
-      "SHY": 0.8230793001460874,
-      "IEF": 0.11776413918879447,
-      "TLT": 0.059156560665118076
+      "SHY": 0.8231102775421958,
+      "IEF": 0.1177412830905317,
+      "TLT": 0.05914843936727256
     },
     {
       "date": "2010-08-31",
       "level": 2.47,
       "slope_2s10s": 2.0,
       "curvature": -0.2799999999999998,
-      "SHY": 0.8344346646568362,
-      "IEF": 0.11518857877324881,
-      "TLT": 0.05037675656991485
+      "SHY": 0.8344214601925709,
+      "IEF": 0.11519701119148713,
+      "TLT": 0.050381528615942
     },
     {
       "date": "2010-09-30",
       "level": 2.53,
       "slope_2s10s": 2.11,
       "curvature": -0.4099999999999997,
-      "SHY": 0.8557956125248886,
-      "IEF": 0.09964884699909674,
-      "TLT": 0.04455554047601472
+      "SHY": 0.8557425695358121,
+      "IEF": 0.0996866182433596,
+      "TLT": 0.04457081222082827
     },
     {
       "date": "2010-10-29",
       "level": 2.63,
       "slope_2s10s": 2.29,
       "curvature": -0.6300000000000001,
-      "SHY": 0.8703265338734144,
-      "IEF": 0.09032647973561331,
-      "TLT": 0.039346986390972456
+      "SHY": 0.8703368289354301,
+      "IEF": 0.09031747318483171,
+      "TLT": 0.039345697879738274
     },
     {
       "date": "2010-11-30",
       "level": 2.81,
       "slope_2s10s": 2.36,
       "curvature": -0.3200000000000003,
-      "SHY": 0.8441126140034751,
-      "IEF": 0.10571999696851819,
-      "TLT": 0.05016738902800665
+      "SHY": 0.8440636104000381,
+      "IEF": 0.10575436791473279,
+      "TLT": 0.05018202168522909
     },
     {
       "date": "2010-12-31",
       "level": 3.3,
       "slope_2s10s": 2.69,
       "curvature": 0.10999999999999988,
-      "SHY": 0.8806701109344985,
-      "IEF": 0.11932988906550145,
+      "SHY": 0.8806831695890505,
+      "IEF": 0.11931683041094959,
       "TLT": 0.0
     },
     {
@@ -3922,99 +3952,99 @@
       "level": 3.05,
       "slope_2s10s": 2.5999999999999996,
       "curvature": -0.14000000000000012,
-      "SHY": 0.7645474798239486,
-      "IEF": 0.15687059208603193,
-      "TLT": 0.0785819280900195
+      "SHY": 0.7644800097455834,
+      "IEF": 0.15691594299386177,
+      "TLT": 0.07860404726055482
     },
     {
       "date": "2011-06-30",
       "level": 3.18,
       "slope_2s10s": 2.73,
       "curvature": -0.11000000000000032,
-      "SHY": 0.8209115870477767,
-      "IEF": 0.12350046204510193,
-      "TLT": 0.055587950907121396
+      "SHY": 0.820984075234813,
+      "IEF": 0.12344834621055688,
+      "TLT": 0.05556757855463011
     },
     {
       "date": "2011-07-29",
       "level": 2.82,
       "slope_2s10s": 2.46,
       "curvature": -0.47999999999999954,
-      "SHY": 0.8044026964647657,
-      "IEF": 0.12301410223430041,
-      "TLT": 0.07258320130093389
+      "SHY": 0.8044428477738279,
+      "IEF": 0.1229908663599338,
+      "TLT": 0.07256628586623828
     },
     {
       "date": "2011-08-31",
       "level": 2.23,
       "slope_2s10s": 2.03,
       "curvature": -0.51,
-      "SHY": 0.8428873919772949,
-      "IEF": 0.10410485110546484,
-      "TLT": 0.0530077569172402
+      "SHY": 0.8428674587838778,
+      "IEF": 0.10411807010969147,
+      "TLT": 0.053014471106430774
     },
     {
       "date": "2011-09-30",
       "level": 1.92,
       "slope_2s10s": 1.67,
       "curvature": -0.25,
-      "SHY": 0.9365861750617409,
-      "IEF": 0.046136936470658765,
-      "TLT": 0.017276888467600372
+      "SHY": 0.9366032428958591,
+      "IEF": 0.046124220871995775,
+      "TLT": 0.017272536232145145
     },
     {
       "date": "2011-10-31",
       "level": 2.17,
       "slope_2s10s": 1.92,
       "curvature": -0.43999999999999995,
-      "SHY": 0.9097673723690183,
-      "IEF": 0.06909640237070436,
-      "TLT": 0.021136225260277287
+      "SHY": 0.9097095973771531,
+      "IEF": 0.06914093929123043,
+      "TLT": 0.021149463331616554
     },
     {
       "date": "2011-11-30",
       "level": 2.08,
       "slope_2s10s": 1.83,
       "curvature": -0.41000000000000014,
-      "SHY": 0.9080908584460982,
-      "IEF": 0.06626813029848425,
-      "TLT": 0.025641011255417494
+      "SHY": 0.9080730818160607,
+      "IEF": 0.06628155917323102,
+      "TLT": 0.025645359010708153
     },
     {
       "date": "2011-12-30",
       "level": 1.89,
       "slope_2s10s": 1.64,
       "curvature": -0.48,
-      "SHY": 0.980754789205033,
+      "SHY": 0.9807514455537866,
       "IEF": 0.0,
-      "TLT": 0.019245210794967122
+      "TLT": 0.019248554446213456
     },
     {
       "date": "2012-01-31",
       "level": 1.83,
       "slope_2s10s": 1.61,
       "curvature": -0.6300000000000001,
-      "SHY": 0.9241508744748286,
-      "IEF": 0.05654831282441016,
-      "TLT": 0.019300812700761196
+      "SHY": 0.9241316245671165,
+      "IEF": 0.05656292505190425,
+      "TLT": 0.019305450380979302
     },
     {
       "date": "2012-02-29",
       "level": 1.98,
       "slope_2s10s": 1.68,
       "curvature": -0.54,
-      "SHY": 0.913047263407805,
-      "IEF": 0.062018396009793114,
-      "TLT": 0.02493434058240184
+      "SHY": 0.9130539529730574,
+      "IEF": 0.06201323830014398,
+      "TLT": 0.024932808726798674
     },
     {
       "date": "2012-03-30",
       "level": 2.23,
       "slope_2s10s": 1.9,
       "curvature": -0.48,
-      "SHY": 0.901643017881373,
-      "IEF": 0.0706959145517698,
-      "TLT": 0.02766106756685719
+      "SHY": 0.9016453822955341,
+      "IEF": 0.07069306538557403,
+      "TLT": 0.0276615523188918
     },
     {
       "date": "2012-04-30",
@@ -4039,44 +4069,44 @@
       "level": 1.67,
       "slope_2s10s": 1.3399999999999999,
       "curvature": -0.56,
-      "SHY": 0.8832194711213718,
-      "IEF": 0.08621505668014107,
-      "TLT": 0.030565472198487254
+      "SHY": 0.8833319894926678,
+      "IEF": 0.086131843193685,
+      "TLT": 0.03053616731364717
     },
     {
       "date": "2012-07-31",
       "level": 1.51,
       "slope_2s10s": 1.28,
       "curvature": -0.54,
-      "SHY": 0.929124189892158,
-      "IEF": 0.0499652844787602,
-      "TLT": 0.020910525629081935
+      "SHY": 0.9291034839430075,
+      "IEF": 0.04998001111306385,
+      "TLT": 0.02091650494392875
     },
     {
       "date": "2012-08-31",
       "level": 1.57,
       "slope_2s10s": 1.35,
       "curvature": -0.6100000000000001,
-      "SHY": 0.8831238442810857,
-      "IEF": 0.08565636533204816,
-      "TLT": 0.031219790386866068
+      "SHY": 0.8831586084510472,
+      "IEF": 0.08563228151333901,
+      "TLT": 0.031209110035613927
     },
     {
       "date": "2012-09-28",
       "level": 1.65,
       "slope_2s10s": 1.42,
       "curvature": -0.6399999999999999,
-      "SHY": 0.897826527211846,
-      "IEF": 0.07279628999696516,
-      "TLT": 0.029377182791188918
+      "SHY": 0.897855111692527,
+      "IEF": 0.07277537374143789,
+      "TLT": 0.029369514566035097
     },
     {
       "date": "2012-10-31",
       "level": 1.72,
       "slope_2s10s": 1.42,
       "curvature": -0.5800000000000001,
-      "SHY": 0.9311889724320019,
-      "IEF": 0.06881102756799806,
+      "SHY": 0.931274464638198,
+      "IEF": 0.06872553536180204,
       "TLT": 0.0
     },
     {
@@ -4093,8 +4123,8 @@
       "level": 1.78,
       "slope_2s10s": 1.53,
       "curvature": -0.5900000000000001,
-      "SHY": 0.9228315501289667,
-      "IEF": 0.0771684498710333,
+      "SHY": 0.922833024251964,
+      "IEF": 0.07716697574803612,
       "TLT": 0.0
     },
     {
@@ -4129,8 +4159,8 @@
       "level": 1.7,
       "slope_2s10s": 1.48,
       "curvature": -0.5599999999999998,
-      "SHY": 0.9384452574099315,
-      "IEF": 0.06155474259006852,
+      "SHY": 0.9383850003810966,
+      "IEF": 0.06161499961890334,
       "TLT": 0.0
     },
     {
@@ -4138,9 +4168,9 @@
       "level": 2.16,
       "slope_2s10s": 1.86,
       "curvature": -0.3600000000000001,
-      "SHY": 0.932172377847804,
-      "IEF": 0.05199163304106628,
-      "TLT": 0.015835989111129573
+      "SHY": 0.9321679432065497,
+      "IEF": 0.05199552806042803,
+      "TLT": 0.015836528733022246
     },
     {
       "date": "2013-06-28",
@@ -4183,27 +4213,27 @@
       "level": 2.57,
       "slope_2s10s": 2.26,
       "curvature": -0.2599999999999998,
-      "SHY": 0.8322452297052185,
-      "IEF": 0.10536955721191078,
-      "TLT": 0.06238521308287073
+      "SHY": 0.8322457502996442,
+      "IEF": 0.10537130302426594,
+      "TLT": 0.06238294667608987
     },
     {
       "date": "2013-11-29",
       "level": 2.75,
       "slope_2s10s": 2.4699999999999998,
       "curvature": -0.29000000000000004,
-      "SHY": 0.8427849963226464,
-      "IEF": 0.10473049560511873,
-      "TLT": 0.052484508072234794
+      "SHY": 0.8428743630402603,
+      "IEF": 0.10467248434769152,
+      "TLT": 0.052453152612048144
     },
     {
       "date": "2013-12-31",
       "level": 3.04,
       "slope_2s10s": 2.66,
       "curvature": 0.08000000000000007,
-      "SHY": 0.8977269168093248,
-      "IEF": 0.06998639861592043,
-      "TLT": 0.03228668457475474
+      "SHY": 0.8977770266884293,
+      "IEF": 0.06995128578259428,
+      "TLT": 0.03227168752897646
     },
     {
       "date": "2014-01-31",
@@ -4219,135 +4249,135 @@
       "level": 2.66,
       "slope_2s10s": 2.33,
       "curvature": 0.029999999999999805,
-      "SHY": 0.8203156222123031,
-      "IEF": 0.10937147739985804,
-      "TLT": 0.07031290038783891
+      "SHY": 0.8202289646450596,
+      "IEF": 0.1094294577788013,
+      "TLT": 0.07034157757613922
     },
     {
       "date": "2014-03-31",
       "level": 2.73,
       "slope_2s10s": 2.29,
       "curvature": 0.29000000000000004,
-      "SHY": 0.8648471328448667,
-      "IEF": 0.09160018430506235,
-      "TLT": 0.04355268285007103
+      "SHY": 0.8648008422274358,
+      "IEF": 0.09163074215847057,
+      "TLT": 0.043568415614093664
     },
     {
       "date": "2014-04-30",
       "level": 2.67,
       "slope_2s10s": 2.25,
       "curvature": 0.29000000000000004,
-      "SHY": 0.8179064551289442,
-      "IEF": 0.11939264281242952,
-      "TLT": 0.06270090205862637
+      "SHY": 0.8179197752098236,
+      "IEF": 0.11938480880009078,
+      "TLT": 0.06269541599008557
     },
     {
       "date": "2014-05-30",
       "level": 2.48,
       "slope_2s10s": 2.11,
       "curvature": 0.22999999999999998,
-      "SHY": 0.8291472520213061,
-      "IEF": 0.11305357345012589,
-      "TLT": 0.05779917452856794
+      "SHY": 0.829092612446029,
+      "IEF": 0.11309166958344274,
+      "TLT": 0.057815717970528285
     },
     {
       "date": "2014-06-30",
       "level": 2.53,
       "slope_2s10s": 2.0599999999999996,
       "curvature": 0.24000000000000066,
-      "SHY": 0.8813630268375839,
-      "IEF": 0.08612737052108171,
-      "TLT": 0.03250960264133437
+      "SHY": 0.8813235210389967,
+      "IEF": 0.08615580837822025,
+      "TLT": 0.0325206705827831
     },
     {
       "date": "2014-07-31",
       "level": 2.58,
       "slope_2s10s": 2.05,
       "curvature": 0.41000000000000014,
-      "SHY": 0.8211637988071728,
-      "IEF": 0.12581254731413438,
-      "TLT": 0.053023653878692754
+      "SHY": 0.8211622909361787,
+      "IEF": 0.12581256750206726,
+      "TLT": 0.05302514156175407
     },
     {
       "date": "2014-08-29",
       "level": 2.35,
       "slope_2s10s": 1.87,
       "curvature": 0.4299999999999997,
-      "SHY": 0.8373431522147541,
-      "IEF": 0.11283650496250587,
-      "TLT": 0.04982034282274001
+      "SHY": 0.8373348162837713,
+      "IEF": 0.11284328108748129,
+      "TLT": 0.049821902628747326
     },
     {
       "date": "2014-09-30",
       "level": 2.52,
       "slope_2s10s": 1.94,
       "curvature": 0.45999999999999996,
-      "SHY": 0.8092157254464906,
-      "IEF": 0.13933300652235509,
-      "TLT": 0.0514512680311544
+      "SHY": 0.8092431236498325,
+      "IEF": 0.13931435217134558,
+      "TLT": 0.0514425241788219
     },
     {
       "date": "2014-10-31",
       "level": 2.35,
       "slope_2s10s": 1.85,
       "curvature": 0.3900000000000001,
-      "SHY": 0.7961675936378948,
-      "IEF": 0.14760362434064095,
-      "TLT": 0.0562287820214642
+      "SHY": 0.7959890710022761,
+      "IEF": 0.14773045631553372,
+      "TLT": 0.05628047268219027
     },
     {
       "date": "2014-11-28",
       "level": 2.18,
       "slope_2s10s": 1.7100000000000002,
       "curvature": 0.3299999999999996,
-      "SHY": 0.7658428059074674,
-      "IEF": 0.15449327444388639,
-      "TLT": 0.07966391964864615
+      "SHY": 0.765868321191539,
+      "IEF": 0.15447436528812605,
+      "TLT": 0.07965731352033492
     },
     {
       "date": "2014-12-31",
       "level": 2.17,
       "slope_2s10s": 1.5,
       "curvature": 0.45999999999999996,
-      "SHY": 0.8403800339440674,
-      "IEF": 0.10912796338576027,
-      "TLT": 0.05049200267017238
+      "SHY": 0.840306309517053,
+      "IEF": 0.10917322257421892,
+      "TLT": 0.050520467908727974
     },
     {
       "date": "2015-01-30",
       "level": 1.68,
       "slope_2s10s": 1.21,
       "curvature": 0.20999999999999996,
-      "SHY": 0.7970875163196303,
-      "IEF": 0.1378522186850359,
-      "TLT": 0.06506026499533371
+      "SHY": 0.7970792996600119,
+      "IEF": 0.13785863021412134,
+      "TLT": 0.06506207012586673
     },
     {
       "date": "2015-02-27",
       "level": 2.0,
       "slope_2s10s": 1.37,
       "curvature": 0.3700000000000001,
-      "SHY": 0.839126811267014,
-      "IEF": 0.11061567040931185,
-      "TLT": 0.050257518323674116
+      "SHY": 0.8391161627901375,
+      "IEF": 0.11062246917838507,
+      "TLT": 0.050261368031477426
     },
     {
       "date": "2015-03-31",
       "level": 1.94,
       "slope_2s10s": 1.38,
       "curvature": 0.2400000000000002,
-      "SHY": 0.8136961981855705,
-      "IEF": 0.12654182369885494,
-      "TLT": 0.05976197811557459
+      "SHY": 0.8136907663813591,
+      "IEF": 0.1265450146525047,
+      "TLT": 0.05976421896613639
     },
     {
       "date": "2015-04-30",
       "level": 2.05,
       "slope_2s10s": 1.4699999999999998,
       "curvature": 0.22999999999999998,
-      "SHY": 0.8102469031241154,
-      "IEF": 0.13019263367070288,
-      "TLT": 0.05956046320518169
+      "SHY": 0.8102777460303577,
+      "IEF": 0.13017174250163055,
+      "TLT": 0.059550511468011734
     },
     {
       "date": "2015-05-29",
@@ -4363,8 +4393,8 @@
       "level": 2.35,
       "slope_2s10s": 1.71,
       "curvature": 0.2699999999999996,
-      "SHY": 0.8897068787550597,
-      "IEF": 0.11029312124494021,
+      "SHY": 0.8896553299289562,
+      "IEF": 0.11034467007104373,
       "TLT": 0.0
     },
     {
@@ -4381,45 +4411,45 @@
       "level": 2.21,
       "slope_2s10s": 1.47,
       "curvature": 0.1299999999999999,
-      "SHY": 0.8298238920907492,
-      "IEF": 0.12093516645236457,
-      "TLT": 0.04924094145688612
+      "SHY": 0.8298110050452525,
+      "IEF": 0.12094508209479125,
+      "TLT": 0.0492439128599562
     },
     {
       "date": "2015-09-30",
       "level": 2.06,
       "slope_2s10s": 1.42,
       "curvature": 0.040000000000000036,
-      "SHY": 0.8010117873153559,
-      "IEF": 0.14278390074749114,
-      "TLT": 0.05620431193715302
+      "SHY": 0.8009869499536628,
+      "IEF": 0.14280068978495897,
+      "TLT": 0.056212360261378186
     },
     {
       "date": "2015-10-30",
       "level": 2.16,
       "slope_2s10s": 1.4100000000000001,
       "curvature": 0.1299999999999999,
-      "SHY": 0.8049426728247203,
-      "IEF": 0.14122792155101144,
-      "TLT": 0.05382940562426814
+      "SHY": 0.8049781861843661,
+      "IEF": 0.14120233323817577,
+      "TLT": 0.05381948057745806
     },
     {
       "date": "2015-11-30",
       "level": 2.21,
       "slope_2s10s": 1.27,
       "curvature": 0.1499999999999999,
-      "SHY": 0.8007007367802188,
-      "IEF": 0.13519020472498633,
-      "TLT": 0.064109058494795
+      "SHY": 0.8006816631712708,
+      "IEF": 0.1352015589212356,
+      "TLT": 0.06411677790749357
     },
     {
       "date": "2015-12-31",
       "level": 2.27,
       "slope_2s10s": 1.21,
       "curvature": 0.18999999999999995,
-      "SHY": 0.7799578968451967,
-      "IEF": 0.15309109567837154,
-      "TLT": 0.06695100747643173
+      "SHY": 0.7799204422852822,
+      "IEF": 0.15311818613130249,
+      "TLT": 0.06696137158341532
     },
     {
       "date": "2016-01-29",
@@ -4435,72 +4465,72 @@
       "level": 1.74,
       "slope_2s10s": 0.96,
       "curvature": -0.08000000000000007,
-      "SHY": 0.804946162146366,
-      "IEF": 0.14219808225018093,
-      "TLT": 0.052855755603453146
+      "SHY": 0.8049014887240811,
+      "IEF": 0.14223072012549529,
+      "TLT": 0.05286779115042373
     },
     {
       "date": "2016-03-31",
       "level": 1.78,
       "slope_2s10s": 1.05,
       "curvature": -0.09000000000000008,
-      "SHY": 0.7891263797789244,
-      "IEF": 0.15064659210211792,
-      "TLT": 0.060227028118957644
+      "SHY": 0.789165849376413,
+      "IEF": 0.150618972069083,
+      "TLT": 0.0602151785545039
     },
     {
       "date": "2016-04-29",
       "level": 1.83,
       "slope_2s10s": 1.06,
       "curvature": -0.040000000000000036,
-      "SHY": 0.7423365933844592,
-      "IEF": 0.17088930755670634,
-      "TLT": 0.08677409905883447
+      "SHY": 0.7423795709697915,
+      "IEF": 0.17085574649672552,
+      "TLT": 0.08676468253348307
     },
     {
       "date": "2016-05-31",
       "level": 1.84,
       "slope_2s10s": 0.9700000000000001,
       "curvature": 0.030000000000000027,
-      "SHY": 0.8242305365061842,
-      "IEF": 0.1226752824201704,
-      "TLT": 0.05309418107364544
+      "SHY": 0.8242398000344243,
+      "IEF": 0.12266947782756084,
+      "TLT": 0.05309072213801488
     },
     {
       "date": "2016-06-30",
       "level": 1.49,
       "slope_2s10s": 0.91,
       "curvature": -0.050000000000000044,
-      "SHY": 0.7671365242202012,
-      "IEF": 0.1569971575338854,
-      "TLT": 0.07586631824591336
+      "SHY": 0.7671221165539885,
+      "IEF": 0.1570039822125965,
+      "TLT": 0.07587390123341507
     },
     {
       "date": "2016-07-29",
       "level": 1.46,
       "slope_2s10s": 0.7899999999999999,
       "curvature": -0.06999999999999984,
-      "SHY": 0.812155076169135,
-      "IEF": 0.1279033594681797,
-      "TLT": 0.05994156436268524
+      "SHY": 0.8121958379466937,
+      "IEF": 0.12787387516883694,
+      "TLT": 0.05993028688446933
     },
     {
       "date": "2016-08-31",
       "level": 1.58,
       "slope_2s10s": 0.78,
       "curvature": -2.220446049250313e-16,
-      "SHY": 0.8000858645119344,
-      "IEF": 0.14634296698683194,
-      "TLT": 0.053571168501233606
+      "SHY": 0.8000963922182287,
+      "IEF": 0.146336564615804,
+      "TLT": 0.053567043165967214
     },
     {
       "date": "2016-09-30",
       "level": 1.6,
       "slope_2s10s": 0.8300000000000001,
       "curvature": -0.0900000000000003,
-      "SHY": 0.7691331025507658,
-      "IEF": 0.16128738136715898,
-      "TLT": 0.06957951608207524
+      "SHY": 0.7692404787385999,
+      "IEF": 0.16121196017373082,
+      "TLT": 0.06954756108766927
     },
     {
       "date": "2016-10-31",
@@ -4552,72 +4582,72 @@
       "level": 2.4,
       "slope_2s10s": 1.13,
       "curvature": 0.18999999999999995,
-      "SHY": 0.7862341462538875,
-      "IEF": 0.1456778015088746,
-      "TLT": 0.06808805223723782
+      "SHY": 0.7862367385424218,
+      "IEF": 0.14567543282503254,
+      "TLT": 0.06808782863254557
     },
     {
       "date": "2017-04-28",
       "level": 2.29,
       "slope_2s10s": 1.01,
       "curvature": 0.04999999999999982,
-      "SHY": 0.7712096576242184,
-      "IEF": 0.15189732326266658,
-      "TLT": 0.07689301911311491
+      "SHY": 0.7711703494086823,
+      "IEF": 0.15192292611730657,
+      "TLT": 0.07690672447401116
     },
     {
       "date": "2017-05-31",
       "level": 2.21,
       "slope_2s10s": 0.9299999999999999,
       "curvature": 0.009999999999999787,
-      "SHY": 0.7540810901097473,
-      "IEF": 0.16676851623372138,
-      "TLT": 0.07915039365653136
+      "SHY": 0.754069712582307,
+      "IEF": 0.16677751593233214,
+      "TLT": 0.0791527714853607
     },
     {
       "date": "2017-06-30",
       "level": 2.31,
       "slope_2s10s": 0.9300000000000002,
       "curvature": 0.08999999999999986,
-      "SHY": 0.7719452105715761,
-      "IEF": 0.14897474387850745,
-      "TLT": 0.07908004554991654
+      "SHY": 0.7720700336023198,
+      "IEF": 0.14889311364941454,
+      "TLT": 0.0790368527482657
     },
     {
       "date": "2017-07-31",
       "level": 2.3,
       "slope_2s10s": 0.9599999999999997,
       "curvature": 0.040000000000000036,
-      "SHY": 0.8020063986965869,
-      "IEF": 0.1409452640235917,
-      "TLT": 0.05704833727982131
+      "SHY": 0.8021655719471611,
+      "IEF": 0.14083178531894552,
+      "TLT": 0.05700264273389335
     },
     {
       "date": "2017-08-31",
       "level": 2.12,
       "slope_2s10s": 0.79,
       "curvature": -0.050000000000000266,
-      "SHY": 0.7950518772847049,
-      "IEF": 0.1442223191869829,
-      "TLT": 0.06072580352831229
+      "SHY": 0.7950137719023489,
+      "IEF": 0.1442473013027545,
+      "TLT": 0.06073892679489661
     },
     {
       "date": "2017-09-29",
       "level": 2.33,
       "slope_2s10s": 0.8600000000000001,
       "curvature": 0.040000000000000036,
-      "SHY": 0.7246679726594032,
-      "IEF": 0.18989491366488429,
-      "TLT": 0.08543711367571262
+      "SHY": 0.7245709017561199,
+      "IEF": 0.18996373655890464,
+      "TLT": 0.08546536168497547
     },
     {
       "date": "2017-10-31",
       "level": 2.38,
       "slope_2s10s": 0.7799999999999998,
       "curvature": 0.03999999999999959,
-      "SHY": 0.8229638530072161,
-      "IEF": 0.12379134225371134,
-      "TLT": 0.053244804739072664
+      "SHY": 0.8230015275487529,
+      "IEF": 0.12376467148295474,
+      "TLT": 0.053233800968292305
     },
     {
       "date": "2017-11-30",
@@ -4642,9 +4672,9 @@
       "level": 2.72,
       "slope_2s10s": 0.5800000000000001,
       "curvature": 0.17999999999999972,
-      "SHY": 0.9460629188102211,
+      "SHY": 0.9461112544692123,
       "IEF": 0.0,
-      "TLT": 0.05393708118977887
+      "TLT": 0.05388874553078767
     },
     {
       "date": "2018-02-28",
@@ -4687,36 +4717,36 @@
       "level": 2.85,
       "slope_2s10s": 0.33000000000000007,
       "curvature": 0.08999999999999986,
-      "SHY": 0.7487794746276658,
-      "IEF": 0.16944203702205046,
-      "TLT": 0.08177848835028373
+      "SHY": 0.7487422700740746,
+      "IEF": 0.1694688444947098,
+      "TLT": 0.08178888543121555
     },
     {
       "date": "2018-07-31",
       "level": 2.96,
       "slope_2s10s": 0.29000000000000004,
       "curvature": 0.07000000000000028,
-      "SHY": 0.7749110347335788,
-      "IEF": 0.1551203588945709,
-      "TLT": 0.06996860637185026
+      "SHY": 0.7749039641380823,
+      "IEF": 0.15512044903761915,
+      "TLT": 0.06997558682429846
     },
     {
       "date": "2018-08-31",
       "level": 2.86,
       "slope_2s10s": 0.23999999999999977,
       "curvature": 4.440892098500626e-16,
-      "SHY": 0.833567815976128,
-      "IEF": 0.12115768362043047,
-      "TLT": 0.04527450040344162
+      "SHY": 0.8335495643921759,
+      "IEF": 0.12116912179948401,
+      "TLT": 0.04528131380834011
     },
     {
       "date": "2018-09-28",
       "level": 3.05,
       "slope_2s10s": 0.23999999999999977,
       "curvature": 0.020000000000000018,
-      "SHY": 0.763957449030581,
-      "IEF": 0.16506574432309784,
-      "TLT": 0.07097680664632104
+      "SHY": 0.7639899004281747,
+      "IEF": 0.16504116369823577,
+      "TLT": 0.0709689358735896
     },
     {
       "date": "2018-10-31",
@@ -4750,99 +4780,99 @@
       "level": 2.63,
       "slope_2s10s": 0.17999999999999972,
       "curvature": -0.21999999999999975,
-      "SHY": 0.7208448382197258,
-      "IEF": 0.19641740435621724,
-      "TLT": 0.08273775742405695
+      "SHY": 0.7208226590797744,
+      "IEF": 0.19643344198300292,
+      "TLT": 0.08274389893722277
     },
     {
       "date": "2019-02-28",
       "level": 2.73,
       "slope_2s10s": 0.20999999999999996,
       "curvature": -0.20999999999999996,
-      "SHY": 0.7042408487866052,
-      "IEF": 0.18330157714772302,
-      "TLT": 0.11245757406567186
+      "SHY": 0.7042337392565551,
+      "IEF": 0.18330467915871437,
+      "TLT": 0.11246158158473063
     },
     {
       "date": "2019-03-29",
       "level": 2.41,
       "slope_2s10s": 0.14000000000000012,
       "curvature": -0.2200000000000002,
-      "SHY": 0.7573618467446516,
-      "IEF": 0.16024146829919236,
-      "TLT": 0.08239668495615615
+      "SHY": 0.7573355055870828,
+      "IEF": 0.1602596938702683,
+      "TLT": 0.08240480054264877
     },
     {
       "date": "2019-04-30",
       "level": 2.51,
       "slope_2s10s": 0.23999999999999977,
       "curvature": -0.2200000000000002,
-      "SHY": 0.750900678758986,
-      "IEF": 0.16754609054193048,
-      "TLT": 0.08155323069908357
+      "SHY": 0.7508690333994839,
+      "IEF": 0.16757009273680992,
+      "TLT": 0.08156087386370614
     },
     {
       "date": "2019-05-31",
       "level": 2.14,
       "slope_2s10s": 0.19000000000000017,
       "curvature": -0.2300000000000002,
-      "SHY": 0.7726729837599255,
-      "IEF": 0.15261751590682446,
-      "TLT": 0.07470950033324994
+      "SHY": 0.7726950088672675,
+      "IEF": 0.15260529878971285,
+      "TLT": 0.0746996923430196
     },
     {
       "date": "2019-06-28",
       "level": 2.0,
       "slope_2s10s": 0.25,
       "curvature": -0.22999999999999998,
-      "SHY": 0.7112773080356787,
-      "IEF": 0.186218972003,
-      "TLT": 0.10250371996132132
+      "SHY": 0.711290873880678,
+      "IEF": 0.18620699987131928,
+      "TLT": 0.1025021262480027
     },
     {
       "date": "2019-07-31",
       "level": 2.02,
       "slope_2s10s": 0.13000000000000012,
       "curvature": -0.22999999999999976,
-      "SHY": 0.6833562257716257,
-      "IEF": 0.21607309414513745,
-      "TLT": 0.10057068008323687
+      "SHY": 0.6833714466614691,
+      "IEF": 0.21606375929456925,
+      "TLT": 0.10056479404396167
     },
     {
       "date": "2019-08-30",
       "level": 1.5,
       "slope_2s10s": 0.0,
       "curvature": -0.2200000000000002,
-      "SHY": 0.6981531648721613,
-      "IEF": 0.21396215663465706,
-      "TLT": 0.08788467849318168
+      "SHY": 0.6981920355071924,
+      "IEF": 0.21392870851769782,
+      "TLT": 0.08787925597510976
     },
     {
       "date": "2019-09-30",
       "level": 1.68,
       "slope_2s10s": 0.050000000000000044,
       "curvature": -0.20999999999999974,
-      "SHY": 0.748769101490291,
-      "IEF": 0.18183706621154588,
-      "TLT": 0.06939383229816297
+      "SHY": 0.7487723920847968,
+      "IEF": 0.18183398427300576,
+      "TLT": 0.0693936236421974
     },
     {
       "date": "2019-10-31",
       "level": 1.69,
       "slope_2s10s": 0.16999999999999993,
       "curvature": -0.18999999999999995,
-      "SHY": 0.7600279575083251,
-      "IEF": 0.17022811793922807,
-      "TLT": 0.06974392455244688
+      "SHY": 0.7600478293172508,
+      "IEF": 0.17021335165790544,
+      "TLT": 0.06973881902484395
     },
     {
       "date": "2019-11-29",
       "level": 1.78,
       "slope_2s10s": 0.16999999999999993,
       "curvature": -0.1499999999999999,
-      "SHY": 0.7864774992186886,
-      "IEF": 0.14903921940383827,
-      "TLT": 0.06448328137747314
+      "SHY": 0.7864700247538543,
+      "IEF": 0.14904376054740953,
+      "TLT": 0.06448621469873626
     },
     {
       "date": "2019-12-31",
@@ -4867,53 +4897,53 @@
       "level": 1.13,
       "slope_2s10s": 0.2699999999999999,
       "curvature": -0.20999999999999985,
-      "SHY": 0.8185432738320051,
-      "IEF": 0.1301779129609882,
-      "TLT": 0.05127881320700667
+      "SHY": 0.8184949931295402,
+      "IEF": 0.13021347439575556,
+      "TLT": 0.05129153247470415
     },
     {
       "date": "2020-03-31",
       "level": 0.7,
       "slope_2s10s": 0.47,
       "curvature": -0.18999999999999995,
-      "SHY": 0.7328433639149335,
-      "IEF": 0.18322148312293843,
-      "TLT": 0.08393515296212799
+      "SHY": 0.7328272001512733,
+      "IEF": 0.18323151242422014,
+      "TLT": 0.08394128742450657
     },
     {
       "date": "2020-04-30",
       "level": 0.64,
       "slope_2s10s": 0.44,
       "curvature": -0.12,
-      "SHY": 0.8255919026653713,
-      "IEF": 0.13154082720217877,
-      "TLT": 0.04286727013244991
+      "SHY": 0.8256066216261315,
+      "IEF": 0.1315300381916857,
+      "TLT": 0.04286334018218277
     },
     {
       "date": "2020-05-29",
       "level": 0.65,
       "slope_2s10s": 0.49,
       "curvature": -0.21000000000000008,
-      "SHY": 0.8422126255199327,
-      "IEF": 0.12067229552204967,
-      "TLT": 0.03711507895801766
+      "SHY": 0.8421882747335941,
+      "IEF": 0.12069176769999178,
+      "TLT": 0.03711995756641421
     },
     {
       "date": "2020-06-30",
       "level": 0.66,
       "slope_2s10s": 0.5,
       "curvature": -0.2400000000000001,
-      "SHY": 0.8188881150386642,
-      "IEF": 0.1409398403486732,
-      "TLT": 0.040172044612662654
+      "SHY": 0.8188497102751578,
+      "IEF": 0.14096757754459097,
+      "TLT": 0.04018271218025115
     },
     {
       "date": "2020-07-31",
       "level": 0.55,
       "slope_2s10s": 0.44000000000000006,
       "curvature": -0.24000000000000005,
-      "SHY": 0.9026851438769147,
-      "IEF": 0.09731485612308524,
+      "SHY": 0.9026993977127027,
+      "IEF": 0.09730060228729738,
       "TLT": 0.0
     },
     {
@@ -4921,26 +4951,26 @@
       "level": 0.72,
       "slope_2s10s": 0.58,
       "curvature": -0.29999999999999993,
-      "SHY": 0.8467616225854593,
-      "IEF": 0.12372941494544133,
-      "TLT": 0.029508962469099394
+      "SHY": 0.8469008669471335,
+      "IEF": 0.1236157559389164,
+      "TLT": 0.02948337711395
     },
     {
       "date": "2020-09-30",
       "level": 0.69,
       "slope_2s10s": 0.5599999999999999,
       "curvature": -0.2599999999999999,
-      "SHY": 0.9066364335402448,
-      "IEF": 0.07276996380959504,
-      "TLT": 0.02059360265016019
+      "SHY": 0.9066529669922644,
+      "IEF": 0.07275769745310909,
+      "TLT": 0.020589335554626508
     },
     {
       "date": "2020-10-30",
       "level": 0.88,
       "slope_2s10s": 0.74,
       "curvature": -0.26,
-      "SHY": 0.9166077671259864,
-      "IEF": 0.08339223287401357,
+      "SHY": 0.916558458484386,
+      "IEF": 0.08344154151561395,
       "TLT": 0.0
     },
     {
@@ -5011,36 +5041,36 @@
       "level": 1.45,
       "slope_2s10s": 1.2,
       "curvature": 0.040000000000000036,
-      "SHY": 0.9639372460788476,
+      "SHY": 0.963961816750708,
       "IEF": 0.0,
-      "TLT": 0.03606275392115253
+      "TLT": 0.036038183249291963
     },
     {
       "date": "2021-07-30",
       "level": 1.24,
       "slope_2s10s": 1.05,
       "curvature": -0.050000000000000044,
-      "SHY": 0.8537276127983148,
-      "IEF": 0.10660971520946046,
-      "TLT": 0.039662671992224785
+      "SHY": 0.853658746959573,
+      "IEF": 0.10666054753283905,
+      "TLT": 0.03968070550758796
     },
     {
       "date": "2021-08-31",
       "level": 1.3,
       "slope_2s10s": 1.1,
       "curvature": 0.040000000000000036,
-      "SHY": 0.8804844079266477,
-      "IEF": 0.08634039735712097,
-      "TLT": 0.03317519471623123
+      "SHY": 0.8804183808175285,
+      "IEF": 0.08638785099535363,
+      "TLT": 0.03319376818711774
     },
     {
       "date": "2021-09-30",
       "level": 1.52,
       "slope_2s10s": 1.24,
       "curvature": 0.15999999999999992,
-      "SHY": 0.8703821719884967,
-      "IEF": 0.09295903600768725,
-      "TLT": 0.036658792003816165
+      "SHY": 0.8704024843591204,
+      "IEF": 0.09294442165031153,
+      "TLT": 0.03665309399056807
     },
     {
       "date": "2021-10-29",
@@ -5065,18 +5095,18 @@
       "level": 1.52,
       "slope_2s10s": 0.79,
       "curvature": 0.27,
-      "SHY": 0.9310574659109667,
+      "SHY": 0.9310649544880133,
       "IEF": 0.0,
-      "TLT": 0.06894253408903321
+      "TLT": 0.06893504551198666
     },
     {
       "date": "2022-01-31",
       "level": 1.79,
       "slope_2s10s": 0.6100000000000001,
       "curvature": 0.27000000000000046,
-      "SHY": 0.8112798975333301,
-      "IEF": 0.1393282970955009,
-      "TLT": 0.049391805371169044
+      "SHY": 0.8112372201405212,
+      "IEF": 0.13935961284214457,
+      "TLT": 0.049403167017334104
     },
     {
       "date": "2022-02-28",
@@ -5137,8 +5167,8 @@
       "level": 3.15,
       "slope_2s10s": -0.30000000000000027,
       "curvature": -4.440892098500626e-16,
-      "SHY": 0.806506248767767,
-      "IEF": 0.19349375123223303,
+      "SHY": 0.8064958803561086,
+      "IEF": 0.19350411964389128,
       "TLT": 0.0
     },
     {
@@ -5182,8 +5212,8 @@
       "level": 3.52,
       "slope_2s10s": -0.69,
       "curvature": -0.4700000000000002,
-      "SHY": 0.8168121275857079,
-      "IEF": 0.18318787241429216,
+      "SHY": 0.8168162793603501,
+      "IEF": 0.18318372063964994,
       "TLT": 0.0
     },
     {
@@ -5191,9 +5221,9 @@
       "level": 3.92,
       "slope_2s10s": -0.8899999999999997,
       "curvature": -0.3700000000000001,
-      "SHY": 0.7486683283509736,
-      "IEF": 0.1667071664543269,
-      "TLT": 0.08462450519469951
+      "SHY": 0.7486430679680113,
+      "IEF": 0.16672319963298665,
+      "TLT": 0.08463373239900204
     },
     {
       "date": "2023-03-31",
@@ -5209,17 +5239,17 @@
       "level": 3.44,
       "slope_2s10s": -0.6000000000000001,
       "curvature": -0.4600000000000004,
-      "SHY": 0.5745881932450261,
-      "IEF": 0.25566044817801725,
-      "TLT": 0.16975135857695672
+      "SHY": 0.5745931316210661,
+      "IEF": 0.25565419993137994,
+      "TLT": 0.16975266844755396
     },
     {
       "date": "2023-05-31",
       "level": 3.64,
       "slope_2s10s": -0.7600000000000002,
       "curvature": -0.56,
-      "SHY": 0.7526181588502703,
-      "IEF": 0.24738184114972978,
+      "SHY": 0.7526248801788695,
+      "IEF": 0.2473751198211304,
       "TLT": 0.0
     },
     {
@@ -5227,9 +5257,9 @@
       "level": 3.81,
       "slope_2s10s": -1.06,
       "curvature": -0.4200000000000004,
-      "SHY": 0.6587764418887875,
-      "IEF": 0.2120467138793883,
-      "TLT": 0.1291768442318242
+      "SHY": 0.6587675897643892,
+      "IEF": 0.21204944353149538,
+      "TLT": 0.12918296670411536
     },
     {
       "date": "2023-07-31",
@@ -5281,8 +5311,8 @@
       "level": 3.88,
       "slope_2s10s": -0.35000000000000053,
       "curvature": -0.4300000000000006,
-      "SHY": 0.8042808725486192,
-      "IEF": 0.19571912745138087,
+      "SHY": 0.8042853144155069,
+      "IEF": 0.19571468558449312,
       "TLT": 0.0
     },
     {
@@ -5290,27 +5320,27 @@
       "level": 3.99,
       "slope_2s10s": -0.27999999999999936,
       "curvature": -0.4399999999999995,
-      "SHY": 0.7047428419092372,
-      "IEF": 0.2022436135270434,
-      "TLT": 0.09301354456371931
+      "SHY": 0.704747517692305,
+      "IEF": 0.20224098855281503,
+      "TLT": 0.09301149375487996
     },
     {
       "date": "2024-02-29",
       "level": 4.25,
       "slope_2s10s": -0.3899999999999997,
       "curvature": -0.3700000000000001,
-      "SHY": 0.7085669275840837,
-      "IEF": 0.19582438818348363,
-      "TLT": 0.0956086842324328
+      "SHY": 0.7085711224902228,
+      "IEF": 0.19582177567153666,
+      "TLT": 0.09560710183824048
     },
     {
       "date": "2024-03-28",
       "level": 4.2,
       "slope_2s10s": -0.3899999999999997,
       "curvature": -0.3700000000000001,
-      "SHY": 0.7220932047694326,
-      "IEF": 0.18534809845807776,
-      "TLT": 0.09255869677248968
+      "SHY": 0.7220833751046996,
+      "IEF": 0.18535440753421467,
+      "TLT": 0.09256221736108572
     },
     {
       "date": "2024-04-30",
@@ -5344,36 +5374,36 @@
       "level": 4.09,
       "slope_2s10s": -0.20000000000000018,
       "curvature": -0.4399999999999995,
-      "SHY": 0.7640818639000772,
-      "IEF": 0.16222719309426623,
-      "TLT": 0.07369094300565657
+      "SHY": 0.7641170977779858,
+      "IEF": 0.1622033098694998,
+      "TLT": 0.07367959235251448
     },
     {
       "date": "2024-08-30",
       "level": 3.91,
       "slope_2s10s": 0.0,
       "curvature": -0.40000000000000036,
-      "SHY": 0.7324420005371165,
-      "IEF": 0.18588578593702462,
-      "TLT": 0.08167221352585885
+      "SHY": 0.7324314444282729,
+      "IEF": 0.1858937548023078,
+      "TLT": 0.08167480076941928
     },
     {
       "date": "2024-09-30",
       "level": 3.81,
       "slope_2s10s": 0.1499999999999999,
       "curvature": -0.31000000000000005,
-      "SHY": 0.7003579985928101,
-      "IEF": 0.2041284613487985,
-      "TLT": 0.09551354005839131
+      "SHY": 0.7003440639489769,
+      "IEF": 0.2041360799676449,
+      "TLT": 0.09551985608337807
     },
     {
       "date": "2024-10-31",
       "level": 4.28,
       "slope_2s10s": 0.1200000000000001,
       "curvature": -0.13999999999999968,
-      "SHY": 0.6734029161983501,
-      "IEF": 0.2288929664080756,
-      "TLT": 0.09770411739357429
+      "SHY": 0.673375881667788,
+      "IEF": 0.2289140751365328,
+      "TLT": 0.09771004319567927
     },
     {
       "date": "2024-11-29",
@@ -5416,8 +5446,8 @@
       "level": 4.23,
       "slope_2s10s": 0.3400000000000003,
       "curvature": -0.20000000000000107,
-      "SHY": 0.8176381076697017,
-      "IEF": 0.18236189233029831,
+      "SHY": 0.8176342199128007,
+      "IEF": 0.1823657800871992,
       "TLT": 0.0
     },
     {
@@ -5425,26 +5455,26 @@
       "level": 4.17,
       "slope_2s10s": 0.5699999999999998,
       "curvature": -0.3299999999999996,
-      "SHY": 0.7394677084858483,
-      "IEF": 0.1728817539268098,
-      "TLT": 0.0876505375873418
+      "SHY": 0.7394869822926079,
+      "IEF": 0.17286971784623376,
+      "TLT": 0.08764329986115843
     },
     {
       "date": "2025-05-30",
       "level": 4.41,
       "slope_2s10s": 0.52,
       "curvature": -0.3800000000000008,
-      "SHY": 0.7523458876873839,
-      "IEF": 0.17403190499291973,
-      "TLT": 0.07362220731969646
+      "SHY": 0.7523540923953943,
+      "IEF": 0.1740269611564533,
+      "TLT": 0.07361894644815234
     },
     {
       "date": "2025-06-30",
       "level": 4.24,
       "slope_2s10s": 0.52,
       "curvature": -0.38000000000000034,
-      "SHY": 0.799732781969578,
-      "IEF": 0.2002672180304221,
+      "SHY": 0.7997210133058786,
+      "IEF": 0.20027898669412145,
       "TLT": 0.0
     },
     {
@@ -5452,8 +5482,8 @@
       "level": 4.37,
       "slope_2s10s": 0.43000000000000016,
       "curvature": -0.3900000000000001,
-      "SHY": 0.8038251871914828,
-      "IEF": 0.19617481280851723,
+      "SHY": 0.8038087684058799,
+      "IEF": 0.19619123159412005,
       "TLT": 0.0
     },
     {
@@ -5461,53 +5491,53 @@
       "level": 4.23,
       "slope_2s10s": 0.6400000000000006,
       "curvature": -0.45999999999999996,
-      "SHY": 0.7560148949867913,
-      "IEF": 0.1689335201522428,
-      "TLT": 0.07505158486096587
+      "SHY": 0.7560056493643172,
+      "IEF": 0.16894062183392072,
+      "TLT": 0.07505372880176203
     },
     {
       "date": "2025-09-30",
       "level": 4.16,
       "slope_2s10s": 0.56,
       "curvature": -0.2799999999999998,
-      "SHY": 0.6722528785133685,
-      "IEF": 0.22460706253180962,
-      "TLT": 0.1031400589548219
+      "SHY": 0.6722598796172203,
+      "IEF": 0.2246001339314519,
+      "TLT": 0.10313998645132773
     },
     {
       "date": "2025-10-31",
       "level": 4.11,
       "slope_2s10s": 0.5100000000000002,
       "curvature": -0.2900000000000005,
-      "SHY": 0.7636953964178492,
-      "IEF": 0.17046683794168485,
-      "TLT": 0.06583776564046591
+      "SHY": 0.7637043291886525,
+      "IEF": 0.17046139446683473,
+      "TLT": 0.06583427634451264
     },
     {
       "date": "2025-11-28",
       "level": 4.02,
       "slope_2s10s": 0.5499999999999994,
       "curvature": -0.31000000000000005,
-      "SHY": 0.6880736485946236,
-      "IEF": 0.2127615115771888,
-      "TLT": 0.09916483982818758
+      "SHY": 0.6880777506508611,
+      "IEF": 0.21275847908183299,
+      "TLT": 0.09916377026730602
     },
     {
       "date": "2025-12-31",
       "level": 4.18,
       "slope_2s10s": 0.7099999999999995,
       "curvature": -0.18999999999999995,
-      "SHY": 0.7420075458063813,
-      "IEF": 0.175705623815201,
-      "TLT": 0.08228683037841768
+      "SHY": 0.7419975151368152,
+      "IEF": 0.17571337784672053,
+      "TLT": 0.08228910701646429
     },
     {
       "date": "2026-01-30",
       "level": 4.26,
       "slope_2s10s": 0.7399999999999998,
       "curvature": -0.1999999999999993,
-      "SHY": 0.7817116117334822,
-      "IEF": 0.21828838826651775,
+      "SHY": 0.7817003612337673,
+      "IEF": 0.2182996387662328,
       "TLT": 0.0
     },
     {
@@ -5515,8 +5545,8 @@
       "level": 3.97,
       "slope_2s10s": 0.5900000000000003,
       "curvature": -0.3300000000000005,
-      "SHY": 0.8461882536623189,
-      "IEF": 0.15381174633768108,
+      "SHY": 0.8461963865865073,
+      "IEF": 0.15380361341349266,
       "TLT": 0.0
     },
     {
@@ -5524,26 +5554,26 @@
       "level": 4.3,
       "slope_2s10s": 0.5099999999999998,
       "curvature": -0.25,
-      "SHY": 0.7132045540273185,
-      "IEF": 0.19236425931902315,
-      "TLT": 0.09443118665365827
+      "SHY": 0.713219738630701,
+      "IEF": 0.1923539695710555,
+      "TLT": 0.09442629179824345
     },
     {
       "date": "2026-04-30",
       "level": 4.4,
       "slope_2s10s": 0.5200000000000005,
       "curvature": -0.2400000000000011,
-      "SHY": 0.8645415586622058,
+      "SHY": 0.8645372558621702,
       "IEF": 0.0,
-      "TLT": 0.13545844133779428
+      "TLT": 0.13546274413782977
     },
     {
       "date": "2026-05-29",
       "level": 4.45,
       "slope_2s10s": 0.4700000000000002,
       "curvature": -0.17000000000000082,
-      "SHY": 0.7524072543099056,
-      "IEF": 0.24759274569009443,
+      "SHY": 0.752403499659272,
+      "IEF": 0.24759650034072797,
       "TLT": 0.0
     },
     {
@@ -5560,9 +5590,9 @@
       "level": 4.75,
       "slope_2s10s": 0.46999999999999975,
       "curvature": -0.1299999999999999,
-      "SHY": 0.843096610682543,
+      "SHY": 0.843093559965582,
       "IEF": 0.0,
-      "TLT": 0.15690338931745684
+      "TLT": 0.15690644003441812
     },
     {
       "date": "2026-08-31",
@@ -5574,13 +5604,40 @@
       "TLT": 0.0
     },
     {
-      "date": "2026-09-25",
-      "level": 5.17,
-      "slope_2s10s": 0.3600000000000003,
-      "curvature": -0.019999999999998685,
+      "date": "2026-09-30",
+      "level": 5.29,
+      "slope_2s10s": 0.41000000000000014,
+      "curvature": 0.009999999999999787,
       "SHY": 1.0,
       "IEF": 0.0,
       "TLT": 0.0
+    },
+    {
+      "date": "2026-10-30",
+      "level": 4.94,
+      "slope_2s10s": 0.3800000000000008,
+      "curvature": -0.08000000000000007,
+      "SHY": 1.0,
+      "IEF": 0.0,
+      "TLT": 0.0
+    },
+    {
+      "date": "2026-11-30",
+      "level": 4.93,
+      "slope_2s10s": 0.1899999999999995,
+      "curvature": -0.15000000000000036,
+      "SHY": 1.0,
+      "IEF": 0.0,
+      "TLT": 0.0
+    },
+    {
+      "date": "2026-12-03",
+      "level": 5.08,
+      "slope_2s10s": 0.21999999999999975,
+      "curvature": -0.10000000000000053,
+      "SHY": 0.8468429097572173,
+      "IEF": 0.0,
+      "TLT": 0.15315709024278273
     }
   ],
   "regime_context": [
@@ -5593,11 +5650,11 @@
       "average_2s10s": 1.410319573901465,
       "ending_2s10s": 2.71,
       "average_allocation": {
-        "SHY": 0.8029876435888269,
-        "IEF": 0.1324969493821709,
-        "TLT": 0.06451540702900214
+        "SHY": 0.8029924019658984,
+        "IEF": 0.1324933604640221,
+        "TLT": 0.06451423757007942
       },
-      "strategy_annualized_volatility": 0.03903375126092913
+      "strategy_annualized_volatility": 0.039034035393531306
     },
     {
       "id": "2020",
@@ -5608,11 +5665,11 @@
       "average_2s10s": 0.5005577689243027,
       "ending_2s10s": 0.8,
       "average_allocation": {
-        "SHY": 0.8842604759955033,
-        "IEF": 0.09044575358147396,
-        "TLT": 0.02529377042302278
+        "SHY": 0.8842612837815286,
+        "IEF": 0.09044494795950596,
+        "TLT": 0.025293768258965506
       },
-      "strategy_annualized_volatility": 0.03279481397556157
+      "strategy_annualized_volatility": 0.03279607795678289
     },
     {
       "id": "2022",
@@ -5623,11 +5680,11 @@
       "average_2s10s": -0.035622489959839375,
       "ending_2s10s": -0.5300000000000002,
       "average_allocation": {
-        "SHY": 0.9672320385351604,
-        "IEF": 0.028832359443232577,
-        "TLT": 0.003935602021607092
+        "SHY": 0.9672276878525933,
+        "IEF": 0.02883580481534816,
+        "TLT": 0.003936507332058493
       },
-      "strategy_annualized_volatility": 0.02583306966604505
+      "strategy_annualized_volatility": 0.025833077825600466
     },
     {
       "id": "2025",
@@ -5638,11 +5695,11 @@
       "average_2s10s": 0.48188755020080326,
       "ending_2s10s": 0.7099999999999995,
       "average_allocation": {
-        "SHY": 0.7925339129218316,
-        "IEF": 0.15811623508628506,
-        "TLT": 0.049349851991883235
+        "SHY": 0.7925335705319656,
+        "IEF": 0.1581174873153335,
+        "TLT": 0.0493489421527009
       },
-      "strategy_annualized_volatility": 0.02421081301576695
+      "strategy_annualized_volatility": 0.024210627841427905
     }
   ]
 }

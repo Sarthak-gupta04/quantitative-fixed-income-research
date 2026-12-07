@@ -39,8 +39,10 @@ DEFENSIVE_ASSET = "SHY"
 # Intended start of backtest history.  The actual first date will be later
 # once warm-up periods and common sample alignment are applied.
 DESIRED_START = "2003-10-01"
-# End date: None → use latest date available from yfinance
-DESIRED_END = None
+# End date (exclusive, yfinance convention). Pinned so the published snapshot
+# is reproducible and cannot include a partial trading day.
+# Set to None to use the latest date available from yfinance.
+DESIRED_END = "2026-12-05"  # last included trading day: 2026-12-04
 
 # ---------------------------------------------------------------------------
 # Strategy parameters (all configurable)

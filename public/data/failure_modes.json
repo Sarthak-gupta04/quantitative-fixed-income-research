@@ -9,13 +9,13 @@
       "start_date": "2021-08-03",
       "trough_date": "2022-10-20",
       "recovery_date": "2024-08-01",
-      "drawdown": -0.07075803707930117,
-      "strategy_return": -0.07075803707930117,
-      "benchmark_return": -0.17821710827328063,
+      "drawdown": -0.07075862293463953,
+      "strategy_return": -0.07075862293463953,
+      "benchmark_return": -0.1782172886106742,
       "average_allocation": {
-        "SHY": 0.9513854029239758,
-        "IEF": 0.03572146208088425,
-        "TLT": 0.012893134995139957
+        "SHY": 0.9513792753845678,
+        "IEF": 0.035726508877309604,
+        "TLT": 0.012894215738122697
       },
       "allocation_at_trough": {
         "SHY": 1.0,
@@ -25,9 +25,9 @@
       "signal_state_at_trough": {
         "signal_date": "2022-09-30",
         "momentum": {
-          "SHY": -0.015302635433815492,
-          "IEF": -0.05661505842190462,
-          "TLT": -0.09587606692387374
+          "SHY": -0.01530339116462176,
+          "IEF": -0.05661482378184923,
+          "TLT": -0.09587628611927224
         },
         "eligibility": {
           "SHY": true,
@@ -35,9 +35,9 @@
           "TLT": false
         },
         "realized_volatility": {
-          "SHY": 0.026930407194056476,
-          "IEF": 0.13296603372252785,
-          "TLT": 0.24091562490070706
+          "SHY": 0.026931893362550786,
+          "IEF": 0.13296541589251268,
+          "TLT": 0.24091516609908314
         }
       }
     },
@@ -45,13 +45,13 @@
       "start_date": "2008-12-30",
       "trough_date": "2009-06-08",
       "recovery_date": "2010-05-06",
-      "drawdown": -0.033426169496651115,
-      "strategy_return": -0.033426169496651115,
-      "benchmark_return": -0.025566431898023656,
+      "drawdown": -0.03342656404466715,
+      "strategy_return": -0.03342656404466715,
+      "benchmark_return": -0.025566154384580875,
       "average_allocation": {
-        "SHY": 0.9052387949867008,
-        "IEF": 0.06560798250709789,
-        "TLT": 0.029153222506201358
+        "SHY": 0.9052362969552777,
+        "IEF": 0.0656098986839398,
+        "TLT": 0.029153804360782527
       },
       "allocation_at_trough": {
         "SHY": 1.0,
@@ -61,9 +61,9 @@
       "signal_state_at_trough": {
         "signal_date": "2009-05-29",
         "momentum": {
-          "SHY": 0.003549332233426794,
-          "IEF": -0.019643018325033124,
-          "TLT": -0.07239856657949417
+          "SHY": 0.003548996549740613,
+          "IEF": -0.0196417191359195,
+          "TLT": -0.07239824714939813
         },
         "eligibility": {
           "SHY": true,
@@ -71,9 +71,9 @@
           "TLT": false
         },
         "realized_volatility": {
-          "SHY": 0.014267427238829703,
-          "IEF": 0.09671454158555462,
-          "TLT": 0.2155375478248388
+          "SHY": 0.01426813139286436,
+          "IEF": 0.0967146925521168,
+          "TLT": 0.21554168119365485
         }
       }
     },
@@ -81,13 +81,13 @@
       "start_date": "2004-03-23",
       "trough_date": "2004-06-14",
       "recovery_date": "2004-10-22",
-      "drawdown": -0.0318405626506445,
-      "strategy_return": -0.0318405626506445,
-      "benchmark_return": -0.04385668773538853,
+      "drawdown": -0.03183701193394828,
+      "strategy_return": -0.03183701193394828,
+      "benchmark_return": -0.04385621266667539,
       "average_allocation": {
-        "SHY": 0.8727780718748273,
-        "IEF": 0.07882789083015358,
-        "TLT": 0.04839403729501918
+        "SHY": 0.8728093948587266,
+        "IEF": 0.07880868868785955,
+        "TLT": 0.04838191645341381
       },
       "allocation_at_trough": {
         "SHY": 1.0,
@@ -97,9 +97,9 @@
       "signal_state_at_trough": {
         "signal_date": "2004-05-28",
         "momentum": {
-          "SHY": -0.006719115440029122,
-          "IEF": -0.03375231542519341,
-          "TLT": -0.04765043429646065
+          "SHY": -0.0067196072446189525,
+          "IEF": -0.03375315252152622,
+          "TLT": -0.0476500115194155
         },
         "eligibility": {
           "SHY": true,
@@ -107,9 +107,9 @@
           "TLT": false
         },
         "realized_volatility": {
-          "SHY": 0.019227874260542854,
-          "IEF": 0.06968415393250446,
-          "TLT": 0.09522426860422105
+          "SHY": 0.019226910170005794,
+          "IEF": 0.0696848310541378,
+          "TLT": 0.09522420815939207
         }
       }
     },
@@ -117,13 +117,13 @@
       "start_date": "2008-03-17",
       "trough_date": "2008-06-12",
       "recovery_date": "2008-09-09",
-      "drawdown": -0.03129181761647082,
-      "strategy_return": -0.03129181761647082,
-      "benchmark_return": -0.023553834097998827,
+      "drawdown": -0.03129116880967464,
+      "strategy_return": -0.03129116880967464,
+      "benchmark_return": -0.0235525976100579,
       "average_allocation": {
-        "SHY": 0.74828290868272,
-        "IEF": 0.18431261058932444,
-        "TLT": 0.06740448072795563
+        "SHY": 0.7482966120183981,
+        "IEF": 0.18429860394082492,
+        "TLT": 0.06740478404077682
       },
       "allocation_at_trough": {
         "SHY": 1.0,
@@ -133,9 +133,9 @@
       "signal_state_at_trough": {
         "signal_date": "2008-05-30",
         "momentum": {
-          "SHY": -0.008512330727480366,
-          "IEF": -0.018283729416807226,
-          "TLT": -0.006852092861853287
+          "SHY": -0.008511258056353999,
+          "IEF": -0.018285297191996897,
+          "TLT": -0.006851761472542628
         },
         "eligibility": {
           "SHY": true,
@@ -143,9 +143,9 @@
           "TLT": false
         },
         "realized_volatility": {
-          "SHY": 0.021773679636627546,
-          "IEF": 0.07483873130382712,
-          "TLT": 0.11021018970673657
+          "SHY": 0.02177249194501419,
+          "IEF": 0.07483277950754198,
+          "TLT": 0.11021496884281048
         }
       }
     },
@@ -153,25 +153,25 @@
       "start_date": "2020-03-09",
       "trough_date": "2020-03-18",
       "recovery_date": "2020-04-15",
-      "drawdown": -0.026874072615667988,
-      "strategy_return": -0.026874072615667988,
-      "benchmark_return": -0.09463948432929215,
+      "drawdown": -0.026874885947116067,
+      "strategy_return": -0.026874885947116067,
+      "benchmark_return": -0.09463930768095308,
       "average_allocation": {
-        "SHY": 0.7328433639149335,
-        "IEF": 0.18322148312293843,
-        "TLT": 0.08393515296212799
+        "SHY": 0.7328272001512733,
+        "IEF": 0.18323151242422014,
+        "TLT": 0.08394128742450657
       },
       "allocation_at_trough": {
-        "SHY": 0.7328433639149335,
-        "IEF": 0.18322148312293843,
-        "TLT": 0.08393515296212799
+        "SHY": 0.7328272001512733,
+        "IEF": 0.18323151242422014,
+        "TLT": 0.08394128742450657
       },
       "signal_state_at_trough": {
         "signal_date": "2020-02-28",
         "momentum": {
-          "SHY": 0.016491946225704934,
-          "IEF": 0.0592178708260398,
-          "TLT": 0.12657783319243876
+          "SHY": 0.016491422975515757,
+          "IEF": 0.05921736427223645,
+          "TLT": 0.1265775756839389
         },
         "eligibility": {
           "SHY": true,
@@ -179,23 +179,23 @@
           "TLT": true
         },
         "realized_volatility": {
-          "SHY": 0.016054279358714202,
-          "IEF": 0.06421338748020015,
-          "TLT": 0.14017097336772297
+          "SHY": 0.01605552284494359,
+          "IEF": 0.06421342976302126,
+          "TLT": 0.14016849412759624
         }
       }
     },
     {
       "start_date": "2024-09-16",
-      "trough_date": "2024-11-14",
+      "trough_date": "2024-11-12",
       "recovery_date": "2025-04-03",
-      "drawdown": -0.02476200579482213,
-      "strategy_return": -0.02476200579482213,
-      "benchmark_return": -0.036512952027028756,
+      "drawdown": -0.024763062562047966,
+      "strategy_return": -0.024763062562047966,
+      "benchmark_return": -0.03592094908818322,
       "average_allocation": {
-        "SHY": 0.7543682967518855,
-        "IEF": 0.17068071141414823,
-        "TLT": 0.07495099183396622
+        "SHY": 0.7426530948047111,
+        "IEF": 0.17882191923296067,
+        "TLT": 0.07852498596232815
       },
       "allocation_at_trough": {
         "SHY": 1.0,
@@ -205,9 +205,9 @@
       "signal_state_at_trough": {
         "signal_date": "2024-10-31",
         "momentum": {
-          "SHY": 0.005087481921523196,
-          "IEF": -0.015343699029390367,
-          "TLT": -0.029813622819118146
+          "SHY": 0.0050872379740822815,
+          "IEF": -0.015344047855661125,
+          "TLT": -0.029813358393750877
         },
         "eligibility": {
           "SHY": true,
@@ -215,9 +215,9 @@
           "TLT": false
         },
         "realized_volatility": {
-          "SHY": 0.016763611661039124,
-          "IEF": 0.05398439015316767,
-          "TLT": 0.11512183524930948
+          "SHY": 0.016762949585118998,
+          "IEF": 0.05398384730583281,
+          "TLT": 0.115121816928203
         }
       }
     }
@@ -225,102 +225,102 @@
   "worst_months": [
     {
       "period": "2009-01",
-      "strategy_return": -0.02091264401064985,
-      "benchmark_return": -0.019866495821883823,
-      "active_return": -0.0010461481887660273
+      "strategy_return": -0.020913247312277616,
+      "benchmark_return": -0.01986493267349443,
+      "active_return": -0.0010483146387831876
     },
     {
       "period": "2004-04",
-      "strategy_return": -0.020368385150328794,
-      "benchmark_return": -0.028064974754013594,
-      "active_return": 0.0076965896036848
+      "strategy_return": -0.020366405189309655,
+      "benchmark_return": -0.028064260742533542,
+      "active_return": 0.007697855553223887
     },
     {
       "period": "2024-10",
-      "strategy_return": -0.01738519086343926,
-      "benchmark_return": -0.025187503055785765,
-      "active_return": 0.0078023121923465055
+      "strategy_return": -0.017385831746189573,
+      "benchmark_return": -0.02518735676085415,
+      "active_return": 0.007801525014664579
     },
     {
       "period": "2009-12",
-      "strategy_return": -0.016444506073083676,
-      "benchmark_return": -0.018811788612456137,
-      "active_return": 0.0023672825393724617
+      "strategy_return": -0.016442735068380232,
+      "benchmark_return": -0.01881206545699121,
+      "active_return": 0.0023693303886109796
     },
     {
       "period": "2023-02",
-      "strategy_return": -0.015645552309726418,
-      "benchmark_return": -0.026656726047578405,
-      "active_return": 0.011011173737851987
+      "strategy_return": -0.015646496469185922,
+      "benchmark_return": -0.026656572212038876,
+      "active_return": 0.011010075742852954
     }
   ],
   "worst_quarters": [
     {
       "period": "2022Q1",
-      "strategy_return": -0.028664675522718897,
-      "benchmark_return": -0.05845750800873273,
-      "active_return": 0.02979283248601383
+      "strategy_return": -0.02866515599754016,
+      "benchmark_return": -0.058457286181729184,
+      "active_return": 0.029792130184189025
     },
     {
       "period": "2022Q3",
-      "strategy_return": -0.02193533224556654,
-      "benchmark_return": -0.047023819587378,
-      "active_return": 0.02508848734181146
+      "strategy_return": -0.021936146326134942,
+      "benchmark_return": -0.04702344747686005,
+      "active_return": 0.025087301150725105
     },
     {
       "period": "2004Q2",
-      "strategy_return": -0.020700476804738965,
-      "benchmark_return": -0.024686827432147118,
-      "active_return": 0.003986350627408153
+      "strategy_return": -0.020699224815048045,
+      "benchmark_return": -0.02468649073137641,
+      "active_return": 0.003987265916328364
     },
     {
       "period": "2009Q1",
-      "strategy_return": -0.019526473784229226,
-      "benchmark_return": -0.019513311777829223,
-      "active_return": -1.3162006400002646e-05
+      "strategy_return": -0.019527179538207262,
+      "benchmark_return": -0.019512487052593563,
+      "active_return": -1.4692485613698736e-05
     },
     {
       "period": "2008Q2",
-      "strategy_return": -0.018676641898095037,
-      "benchmark_return": -0.011249545681531692,
-      "active_return": -0.007427096216563345
+      "strategy_return": -0.01867868641652548,
+      "benchmark_return": -0.011250244114444086,
+      "active_return": -0.007428442302081395
     }
   ],
   "underperformance_windows": [
     {
       "start_date": "2008-10-13",
       "end_date": "2009-01-12",
-      "strategy_return": 0.05422006275551494,
-      "benchmark_return": 0.1796941145987765,
-      "active_return": -0.12547405184326155
+      "strategy_return": 0.054219886289084585,
+      "benchmark_return": 0.17969299706762198,
+      "active_return": -0.1254731107785374
     },
     {
       "start_date": "2020-03-19",
       "end_date": "2020-06-17",
-      "strategy_return": 0.025926356911768478,
-      "benchmark_return": 0.11051759888640511,
-      "active_return": -0.08459124197463663
+      "strategy_return": 0.025927504839327042,
+      "benchmark_return": 0.110516899141891,
+      "active_return": -0.08458939430256396
     },
     {
       "start_date": "2008-10-14",
       "end_date": "2009-01-13",
-      "strategy_return": 0.060966936693940044,
-      "benchmark_return": 0.13762660587214537,
-      "active_return": -0.07665966917820533
+      "strategy_return": 0.060966576945632456,
+      "benchmark_return": 0.1376271751801179,
+      "active_return": -0.07666059823448546
     },
     {
       "start_date": "2020-03-23",
       "end_date": "2020-06-19",
-      "strategy_return": 0.009548423958077423,
-      "benchmark_return": 0.07705878451127002,
-      "active_return": -0.0675103605531926
+      "strategy_return": 0.00954863699178965,
+      "benchmark_return": 0.07705851977028977,
+      "active_return": -0.06750988277850012
     },
     {
       "start_date": "2020-03-20",
       "end_date": "2020-06-18",
-      "strategy_return": 0.022331273589002665,
-      "benchmark_return": 0.087366325739197,
-      "active_return": -0.06503505215019434
+      "strategy_return": 0.02233272809208997,
+      "benchmark_return": 0.08736603881743887,
+      "active_return": -0.0650333107253489
     }
   ],
   "drawdown_series": [
@@ -330,7 +330,7 @@
     },
     {
       "date": "2004-01-08",
-      "strategy_drawdown": -0.0001628072929009683
+      "strategy_drawdown": -0.0001632837146534616
     },
     {
       "date": "2004-01-15",
@@ -338,27 +338,27 @@
     },
     {
       "date": "2004-01-23",
-      "strategy_drawdown": -0.004231871694039713
+      "strategy_drawdown": -0.004231842031301225
     },
     {
       "date": "2004-01-30",
-      "strategy_drawdown": -0.006470470468834644
+      "strategy_drawdown": -0.006469747424759031
     },
     {
       "date": "2004-02-06",
-      "strategy_drawdown": -0.00385029388111946
+      "strategy_drawdown": -0.003850517008268328
     },
     {
       "date": "2004-02-13",
-      "strategy_drawdown": -0.00041826161361713243
+      "strategy_drawdown": -0.0004182188360601913
     },
     {
       "date": "2004-02-23",
-      "strategy_drawdown": -0.0005092493246432461
+      "strategy_drawdown": -0.0005093564192315547
     },
     {
       "date": "2004-03-01",
-      "strategy_drawdown": -6.79950745102742e-05
+      "strategy_drawdown": -6.81995587159534e-05
     },
     {
       "date": "2004-03-08",
@@ -366,131 +366,131 @@
     },
     {
       "date": "2004-03-15",
-      "strategy_drawdown": -0.0018493871007886353
+      "strategy_drawdown": -0.0018490660558604377
     },
     {
       "date": "2004-03-22",
-      "strategy_drawdown": -0.00013868471315647835
+      "strategy_drawdown": -0.00013816871126626218
     },
     {
       "date": "2004-03-29",
-      "strategy_drawdown": -0.006123504873695396
+      "strategy_drawdown": -0.006121165497923076
     },
     {
       "date": "2004-04-05",
-      "strategy_drawdown": -0.015811986297871616
+      "strategy_drawdown": -0.01580946897797797
     },
     {
       "date": "2004-04-13",
-      "strategy_drawdown": -0.01906718517712136
+      "strategy_drawdown": -0.01906321275121481
     },
     {
       "date": "2004-04-20",
-      "strategy_drawdown": -0.023994634429660544
+      "strategy_drawdown": -0.023991503011343784
     },
     {
       "date": "2004-04-27",
-      "strategy_drawdown": -0.0215957562978899
+      "strategy_drawdown": -0.021592280989142787
     },
     {
       "date": "2004-05-04",
-      "strategy_drawdown": -0.024610303431738312
+      "strategy_drawdown": -0.024605607334988844
     },
     {
       "date": "2004-05-11",
-      "strategy_drawdown": -0.028660457929924
+      "strategy_drawdown": -0.028658182204689298
     },
     {
       "date": "2004-05-18",
-      "strategy_drawdown": -0.026993702339503822
+      "strategy_drawdown": -0.026988779067069202
     },
     {
       "date": "2004-05-25",
-      "strategy_drawdown": -0.026754144714964956
+      "strategy_drawdown": -0.026750997026673606
     },
     {
       "date": "2004-06-02",
-      "strategy_drawdown": -0.02682986815923938
+      "strategy_drawdown": -0.026826056444814506
     },
     {
       "date": "2004-06-09",
-      "strategy_drawdown": -0.029216486363157324
+      "strategy_drawdown": -0.029211903840956288
     },
     {
       "date": "2004-06-14",
-      "strategy_drawdown": -0.0318405626506445
+      "strategy_drawdown": -0.03183701193394828
     },
     {
       "date": "2004-06-17",
-      "strategy_drawdown": -0.0281423612035262
+      "strategy_drawdown": -0.028137835956977164
     },
     {
       "date": "2004-06-24",
-      "strategy_drawdown": -0.02647147651586801
+      "strategy_drawdown": -0.026467587872811338
     },
     {
       "date": "2004-07-01",
-      "strategy_drawdown": -0.0248362140399796
+      "strategy_drawdown": -0.024832897955776256
     },
     {
       "date": "2004-07-09",
-      "strategy_drawdown": -0.021966981352037007
+      "strategy_drawdown": -0.021964022784356163
     },
     {
       "date": "2004-07-16",
-      "strategy_drawdown": -0.020772202571399667
+      "strategy_drawdown": -0.020768775483284596
     },
     {
       "date": "2004-07-23",
-      "strategy_drawdown": -0.023044045869023755
+      "strategy_drawdown": -0.02304055509575953
     },
     {
       "date": "2004-07-30",
-      "strategy_drawdown": -0.02232586288830085
+      "strategy_drawdown": -0.022321787234237278
     },
     {
       "date": "2004-08-06",
-      "strategy_drawdown": -0.012776311742365154
+      "strategy_drawdown": -0.012771762788217011
     },
     {
       "date": "2004-08-13",
-      "strategy_drawdown": -0.012469655555449877
+      "strategy_drawdown": -0.012466298229663497
     },
     {
       "date": "2004-08-20",
-      "strategy_drawdown": -0.012115308146232295
+      "strategy_drawdown": -0.012111758913467052
     },
     {
       "date": "2004-08-27",
-      "strategy_drawdown": -0.011690515497718712
+      "strategy_drawdown": -0.011687183633241505
     },
     {
       "date": "2004-09-03",
-      "strategy_drawdown": -0.012535800217225668
+      "strategy_drawdown": -0.012531893977132946
     },
     {
       "date": "2004-09-13",
-      "strategy_drawdown": -0.00814369642863133
+      "strategy_drawdown": -0.008140608352491308
     },
     {
       "date": "2004-09-20",
-      "strategy_drawdown": -0.0039713879174685385
+      "strategy_drawdown": -0.003968346727778571
     },
     {
       "date": "2004-09-27",
-      "strategy_drawdown": -0.0020928372841049203
+      "strategy_drawdown": -0.002090198098999907
     },
     {
       "date": "2004-10-04",
-      "strategy_drawdown": -0.008052379362473383
+      "strategy_drawdown": -0.00804949313803649
     },
     {
       "date": "2004-10-11",
-      "strategy_drawdown": -0.004930723503000944
+      "strategy_drawdown": -0.004928113214699548
     },
     {
       "date": "2004-10-18",
-      "strategy_drawdown": -0.0023101553982676215
+      "strategy_drawdown": -0.002307012283595089
     },
     {
       "date": "2004-10-25",
@@ -498,115 +498,115 @@
     },
     {
       "date": "2004-11-01",
-      "strategy_drawdown": -0.003580789430118636
+      "strategy_drawdown": -0.003581050887963566
     },
     {
       "date": "2004-11-08",
-      "strategy_drawdown": -0.008790485427888739
+      "strategy_drawdown": -0.0087906974964721
     },
     {
       "date": "2004-11-15",
-      "strategy_drawdown": -0.0077445286579171935
+      "strategy_drawdown": -0.007744785470465532
     },
     {
       "date": "2004-11-22",
-      "strategy_drawdown": -0.007125329220631249
+      "strategy_drawdown": -0.007125765129113781
     },
     {
       "date": "2004-11-30",
-      "strategy_drawdown": -0.012039751270114807
+      "strategy_drawdown": -0.012040917983456079
     },
     {
       "date": "2004-12-07",
-      "strategy_drawdown": -0.006839211688583813
+      "strategy_drawdown": -0.006839892863083619
     },
     {
       "date": "2004-12-14",
-      "strategy_drawdown": -0.0032052658062043937
+      "strategy_drawdown": -0.0032048344678426988
     },
     {
       "date": "2004-12-21",
-      "strategy_drawdown": -0.004259483423021626
+      "strategy_drawdown": -0.004259814310105248
     },
     {
       "date": "2004-12-29",
-      "strategy_drawdown": -0.008187108619532313
+      "strategy_drawdown": -0.008187384386867502
     },
     {
       "date": "2005-01-05",
-      "strategy_drawdown": -0.007296182194646672
+      "strategy_drawdown": -0.007296064429506144
     },
     {
       "date": "2005-01-12",
-      "strategy_drawdown": -0.005661821477884743
+      "strategy_drawdown": -0.005662213098033608
     },
     {
       "date": "2005-01-20",
-      "strategy_drawdown": -0.0025591483299552964
+      "strategy_drawdown": -0.0025600082108544475
     },
     {
       "date": "2005-01-27",
-      "strategy_drawdown": -0.0037754180715099395
+      "strategy_drawdown": -0.003775180109968468
     },
     {
       "date": "2005-02-03",
-      "strategy_drawdown": -0.0027529429084707235
+      "strategy_drawdown": -0.002753228580550493
     },
     {
       "date": "2005-02-10",
-      "strategy_drawdown": -0.003179639908304499
+      "strategy_drawdown": -0.003177844242205241
     },
     {
       "date": "2005-02-17",
-      "strategy_drawdown": -0.006567957066789032
+      "strategy_drawdown": -0.006564547859599479
     },
     {
       "date": "2005-02-25",
-      "strategy_drawdown": -0.009475677083878309
+      "strategy_drawdown": -0.009471620459392094
     },
     {
       "date": "2005-03-04",
-      "strategy_drawdown": -0.010454610897415062
+      "strategy_drawdown": -0.010449206222871266
     },
     {
       "date": "2005-03-11",
-      "strategy_drawdown": -0.01592738579353603
+      "strategy_drawdown": -0.015921537440141686
     },
     {
       "date": "2005-03-18",
-      "strategy_drawdown": -0.014766225147383794
+      "strategy_drawdown": -0.014760092999630992
     },
     {
       "date": "2005-03-28",
-      "strategy_drawdown": -0.018107673869156127
+      "strategy_drawdown": -0.018102386388516023
     },
     {
       "date": "2005-04-04",
-      "strategy_drawdown": -0.0124270185054981
+      "strategy_drawdown": -0.012421470050549277
     },
     {
       "date": "2005-04-11",
-      "strategy_drawdown": -0.011830960606054042
+      "strategy_drawdown": -0.01182458919792495
     },
     {
       "date": "2005-04-18",
-      "strategy_drawdown": -0.006597671858112553
+      "strategy_drawdown": -0.006592261470603988
     },
     {
       "date": "2005-04-25",
-      "strategy_drawdown": -0.006232917181879349
+      "strategy_drawdown": -0.006228776287326765
     },
     {
       "date": "2005-05-02",
-      "strategy_drawdown": -0.00506261875274816
+      "strategy_drawdown": -0.005058260038183993
     },
     {
       "date": "2005-05-09",
-      "strategy_drawdown": -0.007121920976367435
+      "strategy_drawdown": -0.007117679648724895
     },
     {
       "date": "2005-05-16",
-      "strategy_drawdown": -0.0020691016135219176
+      "strategy_drawdown": -0.002065402556894469
     },
     {
       "date": "2005-05-23",
@@ -622,231 +622,231 @@
     },
     {
       "date": "2005-06-14",
-      "strategy_drawdown": -0.006758030502083012
+      "strategy_drawdown": -0.00675706475844795
     },
     {
       "date": "2005-06-21",
-      "strategy_drawdown": -0.004505194725626049
+      "strategy_drawdown": -0.004504396709174574
     },
     {
       "date": "2005-06-28",
-      "strategy_drawdown": -0.0023646006207421744
+      "strategy_drawdown": -0.0023646304550558606
     },
     {
       "date": "2005-07-06",
-      "strategy_drawdown": -0.004960440264638599
+      "strategy_drawdown": -0.004960372673545321
     },
     {
       "date": "2005-07-13",
-      "strategy_drawdown": -0.007274080937135108
+      "strategy_drawdown": -0.007275067329861384
     },
     {
       "date": "2005-07-20",
-      "strategy_drawdown": -0.0069413468120334
+      "strategy_drawdown": -0.006941112522685811
     },
     {
       "date": "2005-07-27",
-      "strategy_drawdown": -0.009087368471555446
+      "strategy_drawdown": -0.009088096198820117
     },
     {
       "date": "2005-08-03",
-      "strategy_drawdown": -0.010205085348098386
+      "strategy_drawdown": -0.010206067246296802
     },
     {
       "date": "2005-08-10",
-      "strategy_drawdown": -0.011857206466898584
+      "strategy_drawdown": -0.01185866458223872
     },
     {
       "date": "2005-08-17",
-      "strategy_drawdown": -0.008253333131440721
+      "strategy_drawdown": -0.008253483272940287
     },
     {
       "date": "2005-08-24",
-      "strategy_drawdown": -0.005424138947891621
+      "strategy_drawdown": -0.005425652798006331
     },
     {
       "date": "2005-08-31",
-      "strategy_drawdown": -0.0002732779461087631
+      "strategy_drawdown": -0.00027244480617205635
     },
     {
       "date": "2005-09-08",
-      "strategy_drawdown": -0.004731110649033532
+      "strategy_drawdown": -0.004731521654752546
     },
     {
       "date": "2005-09-15",
-      "strategy_drawdown": -0.006215543130315471
+      "strategy_drawdown": -0.006215866032922013
     },
     {
       "date": "2005-09-22",
-      "strategy_drawdown": -0.005132981428534578
+      "strategy_drawdown": -0.0051340643875958936
     },
     {
       "date": "2005-09-29",
-      "strategy_drawdown": -0.008072803472211953
+      "strategy_drawdown": -0.008074223739354291
     },
     {
       "date": "2005-10-06",
-      "strategy_drawdown": -0.009455234441940408
+      "strategy_drawdown": -0.009456520243135591
     },
     {
       "date": "2005-10-13",
-      "strategy_drawdown": -0.009825009810125684
+      "strategy_drawdown": -0.009826794712258224
     },
     {
       "date": "2005-10-20",
-      "strategy_drawdown": -0.008716522356941758
+      "strategy_drawdown": -0.008717588531017784
     },
     {
       "date": "2005-10-27",
-      "strategy_drawdown": -0.00982500981012524
+      "strategy_drawdown": -0.009826794712258224
     },
     {
       "date": "2005-11-03",
-      "strategy_drawdown": -0.010541148195647554
+      "strategy_drawdown": -0.010542593059328143
     },
     {
       "date": "2005-11-10",
-      "strategy_drawdown": -0.009305814722192163
+      "strategy_drawdown": -0.009306047899055758
     },
     {
       "date": "2005-11-17",
-      "strategy_drawdown": -0.007575047949725522
+      "strategy_drawdown": -0.007576951911550833
     },
     {
       "date": "2005-11-25",
-      "strategy_drawdown": -0.005968890793867421
+      "strategy_drawdown": -0.005969640082899019
     },
     {
       "date": "2005-12-02",
-      "strategy_drawdown": -0.006451534659430158
+      "strategy_drawdown": -0.006451854725748274
     },
     {
       "date": "2005-12-09",
-      "strategy_drawdown": -0.005832120732340296
+      "strategy_drawdown": -0.005833089946355785
     },
     {
       "date": "2005-12-16",
-      "strategy_drawdown": -0.0037243801673969568
+      "strategy_drawdown": -0.0037253521023704605
     },
     {
       "date": "2005-12-23",
-      "strategy_drawdown": -0.0031051759031508475
+      "strategy_drawdown": -0.003105602924465156
     },
     {
       "date": "2006-01-03",
-      "strategy_drawdown": -0.0021604891204828336
+      "strategy_drawdown": -0.002162418038212932
     },
     {
       "date": "2006-01-10",
-      "strategy_drawdown": -0.0038659755409511387
+      "strategy_drawdown": -0.0038679268376458076
     },
     {
       "date": "2006-01-18",
-      "strategy_drawdown": -5.8783508121385e-05
+      "strategy_drawdown": -5.736375380505088e-05
     },
     {
       "date": "2006-01-25",
-      "strategy_drawdown": -0.004204842369926798
+      "strategy_drawdown": -0.004206986306142246
     },
     {
       "date": "2006-02-01",
-      "strategy_drawdown": -0.00662291066794396
+      "strategy_drawdown": -0.006624402867168033
     },
     {
       "date": "2006-02-08",
-      "strategy_drawdown": -0.0063632580961136
+      "strategy_drawdown": -0.0063650553673259
     },
     {
       "date": "2006-02-15",
-      "strategy_drawdown": -0.00717684852936229
+      "strategy_drawdown": -0.0071786489150204025
     },
     {
       "date": "2006-02-23",
-      "strategy_drawdown": -0.004816609163627139
+      "strategy_drawdown": -0.0048175092448690116
     },
     {
       "date": "2006-03-02",
-      "strategy_drawdown": -0.006315404901277466
+      "strategy_drawdown": -0.006316843005127359
     },
     {
       "date": "2006-03-09",
-      "strategy_drawdown": -0.008300236768275515
+      "strategy_drawdown": -0.00829956102338092
     },
     {
       "date": "2006-03-16",
-      "strategy_drawdown": -0.004127557291661255
+      "strategy_drawdown": -0.004127758302811424
     },
     {
       "date": "2006-03-23",
-      "strategy_drawdown": -0.007193710072454951
+      "strategy_drawdown": -0.007193327024148211
     },
     {
       "date": "2006-03-30",
-      "strategy_drawdown": -0.010584853271792816
+      "strategy_drawdown": -0.010583665317745128
     },
     {
       "date": "2006-04-06",
-      "strategy_drawdown": -0.010145375207818108
+      "strategy_drawdown": -0.010143493406437276
     },
     {
       "date": "2006-04-13",
-      "strategy_drawdown": -0.010393096172507499
+      "strategy_drawdown": -0.01039140611883338
     },
     {
       "date": "2006-04-21",
-      "strategy_drawdown": -0.009027417749599032
+      "strategy_drawdown": -0.00902614816986047
     },
     {
       "date": "2006-04-28",
-      "strategy_drawdown": -0.008158148646169483
+      "strategy_drawdown": -0.008157341336765822
     },
     {
       "date": "2006-05-05",
-      "strategy_drawdown": -0.008246526641661034
+      "strategy_drawdown": -0.008244173355213102
     },
     {
       "date": "2006-05-12",
-      "strategy_drawdown": -0.008246526641661034
+      "strategy_drawdown": -0.008244173355213102
     },
     {
       "date": "2006-05-19",
-      "strategy_drawdown": -0.006626770119125491
+      "strategy_drawdown": -0.006624328655596257
     },
     {
       "date": "2006-05-26",
-      "strategy_drawdown": -0.005007980986689642
+      "strategy_drawdown": -0.005006152465541924
     },
     {
       "date": "2006-06-05",
-      "strategy_drawdown": -0.004652879720987935
+      "strategy_drawdown": -0.004651594183651464
     },
     {
       "date": "2006-06-12",
-      "strategy_drawdown": -0.004027323823265316
+      "strategy_drawdown": -0.004026250704121437
     },
     {
       "date": "2006-06-19",
-      "strategy_drawdown": -0.006401506424595471
+      "strategy_drawdown": -0.0064004702893828425
     },
     {
       "date": "2006-06-26",
-      "strategy_drawdown": -0.006901923503055629
+      "strategy_drawdown": -0.0069002584243845755
     },
     {
       "date": "2006-07-03",
-      "strategy_drawdown": -0.004303444597294703
+      "strategy_drawdown": -0.004301415739360603
     },
     {
       "date": "2006-07-11",
-      "strategy_drawdown": -0.0036753320257385536
+      "strategy_drawdown": -0.0036755856112085095
     },
     {
       "date": "2006-07-18",
-      "strategy_drawdown": -0.00279846200010081
+      "strategy_drawdown": -0.002796698199510783
     },
     {
       "date": "2006-07-25",
-      "strategy_drawdown": -0.0006667488172071856
+      "strategy_drawdown": -0.0006644820219470216
     },
     {
       "date": "2006-08-01",
@@ -858,7 +858,7 @@
     },
     {
       "date": "2006-08-15",
-      "strategy_drawdown": -0.00024303141301296183
+      "strategy_drawdown": -0.0002429882709579223
     },
     {
       "date": "2006-08-22",
@@ -870,11 +870,11 @@
     },
     {
       "date": "2006-09-06",
-      "strategy_drawdown": -0.0025084493655503914
+      "strategy_drawdown": -0.002508207513392202
     },
     {
       "date": "2006-09-13",
-      "strategy_drawdown": -0.00011068510295519918
+      "strategy_drawdown": -0.00011043385486142476
     },
     {
       "date": "2006-09-20",
@@ -882,7 +882,7 @@
     },
     {
       "date": "2006-09-27",
-      "strategy_drawdown": -0.0016836274232747694
+      "strategy_drawdown": -0.001684598452962982
     },
     {
       "date": "2006-10-04",
@@ -890,15 +890,15 @@
     },
     {
       "date": "2006-10-11",
-      "strategy_drawdown": -0.008530504628353475
+      "strategy_drawdown": -0.008530207600573658
     },
     {
       "date": "2006-10-18",
-      "strategy_drawdown": -0.00730596729854438
+      "strategy_drawdown": -0.00730499841079657
     },
     {
       "date": "2006-10-25",
-      "strategy_drawdown": -0.006372521992324853
+      "strategy_drawdown": -0.006371192056750963
     },
     {
       "date": "2006-11-01",
@@ -906,11 +906,11 @@
     },
     {
       "date": "2006-11-08",
-      "strategy_drawdown": -0.0016401718225389494
+      "strategy_drawdown": -0.0016403971271868878
     },
     {
       "date": "2006-11-15",
-      "strategy_drawdown": -0.0013965255220651507
+      "strategy_drawdown": -0.0013965889152048883
     },
     {
       "date": "2006-11-22",
@@ -922,47 +922,47 @@
     },
     {
       "date": "2006-12-07",
-      "strategy_drawdown": -0.0016975652827120324
+      "strategy_drawdown": -0.0016975171017635793
     },
     {
       "date": "2006-12-14",
-      "strategy_drawdown": -0.005515530233870969
+      "strategy_drawdown": -0.005516480728076867
     },
     {
       "date": "2006-12-21",
-      "strategy_drawdown": -0.003004442613958269
+      "strategy_drawdown": -0.003005129479310087
     },
     {
       "date": "2006-12-29",
-      "strategy_drawdown": -0.007121424255668751
+      "strategy_drawdown": -0.007124104069910486
     },
     {
       "date": "2007-01-09",
-      "strategy_drawdown": -0.006120592299179828
+      "strategy_drawdown": -0.0061226732689163565
     },
     {
       "date": "2007-01-17",
-      "strategy_drawdown": -0.0071152807451528854
+      "strategy_drawdown": -0.00711561694827878
     },
     {
       "date": "2007-01-24",
-      "strategy_drawdown": -0.0064937678998368
+      "strategy_drawdown": -0.006494690237819789
     },
     {
       "date": "2007-01-31",
-      "strategy_drawdown": -0.0056244535967976406
+      "strategy_drawdown": -0.005625729754034414
     },
     {
       "date": "2007-02-07",
-      "strategy_drawdown": -0.004004836663793476
+      "strategy_drawdown": -0.0040058623509479085
     },
     {
       "date": "2007-02-14",
-      "strategy_drawdown": -0.0025084507259810485
+      "strategy_drawdown": -0.0025107867294967834
     },
     {
       "date": "2007-02-22",
-      "strategy_drawdown": -0.0018864690670964412
+      "strategy_drawdown": -0.0018866930569767515
     },
     {
       "date": "2007-03-01",
@@ -970,35 +970,35 @@
     },
     {
       "date": "2007-03-08",
-      "strategy_drawdown": -0.0001285273129781883
+      "strategy_drawdown": -0.00012856585777532015
     },
     {
       "date": "2007-03-15",
-      "strategy_drawdown": -0.0010339170259452413
+      "strategy_drawdown": -0.001033771801065786
     },
     {
       "date": "2007-03-22",
-      "strategy_drawdown": -0.0022872199521534187
+      "strategy_drawdown": -0.0022868933042707873
     },
     {
       "date": "2007-03-29",
-      "strategy_drawdown": -0.0032426482458316475
+      "strategy_drawdown": -0.003241845531036791
     },
     {
       "date": "2007-04-05",
-      "strategy_drawdown": -0.0036487353819431023
+      "strategy_drawdown": -0.0036476204833649772
     },
     {
       "date": "2007-04-13",
-      "strategy_drawdown": -0.006079439540258247
+      "strategy_drawdown": -0.006078706357646846
     },
     {
       "date": "2007-04-20",
-      "strategy_drawdown": -0.0023840548568005993
+      "strategy_drawdown": -0.002383884633669453
     },
     {
       "date": "2007-04-27",
-      "strategy_drawdown": -0.0016252914945323882
+      "strategy_drawdown": -0.0016248917312460254
     },
     {
       "date": "2007-05-04",
@@ -1006,43 +1006,43 @@
     },
     {
       "date": "2007-05-11",
-      "strategy_drawdown": -0.001451793651101596
+      "strategy_drawdown": -0.001451807249383874
     },
     {
       "date": "2007-05-18",
-      "strategy_drawdown": -0.005791603443832227
+      "strategy_drawdown": -0.005790987739636266
     },
     {
       "date": "2007-05-25",
-      "strategy_drawdown": -0.0065489847004092105
+      "strategy_drawdown": -0.00654845015349137
     },
     {
       "date": "2007-06-04",
-      "strategy_drawdown": -0.007716996096345241
+      "strategy_drawdown": -0.007716886076683527
     },
     {
       "date": "2007-06-11",
-      "strategy_drawdown": -0.00796558876340736
+      "strategy_drawdown": -0.007964675696498169
     },
     {
       "date": "2007-06-18",
-      "strategy_drawdown": -0.007219151714852323
+      "strategy_drawdown": -0.00721799148222646
     },
     {
       "date": "2007-06-25",
-      "strategy_drawdown": -0.0038609758531955585
+      "strategy_drawdown": -0.0038596696560625476
     },
     {
       "date": "2007-07-02",
-      "strategy_drawdown": -0.002215466385746989
+      "strategy_drawdown": -0.002215651504153371
     },
     {
       "date": "2007-07-10",
-      "strategy_drawdown": -0.0014665249571944594
+      "strategy_drawdown": -0.001466116084730018
     },
     {
       "date": "2007-07-17",
-      "strategy_drawdown": -0.0017165675284653847
+      "strategy_drawdown": -0.001716690602599824
     },
     {
       "date": "2007-07-24",
@@ -1054,7 +1054,7 @@
     },
     {
       "date": "2007-08-07",
-      "strategy_drawdown": -0.0025665325974245645
+      "strategy_drawdown": -0.0025669921443930432
     },
     {
       "date": "2007-08-14",
@@ -1074,27 +1074,27 @@
     },
     {
       "date": "2007-09-12",
-      "strategy_drawdown": -0.0022034060781771503
+      "strategy_drawdown": -0.0022030439369654653
     },
     {
       "date": "2007-09-19",
-      "strategy_drawdown": -0.007645364839389379
+      "strategy_drawdown": -0.007645498598376044
     },
     {
       "date": "2007-09-26",
-      "strategy_drawdown": -0.010010824967196297
+      "strategy_drawdown": -0.010010539283357489
     },
     {
       "date": "2007-10-03",
-      "strategy_drawdown": -0.005516226954745185
+      "strategy_drawdown": -0.00551665565796744
     },
     {
       "date": "2007-10-10",
-      "strategy_drawdown": -0.00879201477695224
+      "strategy_drawdown": -0.00879244455449213
     },
     {
       "date": "2007-10-17",
-      "strategy_drawdown": -0.004932854909578399
+      "strategy_drawdown": -0.0049330415228407976
     },
     {
       "date": "2007-10-24",
@@ -1102,7 +1102,7 @@
     },
     {
       "date": "2007-10-31",
-      "strategy_drawdown": -0.004599516334038101
+      "strategy_drawdown": -0.004599713489724322
     },
     {
       "date": "2007-11-07",
@@ -1110,7 +1110,7 @@
     },
     {
       "date": "2007-11-14",
-      "strategy_drawdown": -0.0029461493919282766
+      "strategy_drawdown": -0.0029467701076405506
     },
     {
       "date": "2007-11-21",
@@ -1118,23 +1118,23 @@
     },
     {
       "date": "2007-11-29",
-      "strategy_drawdown": -0.0038950642935206004
+      "strategy_drawdown": -0.003896338196162197
     },
     {
       "date": "2007-12-06",
-      "strategy_drawdown": -0.00688765604866548
+      "strategy_drawdown": -0.006888880761162008
     },
     {
       "date": "2007-12-13",
-      "strategy_drawdown": -0.013863161147721681
+      "strategy_drawdown": -0.01386465323393793
     },
     {
       "date": "2007-12-20",
-      "strategy_drawdown": -0.005724674474767544
+      "strategy_drawdown": -0.0057255651336425295
     },
     {
       "date": "2007-12-28",
-      "strategy_drawdown": -0.006074773577746884
+      "strategy_drawdown": -0.006075689270156892
     },
     {
       "date": "2008-01-07",
@@ -1150,7 +1150,7 @@
     },
     {
       "date": "2008-01-29",
-      "strategy_drawdown": -0.005802240757310839
+      "strategy_drawdown": -0.0058033221998420315
     },
     {
       "date": "2008-02-05",
@@ -1158,123 +1158,123 @@
     },
     {
       "date": "2008-02-12",
-      "strategy_drawdown": -0.0015826007933313901
+      "strategy_drawdown": -0.0015821534329022446
     },
     {
       "date": "2008-02-20",
-      "strategy_drawdown": -0.009405922890647234
+      "strategy_drawdown": -0.009405290802975363
     },
     {
       "date": "2008-02-27",
-      "strategy_drawdown": -0.006878997126062214
+      "strategy_drawdown": -0.006878076529463373
     },
     {
       "date": "2008-03-05",
-      "strategy_drawdown": -0.0048395531134722836
+      "strategy_drawdown": -0.004840495203380257
     },
     {
       "date": "2008-03-12",
-      "strategy_drawdown": -0.0001237224557929517
+      "strategy_drawdown": -0.00012405725559927472
     },
     {
       "date": "2008-03-19",
-      "strategy_drawdown": -0.0002390476738900471
+      "strategy_drawdown": -0.00023799882334407663
     },
     {
       "date": "2008-03-27",
-      "strategy_drawdown": -0.0057980345572955505
+      "strategy_drawdown": -0.005797835994327927
     },
     {
       "date": "2008-04-03",
-      "strategy_drawdown": -0.010519918750780732
+      "strategy_drawdown": -0.010519337405101581
     },
     {
       "date": "2008-04-10",
-      "strategy_drawdown": -0.007532519844095531
+      "strategy_drawdown": -0.007531924431638748
     },
     {
       "date": "2008-04-17",
-      "strategy_drawdown": -0.015890380139602867
+      "strategy_drawdown": -0.015889432266129266
     },
     {
       "date": "2008-04-24",
-      "strategy_drawdown": -0.02095483904471962
+      "strategy_drawdown": -0.020953035734100123
     },
     {
       "date": "2008-05-01",
-      "strategy_drawdown": -0.01827936995995516
+      "strategy_drawdown": -0.01827983998183491
     },
     {
       "date": "2008-05-08",
-      "strategy_drawdown": -0.016365991835542548
+      "strategy_drawdown": -0.016365407691221745
     },
     {
       "date": "2008-05-15",
-      "strategy_drawdown": -0.01957781267660763
+      "strategy_drawdown": -0.019577826574787904
     },
     {
       "date": "2008-05-22",
-      "strategy_drawdown": -0.02168942402962548
+      "strategy_drawdown": -0.02168918119174368
     },
     {
       "date": "2008-05-30",
-      "strategy_drawdown": -0.023910329623098248
+      "strategy_drawdown": -0.02390932484891284
     },
     {
       "date": "2008-06-06",
-      "strategy_drawdown": -0.021022521060595767
+      "strategy_drawdown": -0.02102200194791326
     },
     {
       "date": "2008-06-12",
-      "strategy_drawdown": -0.03129181761647082
+      "strategy_drawdown": -0.03129116880967464
     },
     {
       "date": "2008-06-13",
-      "strategy_drawdown": -0.030229299916986085
+      "strategy_drawdown": -0.03022889557545394
     },
     {
       "date": "2008-06-20",
-      "strategy_drawdown": -0.0269237227840623
+      "strategy_drawdown": -0.026923816406775436
     },
     {
       "date": "2008-06-27",
-      "strategy_drawdown": -0.02220197779321098
+      "strategy_drawdown": -0.02220211012698947
     },
     {
       "date": "2008-07-07",
-      "strategy_drawdown": -0.0194941761198546
+      "strategy_drawdown": -0.01949390770935
     },
     {
       "date": "2008-07-14",
-      "strategy_drawdown": -0.018667465377899872
+      "strategy_drawdown": -0.018664817883760065
     },
     {
       "date": "2008-07-21",
-      "strategy_drawdown": -0.02091468398313534
+      "strategy_drawdown": -0.020913749052098196
     },
     {
       "date": "2008-07-28",
-      "strategy_drawdown": -0.018784886633847364
+      "strategy_drawdown": -0.018783926392095474
     },
     {
       "date": "2008-08-04",
-      "strategy_drawdown": -0.017488984558596266
+      "strategy_drawdown": -0.017488523695203595
     },
     {
       "date": "2008-08-11",
-      "strategy_drawdown": -0.018154112278038315
+      "strategy_drawdown": -0.018154151255944884
     },
     {
       "date": "2008-08-18",
-      "strategy_drawdown": -0.009855585127811484
+      "strategy_drawdown": -0.009855680073932227
     },
     {
       "date": "2008-08-25",
-      "strategy_drawdown": -0.007714636762332083
+      "strategy_drawdown": -0.007713637783160032
     },
     {
       "date": "2008-09-02",
-      "strategy_drawdown": -0.005013254779758003
+      "strategy_drawdown": -0.005012875422382823
     },
     {
       "date": "2008-09-09",
@@ -1282,39 +1282,39 @@
     },
     {
       "date": "2008-09-16",
-      "strategy_drawdown": -0.0018125790610850068
+      "strategy_drawdown": -0.0018107445440210812
     },
     {
       "date": "2008-09-23",
-      "strategy_drawdown": -0.01683844694103953
+      "strategy_drawdown": -0.016841290065393255
     },
     {
       "date": "2008-09-30",
-      "strategy_drawdown": -0.01388950498861452
+      "strategy_drawdown": -0.013892624275640642
     },
     {
       "date": "2008-10-07",
-      "strategy_drawdown": -0.00042016349395446184
+      "strategy_drawdown": -0.0004204852920357549
     },
     {
       "date": "2008-10-14",
-      "strategy_drawdown": -0.021243623574724535
+      "strategy_drawdown": -0.0212426054569248
     },
     {
       "date": "2008-10-21",
-      "strategy_drawdown": -0.01095137295049664
+      "strategy_drawdown": -0.01095018554709526
     },
     {
       "date": "2008-10-28",
-      "strategy_drawdown": -0.011199754810860663
+      "strategy_drawdown": -0.011198824685726971
     },
     {
       "date": "2008-11-04",
-      "strategy_drawdown": -0.009107687728220792
+      "strategy_drawdown": -0.009106305836097173
     },
     {
       "date": "2008-11-11",
-      "strategy_drawdown": -0.004906939204006644
+      "strategy_drawdown": -0.004905547769160967
     },
     {
       "date": "2008-11-18",
@@ -1322,7 +1322,7 @@
     },
     {
       "date": "2008-11-25",
-      "strategy_drawdown": -0.0026525832806997274
+      "strategy_drawdown": -0.0026535375830732955
     },
     {
       "date": "2008-12-03",
@@ -1330,7 +1330,7 @@
     },
     {
       "date": "2008-12-10",
-      "strategy_drawdown": -0.0017885797822044802
+      "strategy_drawdown": -0.001788405067950194
     },
     {
       "date": "2008-12-17",
@@ -1338,287 +1338,287 @@
     },
     {
       "date": "2008-12-24",
-      "strategy_drawdown": -0.003705251135934118
+      "strategy_drawdown": -0.003704992895593784
     },
     {
       "date": "2009-01-02",
-      "strategy_drawdown": -0.012009148770151912
+      "strategy_drawdown": -0.012008856043600136
     },
     {
       "date": "2009-01-09",
-      "strategy_drawdown": -0.011644551220486576
+      "strategy_drawdown": -0.011644581369184337
     },
     {
       "date": "2009-01-16",
-      "strategy_drawdown": -0.00939079171775048
+      "strategy_drawdown": -0.00939087331136601
     },
     {
       "date": "2009-01-26",
-      "strategy_drawdown": -0.01959666440048413
+      "strategy_drawdown": -0.01959648324670793
     },
     {
       "date": "2009-02-02",
-      "strategy_drawdown": -0.020924265107360562
+      "strategy_drawdown": -0.020923846869217555
     },
     {
       "date": "2009-02-09",
-      "strategy_drawdown": -0.02890354735292655
+      "strategy_drawdown": -0.028903103774182592
     },
     {
       "date": "2009-02-17",
-      "strategy_drawdown": -0.018497138746272346
+      "strategy_drawdown": -0.018496115720892714
     },
     {
       "date": "2009-02-24",
-      "strategy_drawdown": -0.02287887911360409
+      "strategy_drawdown": -0.02287816788509589
     },
     {
       "date": "2009-03-03",
-      "strategy_drawdown": -0.02652957471959938
+      "strategy_drawdown": -0.026529495249474122
     },
     {
       "date": "2009-03-10",
-      "strategy_drawdown": -0.028615369055550843
+      "strategy_drawdown": -0.028615615623823754
     },
     {
       "date": "2009-03-17",
-      "strategy_drawdown": -0.028500227952516388
+      "strategy_drawdown": -0.028498496025263442
     },
     {
       "date": "2009-03-24",
-      "strategy_drawdown": -0.026878340463125316
+      "strategy_drawdown": -0.026877723125191766
     },
     {
       "date": "2009-03-31",
-      "strategy_drawdown": -0.023053903945716603
+      "strategy_drawdown": -0.023053942172207464
     },
     {
       "date": "2009-04-07",
-      "strategy_drawdown": -0.026060481336866004
+      "strategy_drawdown": -0.02605985725524751
     },
     {
       "date": "2009-04-15",
-      "strategy_drawdown": -0.02408717720768272
+      "strategy_drawdown": -0.024086797879507404
     },
     {
       "date": "2009-04-22",
-      "strategy_drawdown": -0.02547901300372324
+      "strategy_drawdown": -0.025479825342378914
     },
     {
       "date": "2009-04-29",
-      "strategy_drawdown": -0.02547901300372346
+      "strategy_drawdown": -0.025479825342378803
     },
     {
       "date": "2009-05-06",
-      "strategy_drawdown": -0.025283883987269218
+      "strategy_drawdown": -0.025283041224798297
     },
     {
       "date": "2009-05-13",
-      "strategy_drawdown": -0.024003962116199373
+      "strategy_drawdown": -0.024004234360521903
     },
     {
       "date": "2009-05-20",
-      "strategy_drawdown": -0.022841832244430482
+      "strategy_drawdown": -0.022840923654825596
     },
     {
       "date": "2009-05-28",
-      "strategy_drawdown": -0.02551577978236874
+      "strategy_drawdown": -0.02551519314194317
     },
     {
       "date": "2009-06-04",
-      "strategy_drawdown": -0.024458302684929767
+      "strategy_drawdown": -0.02445786987494325
     },
     {
       "date": "2009-06-08",
-      "strategy_drawdown": -0.033426169496651115
+      "strategy_drawdown": -0.03342656404466715
     },
     {
       "date": "2009-06-11",
-      "strategy_drawdown": -0.031213477909006748
+      "strategy_drawdown": -0.031213293531880626
     },
     {
       "date": "2009-06-18",
-      "strategy_drawdown": -0.029000671065003036
+      "strategy_drawdown": -0.02900054483908776
     },
     {
       "date": "2009-06-25",
-      "strategy_drawdown": -0.02539003509427007
+      "strategy_drawdown": -0.025389840383483797
     },
     {
       "date": "2009-07-02",
-      "strategy_drawdown": -0.02303488664641451
+      "strategy_drawdown": -0.02303504069243767
     },
     {
       "date": "2009-07-10",
-      "strategy_drawdown": -0.020818506855269647
+      "strategy_drawdown": -0.020819392999680497
     },
     {
       "date": "2009-07-17",
-      "strategy_drawdown": -0.023268050261468165
+      "strategy_drawdown": -0.023267772409576004
     },
     {
       "date": "2009-07-24",
-      "strategy_drawdown": -0.02385147795271969
+      "strategy_drawdown": -0.023851515042398463
     },
     {
       "date": "2009-07-31",
-      "strategy_drawdown": -0.023967310593910662
+      "strategy_drawdown": -0.023966895240979724
     },
     {
       "date": "2009-08-07",
-      "strategy_drawdown": -0.028148350287283685
+      "strategy_drawdown": -0.028148528749563306
     },
     {
       "date": "2009-08-14",
-      "strategy_drawdown": -0.022893697606156116
+      "strategy_drawdown": -0.022893105654182455
     },
     {
       "date": "2009-08-21",
-      "strategy_drawdown": -0.023361177399857658
+      "strategy_drawdown": -0.02336019252843957
     },
     {
       "date": "2009-08-28",
-      "strategy_drawdown": -0.020674666918744866
+      "strategy_drawdown": -0.020674906841456564
     },
     {
       "date": "2009-09-04",
-      "strategy_drawdown": -0.02067921240494308
+      "strategy_drawdown": -0.02067865582590378
     },
     {
       "date": "2009-09-14",
-      "strategy_drawdown": -0.01994138327227657
+      "strategy_drawdown": -0.01994113532323749
     },
     {
       "date": "2009-09-21",
-      "strategy_drawdown": -0.020322717724838735
+      "strategy_drawdown": -0.02032251488618353
     },
     {
       "date": "2009-09-28",
-      "strategy_drawdown": -0.015599755029238493
+      "strategy_drawdown": -0.015598707504374754
     },
     {
       "date": "2009-10-05",
-      "strategy_drawdown": -0.012354515687108436
+      "strategy_drawdown": -0.012354183379311712
     },
     {
       "date": "2009-10-12",
-      "strategy_drawdown": -0.015860840076043048
+      "strategy_drawdown": -0.015860895374233408
     },
     {
       "date": "2009-10-19",
-      "strategy_drawdown": -0.016561318469376474
+      "strategy_drawdown": -0.016560513280912792
     },
     {
       "date": "2009-10-26",
-      "strategy_drawdown": -0.022400897753031668
+      "strategy_drawdown": -0.022398783713998727
     },
     {
       "date": "2009-11-02",
-      "strategy_drawdown": -0.01649049398020741
+      "strategy_drawdown": -0.01648997615485359
     },
     {
       "date": "2009-11-09",
-      "strategy_drawdown": -0.01695551292523001
+      "strategy_drawdown": -0.016953920265257327
     },
     {
       "date": "2009-11-16",
-      "strategy_drawdown": -0.012895226893013478
+      "strategy_drawdown": -0.012894046505018464
     },
     {
       "date": "2009-11-23",
-      "strategy_drawdown": -0.012477211910409403
+      "strategy_drawdown": -0.0124771582174249
     },
     {
       "date": "2009-12-01",
-      "strategy_drawdown": -0.008403340790643199
+      "strategy_drawdown": -0.008402360785399243
     },
     {
       "date": "2009-12-08",
-      "strategy_drawdown": -0.011130470930148961
+      "strategy_drawdown": -0.011130312207825899
     },
     {
       "date": "2009-12-15",
-      "strategy_drawdown": -0.016779679393864044
+      "strategy_drawdown": -0.016778647911799616
     },
     {
       "date": "2009-12-22",
-      "strategy_drawdown": -0.01955732548400302
+      "strategy_drawdown": -0.01955654019445907
     },
     {
       "date": "2009-12-30",
-      "strategy_drawdown": -0.02169159224012751
+      "strategy_drawdown": -0.02169092814370477
     },
     {
       "date": "2010-01-07",
-      "strategy_drawdown": -0.021255089196370536
+      "strategy_drawdown": -0.02125396509189259
     },
     {
       "date": "2010-01-14",
-      "strategy_drawdown": -0.018900988863281842
+      "strategy_drawdown": -0.018899684070293854
     },
     {
       "date": "2010-01-22",
-      "strategy_drawdown": -0.016193532633951957
+      "strategy_drawdown": -0.01619300515426958
     },
     {
       "date": "2010-01-29",
-      "strategy_drawdown": -0.015841667690859484
+      "strategy_drawdown": -0.01583945337020931
     },
     {
       "date": "2010-02-05",
-      "strategy_drawdown": -0.0134732899123442
+      "strategy_drawdown": -0.01347225708667621
     },
     {
       "date": "2010-02-12",
-      "strategy_drawdown": -0.016106982110792867
+      "strategy_drawdown": -0.01610576397769714
     },
     {
       "date": "2010-02-22",
-      "strategy_drawdown": -0.018359075336482067
+      "strategy_drawdown": -0.018357771579783133
     },
     {
       "date": "2010-03-01",
-      "strategy_drawdown": -0.014268218032835733
+      "strategy_drawdown": -0.01426722267647662
     },
     {
       "date": "2010-03-08",
-      "strategy_drawdown": -0.01603759747303435
+      "strategy_drawdown": -0.016036672917680295
     },
     {
       "date": "2010-03-15",
-      "strategy_drawdown": -0.016273208842250808
+      "strategy_drawdown": -0.0162717609780334
     },
     {
       "date": "2010-03-22",
-      "strategy_drawdown": -0.016745119832006106
+      "strategy_drawdown": -0.016743552824239893
     },
     {
       "date": "2010-03-29",
-      "strategy_drawdown": -0.017216342570439358
+      "strategy_drawdown": -0.017215575488374935
     },
     {
       "date": "2010-04-06",
-      "strategy_drawdown": -0.021155315970279198
+      "strategy_drawdown": -0.021154885528761325
     },
     {
       "date": "2010-04-13",
-      "strategy_drawdown": -0.016413724796665585
+      "strategy_drawdown": -0.016412245961966887
     },
     {
       "date": "2010-04-20",
-      "strategy_drawdown": -0.014681799081697533
+      "strategy_drawdown": -0.014680729441250429
     },
     {
       "date": "2010-04-27",
-      "strategy_drawdown": -0.011491954181648834
+      "strategy_drawdown": -0.01149010103067738
     },
     {
       "date": "2010-05-04",
-      "strategy_drawdown": -0.007571553039526613
+      "strategy_drawdown": -0.007569429077138534
     },
     {
       "date": "2010-05-11",
-      "strategy_drawdown": -0.0059499370367689375
+      "strategy_drawdown": -0.005950823441280284
     },
     {
       "date": "2010-05-18",
@@ -1630,15 +1630,15 @@
     },
     {
       "date": "2010-06-02",
-      "strategy_drawdown": -0.004450639461074601
+      "strategy_drawdown": -0.00445067905065899
     },
     {
       "date": "2010-06-09",
-      "strategy_drawdown": -0.0008046776480978846
+      "strategy_drawdown": -0.0008047793998333663
     },
     {
       "date": "2010-06-16",
-      "strategy_drawdown": -0.0021287870575181778
+      "strategy_drawdown": -0.0021294286775963567
     },
     {
       "date": "2010-06-23",
@@ -1650,27 +1650,27 @@
     },
     {
       "date": "2010-07-08",
-      "strategy_drawdown": -0.001870022740943833
+      "strategy_drawdown": -0.0018702337315783524
     },
     {
       "date": "2010-07-15",
-      "strategy_drawdown": -0.0007653484262442056
+      "strategy_drawdown": -0.0007652679881657853
     },
     {
       "date": "2010-07-22",
-      "strategy_drawdown": -0.0016254077246891097
+      "strategy_drawdown": -0.0016247893471953434
     },
     {
       "date": "2010-07-29",
-      "strategy_drawdown": -0.0025286638501779146
+      "strategy_drawdown": -0.0025283531124936642
     },
     {
       "date": "2010-08-05",
-      "strategy_drawdown": -0.00014446746843521652
+      "strategy_drawdown": -0.0001440083477950438
     },
     {
       "date": "2010-08-12",
-      "strategy_drawdown": -0.0006165389266398202
+      "strategy_drawdown": -0.0006161242343097895
     },
     {
       "date": "2010-08-19",
@@ -1678,155 +1678,155 @@
     },
     {
       "date": "2010-08-26",
-      "strategy_drawdown": -0.00048002862960527803
+      "strategy_drawdown": -0.0004802087877522343
     },
     {
       "date": "2010-09-02",
-      "strategy_drawdown": -0.003241811901209979
+      "strategy_drawdown": -0.0032429229390095182
     },
     {
       "date": "2010-09-10",
-      "strategy_drawdown": -0.006557800844397721
+      "strategy_drawdown": -0.006559339579173651
     },
     {
       "date": "2010-09-17",
-      "strategy_drawdown": -0.004407042875982925
+      "strategy_drawdown": -0.004408067233597213
     },
     {
       "date": "2010-09-24",
-      "strategy_drawdown": -0.001967743804754951
+      "strategy_drawdown": -0.001968735307802949
     },
     {
       "date": "2010-10-01",
-      "strategy_drawdown": -0.0006699404160602773
+      "strategy_drawdown": -0.0006702491559876789
     },
     {
       "date": "2010-10-08",
-      "strategy_drawdown": -0.0001367787875795612
+      "strategy_drawdown": -0.00013674574455679878
     },
     {
       "date": "2010-10-15",
-      "strategy_drawdown": -0.0033033290608983634
+      "strategy_drawdown": -0.003302594880693732
     },
     {
       "date": "2010-10-22",
-      "strategy_drawdown": -0.0020364139166521023
+      "strategy_drawdown": -0.002036356890104618
     },
     {
       "date": "2010-10-29",
-      "strategy_drawdown": -0.002319377434387593
+      "strategy_drawdown": -0.0023184099805537706
     },
     {
       "date": "2010-11-05",
-      "strategy_drawdown": -0.0027819341363092276
+      "strategy_drawdown": -0.002781357272567564
     },
     {
       "date": "2010-11-12",
-      "strategy_drawdown": -0.0076339126130368085
+      "strategy_drawdown": -0.007634160305112991
     },
     {
       "date": "2010-11-19",
-      "strategy_drawdown": -0.008109484011847412
+      "strategy_drawdown": -0.008109984882164634
     },
     {
       "date": "2010-11-29",
-      "strategy_drawdown": -0.006799672624782427
+      "strategy_drawdown": -0.00679949681089409
     },
     {
       "date": "2010-12-06",
-      "strategy_drawdown": -0.006531222676056547
+      "strategy_drawdown": -0.006530299351290347
     },
     {
       "date": "2010-12-13",
-      "strategy_drawdown": -0.012680456415601116
+      "strategy_drawdown": -0.012679131563659296
     },
     {
       "date": "2010-12-20",
-      "strategy_drawdown": -0.0122930285814834
+      "strategy_drawdown": -0.012292195286002894
     },
     {
       "date": "2010-12-28",
-      "strategy_drawdown": -0.015762219660952148
+      "strategy_drawdown": -0.015761556669600885
     },
     {
       "date": "2011-01-04",
-      "strategy_drawdown": -0.011809424444767735
+      "strategy_drawdown": -0.011808937769354544
     },
     {
       "date": "2011-01-11",
-      "strategy_drawdown": -0.011221619449870879
+      "strategy_drawdown": -0.011220742607117029
     },
     {
       "date": "2011-01-19",
-      "strategy_drawdown": -0.010631657164090758
+      "strategy_drawdown": -0.010632890149382512
     },
     {
       "date": "2011-01-26",
-      "strategy_drawdown": -0.01110319553453809
+      "strategy_drawdown": -0.011103080727702497
     },
     {
       "date": "2011-02-02",
-      "strategy_drawdown": -0.011717796353038157
+      "strategy_drawdown": -0.011716521788338707
     },
     {
       "date": "2011-02-09",
-      "strategy_drawdown": -0.014544982826464437
+      "strategy_drawdown": -0.014544062408984537
     },
     {
       "date": "2011-02-16",
-      "strategy_drawdown": -0.014662952575295152
+      "strategy_drawdown": -0.014661038879392518
     },
     {
       "date": "2011-02-24",
-      "strategy_drawdown": -0.011834290060738217
+      "strategy_drawdown": -0.011834869076759014
     },
     {
       "date": "2011-03-03",
-      "strategy_drawdown": -0.013120830218585233
+      "strategy_drawdown": -0.01312081060740733
     },
     {
       "date": "2011-03-10",
-      "strategy_drawdown": -0.010173403163819095
+      "strategy_drawdown": -0.01017183835781199
     },
     {
       "date": "2011-03-17",
-      "strategy_drawdown": -0.008640591220395066
+      "strategy_drawdown": -0.008639035350062163
     },
     {
       "date": "2011-03-24",
-      "strategy_drawdown": -0.010998623697508148
+      "strategy_drawdown": -0.010997756210400556
     },
     {
       "date": "2011-03-31",
-      "strategy_drawdown": -0.012531435640931732
+      "strategy_drawdown": -0.012530102278812794
     },
     {
       "date": "2011-04-07",
-      "strategy_drawdown": -0.011859155676708588
+      "strategy_drawdown": -0.011857716043634836
     },
     {
       "date": "2011-04-14",
-      "strategy_drawdown": -0.011150428850719485
+      "strategy_drawdown": -0.011150031244632319
     },
     {
       "date": "2011-04-21",
-      "strategy_drawdown": -0.009144375412466266
+      "strategy_drawdown": -0.00914383908319949
     },
     {
       "date": "2011-04-29",
-      "strategy_drawdown": -0.007255951098168234
+      "strategy_drawdown": -0.007255994210187189
     },
     {
       "date": "2011-05-06",
-      "strategy_drawdown": -0.0036397737516731254
+      "strategy_drawdown": -0.003638788423295347
     },
     {
       "date": "2011-05-13",
-      "strategy_drawdown": -0.0029663729832756225
+      "strategy_drawdown": -0.0029655068580829447
     },
     {
       "date": "2011-05-20",
-      "strategy_drawdown": -0.0018289509318827335
+      "strategy_drawdown": -0.0018271650427664765
     },
     {
       "date": "2011-05-27",
@@ -1834,23 +1834,23 @@
     },
     {
       "date": "2011-06-06",
-      "strategy_drawdown": -0.0015881681758392885
+      "strategy_drawdown": -0.0015874742198952463
     },
     {
       "date": "2011-06-13",
-      "strategy_drawdown": -0.0009325827702229006
+      "strategy_drawdown": -0.0009329288746749986
     },
     {
       "date": "2011-06-20",
-      "strategy_drawdown": -0.00027910189181801215
+      "strategy_drawdown": -0.0002778003981347421
     },
     {
       "date": "2011-06-27",
-      "strategy_drawdown": -0.0020176893153738273
+      "strategy_drawdown": -0.0020171729589147924
     },
     {
       "date": "2011-07-05",
-      "strategy_drawdown": -0.0055900032135947075
+      "strategy_drawdown": -0.005587213598295615
     },
     {
       "date": "2011-07-12",
@@ -1858,11 +1858,11 @@
     },
     {
       "date": "2011-07-19",
-      "strategy_drawdown": -1.5311683090435402e-05
+      "strategy_drawdown": -1.5775862228117887e-05
     },
     {
       "date": "2011-07-26",
-      "strategy_drawdown": -0.0023477908277902415
+      "strategy_drawdown": -0.0023462879242992507
     },
     {
       "date": "2011-08-02",
@@ -1874,59 +1874,59 @@
     },
     {
       "date": "2011-08-16",
-      "strategy_drawdown": -0.0024036548321175744
+      "strategy_drawdown": -0.00240454487930597
     },
     {
       "date": "2011-08-23",
-      "strategy_drawdown": -0.001972345588230784
+      "strategy_drawdown": -0.001973041217325777
     },
     {
       "date": "2011-08-30",
-      "strategy_drawdown": -0.0017820619643348357
+      "strategy_drawdown": -0.0017825423965375231
     },
     {
       "date": "2011-09-07",
-      "strategy_drawdown": -0.0019173865050470251
+      "strategy_drawdown": -0.0019185479294159258
     },
     {
       "date": "2011-09-14",
-      "strategy_drawdown": -0.0013498401132316928
+      "strategy_drawdown": -0.0013506077564099384
     },
     {
       "date": "2011-09-21",
-      "strategy_drawdown": -0.0007983387019097066
+      "strategy_drawdown": -0.0007998384040649453
     },
     {
       "date": "2011-09-28",
-      "strategy_drawdown": -0.002624524412694451
+      "strategy_drawdown": -0.002624494159728874
     },
     {
       "date": "2011-10-05",
-      "strategy_drawdown": -0.0015986147534416961
+      "strategy_drawdown": -0.0015994364313645093
     },
     {
       "date": "2011-10-12",
-      "strategy_drawdown": -0.0052461988446835806
+      "strategy_drawdown": -0.005248870809510087
     },
     {
       "date": "2011-10-19",
-      "strategy_drawdown": -0.0036268441083998626
+      "strategy_drawdown": -0.0036285768579231714
     },
     {
       "date": "2011-10-26",
-      "strategy_drawdown": -0.004229331952636195
+      "strategy_drawdown": -0.004231791703158572
     },
     {
       "date": "2011-11-02",
-      "strategy_drawdown": -0.0012729968881498577
+      "strategy_drawdown": -0.001274413915278605
     },
     {
       "date": "2011-11-09",
-      "strategy_drawdown": -0.0009776626844124614
+      "strategy_drawdown": -0.000978973556491236
     },
     {
       "date": "2011-11-16",
-      "strategy_drawdown": -0.0011803974072455148
+      "strategy_drawdown": -0.0011817807692515725
     },
     {
       "date": "2011-11-23",
@@ -1934,27 +1934,27 @@
     },
     {
       "date": "2011-12-01",
-      "strategy_drawdown": -0.001776121571410938
+      "strategy_drawdown": -0.0017763596072871701
     },
     {
       "date": "2011-12-08",
-      "strategy_drawdown": -0.0010716587771856245
+      "strategy_drawdown": -0.001072713223738475
     },
     {
       "date": "2011-12-15",
-      "strategy_drawdown": -0.0011305300486960101
+      "strategy_drawdown": -0.0011306516964513236
     },
     {
       "date": "2011-12-22",
-      "strategy_drawdown": -0.001676343900281041
+      "strategy_drawdown": -0.0016772812164137507
     },
     {
       "date": "2011-12-30",
-      "strategy_drawdown": -0.0005463105050396155
+      "strategy_drawdown": -0.0005471114415422917
     },
     {
       "date": "2012-01-09",
-      "strategy_drawdown": -0.0015163928724988285
+      "strategy_drawdown": -0.001517295862577983
     },
     {
       "date": "2012-01-17",
@@ -1962,7 +1962,7 @@
     },
     {
       "date": "2012-01-24",
-      "strategy_drawdown": -0.0017903364849147785
+      "strategy_drawdown": -0.001791412894366018
     },
     {
       "date": "2012-01-31",
@@ -1970,459 +1970,459 @@
     },
     {
       "date": "2012-02-07",
-      "strategy_drawdown": -0.002380374032638799
+      "strategy_drawdown": -0.0023808954571882257
     },
     {
       "date": "2012-02-14",
-      "strategy_drawdown": -0.00227554954038256
+      "strategy_drawdown": -0.0022760387238311974
     },
     {
       "date": "2012-02-22",
-      "strategy_drawdown": -0.0029843098268557133
+      "strategy_drawdown": -0.0029851739823029133
     },
     {
       "date": "2012-02-29",
-      "strategy_drawdown": -0.0026039402593214245
+      "strategy_drawdown": -0.0026046491088446144
     },
     {
       "date": "2012-03-07",
-      "strategy_drawdown": -0.0027476845327072397
+      "strategy_drawdown": -0.0027476376446925466
     },
     {
       "date": "2012-03-14",
-      "strategy_drawdown": -0.007767715044959322
+      "strategy_drawdown": -0.007767547682261178
     },
     {
       "date": "2012-03-21",
-      "strategy_drawdown": -0.006915373396607194
+      "strategy_drawdown": -0.006915912604993912
     },
     {
       "date": "2012-03-28",
-      "strategy_drawdown": -0.005484236141353849
+      "strategy_drawdown": -0.005484608412072212
     },
     {
       "date": "2012-04-04",
-      "strategy_drawdown": -0.00585904415433669
+      "strategy_drawdown": -0.0058595724395148485
     },
     {
       "date": "2012-04-12",
-      "strategy_drawdown": -0.004325371287876356
+      "strategy_drawdown": -0.004325951018699703
     },
     {
       "date": "2012-04-19",
-      "strategy_drawdown": -0.003853940201692163
+      "strategy_drawdown": -0.003854364133050625
     },
     {
       "date": "2012-04-26",
-      "strategy_drawdown": -0.0036170973724062305
+      "strategy_drawdown": -0.003618343856707229
     },
     {
       "date": "2012-05-03",
-      "strategy_drawdown": -0.003640770382472569
+      "strategy_drawdown": -0.0036419345426657035
     },
     {
       "date": "2012-05-10",
-      "strategy_drawdown": -0.0034050548393801394
+      "strategy_drawdown": -0.003405006932246657
     },
     {
       "date": "2012-05-17",
-      "strategy_drawdown": -0.004112990568991726
+      "strategy_drawdown": -0.004113521428314115
     },
     {
       "date": "2012-05-24",
-      "strategy_drawdown": -0.004112990568991504
+      "strategy_drawdown": -0.004113521428314004
     },
     {
       "date": "2012-06-01",
-      "strategy_drawdown": -0.0015522329369191956
+      "strategy_drawdown": -0.0015545315456472197
     },
     {
       "date": "2012-06-08",
-      "strategy_drawdown": -0.004157387880172059
+      "strategy_drawdown": -0.004157471068208851
     },
     {
       "date": "2012-06-15",
-      "strategy_drawdown": -0.0035785007621730314
+      "strategy_drawdown": -0.0035789409153258456
     },
     {
       "date": "2012-06-22",
-      "strategy_drawdown": -0.005005926885523704
+      "strategy_drawdown": -0.005004478331573026
     },
     {
       "date": "2012-06-29",
-      "strategy_drawdown": -0.004779487271890925
+      "strategy_drawdown": -0.004778802431201323
     },
     {
       "date": "2012-07-09",
-      "strategy_drawdown": -0.002983279168009667
+      "strategy_drawdown": -0.0029825463895373217
     },
     {
       "date": "2012-07-16",
-      "strategy_drawdown": -0.0016874174223532323
+      "strategy_drawdown": -0.0016852493064892782
     },
     {
       "date": "2012-07-23",
-      "strategy_drawdown": -0.0008440174016381974
+      "strategy_drawdown": -0.0008431541223538064
     },
     {
       "date": "2012-07-30",
-      "strategy_drawdown": -0.0016153891466171855
+      "strategy_drawdown": -0.00161477496659157
     },
     {
       "date": "2012-08-06",
-      "strategy_drawdown": -0.002506185087462476
+      "strategy_drawdown": -0.002505345825117522
     },
     {
       "date": "2012-08-13",
-      "strategy_drawdown": -0.003847893794796442
+      "strategy_drawdown": -0.0038468030490506067
     },
     {
       "date": "2012-08-20",
-      "strategy_drawdown": -0.006179306938714824
+      "strategy_drawdown": -0.00617769338572427
     },
     {
       "date": "2012-08-27",
-      "strategy_drawdown": -0.0036619942744284817
+      "strategy_drawdown": -0.003660922240270037
     },
     {
       "date": "2012-09-04",
-      "strategy_drawdown": -0.0019723070278601096
+      "strategy_drawdown": -0.0019713924259140425
     },
     {
       "date": "2012-09-11",
-      "strategy_drawdown": -0.003588001140792163
+      "strategy_drawdown": -0.0035869889150585976
     },
     {
       "date": "2012-09-18",
-      "strategy_drawdown": -0.004950942677078518
+      "strategy_drawdown": -0.004948994879383606
     },
     {
       "date": "2012-09-25",
-      "strategy_drawdown": -0.0035508966151855947
+      "strategy_drawdown": -0.003549423199556201
     },
     {
       "date": "2012-10-02",
-      "strategy_drawdown": -0.0026661201316602323
+      "strategy_drawdown": -0.0026658489088936532
     },
     {
       "date": "2012-10-09",
-      "strategy_drawdown": -0.0034263183927125684
+      "strategy_drawdown": -0.003425013511119457
     },
     {
       "date": "2012-10-16",
-      "strategy_drawdown": -0.003605044286917103
+      "strategy_drawdown": -0.0036037087929569056
     },
     {
       "date": "2012-10-23",
-      "strategy_drawdown": -0.0041049654287702575
+      "strategy_drawdown": -0.004102708478920802
     },
     {
       "date": "2012-11-01",
-      "strategy_drawdown": -0.003718066895313177
+      "strategy_drawdown": -0.003716628374376141
     },
     {
       "date": "2012-11-08",
-      "strategy_drawdown": -0.0033637401029912306
+      "strategy_drawdown": -0.00336251685000466
     },
     {
       "date": "2012-11-15",
-      "strategy_drawdown": -0.0030091881268164977
+      "strategy_drawdown": -0.003008518605071231
     },
     {
       "date": "2012-11-23",
-      "strategy_drawdown": -0.003481511257985792
+      "strategy_drawdown": -0.003480327465917865
     },
     {
       "date": "2012-11-30",
-      "strategy_drawdown": -0.0032454059883640918
+      "strategy_drawdown": -0.0032437999985832633
     },
     {
       "date": "2012-12-07",
-      "strategy_drawdown": -0.002958882563460108
+      "strategy_drawdown": -0.0029564767572295425
     },
     {
       "date": "2012-12-14",
-      "strategy_drawdown": -0.0032310533660616647
+      "strategy_drawdown": -0.0032310115982615573
     },
     {
       "date": "2012-12-21",
-      "strategy_drawdown": -0.004116344821231133
+      "strategy_drawdown": -0.004115902482485834
     },
     {
       "date": "2012-12-31",
-      "strategy_drawdown": -0.0037694511054978674
+      "strategy_drawdown": -0.003768451865798217
     },
     {
       "date": "2013-01-08",
-      "strategy_drawdown": -0.0038002094129252484
+      "strategy_drawdown": -0.0037992096050418755
     },
     {
       "date": "2013-01-15",
-      "strategy_drawdown": -0.0035640692395563223
+      "strategy_drawdown": -0.0035626461921356434
     },
     {
       "date": "2013-01-23",
-      "strategy_drawdown": -0.0034467304111507335
+      "strategy_drawdown": -0.003444251297446743
     },
     {
       "date": "2013-01-30",
-      "strategy_drawdown": -0.0038002094129252484
+      "strategy_drawdown": -0.0037992096050415425
     },
     {
       "date": "2013-02-06",
-      "strategy_drawdown": -0.003316003931181699
+      "strategy_drawdown": -0.003314990332116574
     },
     {
       "date": "2013-02-13",
-      "strategy_drawdown": -0.003906523116514182
+      "strategy_drawdown": -0.0039051537937874192
     },
     {
       "date": "2013-02-21",
-      "strategy_drawdown": -0.003434242769776552
+      "strategy_drawdown": -0.0034329324738616718
     },
     {
       "date": "2013-02-28",
-      "strategy_drawdown": -0.003080201261633775
+      "strategy_drawdown": -0.003078766483917361
     },
     {
       "date": "2013-03-07",
-      "strategy_drawdown": -0.0034582055410611323
+      "strategy_drawdown": -0.0034568151916234413
     },
     {
       "date": "2013-03-14",
-      "strategy_drawdown": -0.0034582055410610213
+      "strategy_drawdown": -0.0034568151916233303
     },
     {
       "date": "2013-03-21",
-      "strategy_drawdown": -0.002986262698143838
+      "strategy_drawdown": -0.0029844806834613546
     },
     {
       "date": "2013-03-28",
-      "strategy_drawdown": -0.0027496725196808347
+      "strategy_drawdown": -0.0027480304587907955
     },
     {
       "date": "2013-04-05",
-      "strategy_drawdown": -0.0017245330006581128
+      "strategy_drawdown": -0.0017229416831893163
     },
     {
       "date": "2013-04-12",
-      "strategy_drawdown": -0.0018566794666183828
+      "strategy_drawdown": -0.0018544139159272222
     },
     {
       "date": "2013-04-19",
-      "strategy_drawdown": -0.0016714140874598549
+      "strategy_drawdown": -0.001669826285577658
     },
     {
       "date": "2013-04-26",
-      "strategy_drawdown": -0.0012749007083656672
+      "strategy_drawdown": -0.0012723830040455297
     },
     {
       "date": "2013-05-03",
-      "strategy_drawdown": -0.0019614599142099287
+      "strategy_drawdown": -0.001959135719745264
     },
     {
       "date": "2013-05-10",
-      "strategy_drawdown": -0.002737443779525228
+      "strategy_drawdown": -0.0027361636773839404
     },
     {
       "date": "2013-05-17",
-      "strategy_drawdown": -0.003266796566109842
+      "strategy_drawdown": -0.003264594893568451
     },
     {
       "date": "2013-05-24",
-      "strategy_drawdown": -0.003760904376937657
+      "strategy_drawdown": -0.0037588426628896165
     },
     {
       "date": "2013-06-03",
-      "strategy_drawdown": -0.004868569579434823
+      "strategy_drawdown": -0.00486585025013786
     },
     {
       "date": "2013-06-10",
-      "strategy_drawdown": -0.0053410135604213815
+      "strategy_drawdown": -0.005337450928396215
     },
     {
       "date": "2013-06-17",
-      "strategy_drawdown": -0.0043965747964329616
+      "strategy_drawdown": -0.004394475542496834
     },
     {
       "date": "2013-06-24",
-      "strategy_drawdown": -0.006991479257725919
+      "strategy_drawdown": -0.006989296140694767
     },
     {
       "date": "2013-07-01",
-      "strategy_drawdown": -0.00572956981766215
+      "strategy_drawdown": -0.005727250243199422
     },
     {
       "date": "2013-07-09",
-      "strategy_drawdown": -0.006200778504189319
+      "strategy_drawdown": -0.006198511965531228
     },
     {
       "date": "2013-07-16",
-      "strategy_drawdown": -0.005375489505788589
+      "strategy_drawdown": -0.005373606227159433
     },
     {
       "date": "2013-07-23",
-      "strategy_drawdown": -0.004785917150147978
+      "strategy_drawdown": -0.004784161871990822
     },
     {
       "date": "2013-07-30",
-      "strategy_drawdown": -0.004550200507387969
+      "strategy_drawdown": -0.00454745765039255
     },
     {
       "date": "2013-08-06",
-      "strategy_drawdown": -0.004455195133507228
+      "strategy_drawdown": -0.004452662976444199
     },
     {
       "date": "2013-08-13",
-      "strategy_drawdown": -0.004927302216004903
+      "strategy_drawdown": -0.004924150669393668
     },
     {
       "date": "2013-08-20",
-      "strategy_drawdown": -0.005163355757253574
+      "strategy_drawdown": -0.005161871758769365
     },
     {
       "date": "2013-08-27",
-      "strategy_drawdown": -0.005280933329892323
+      "strategy_drawdown": -0.0052792634944450745
     },
     {
       "date": "2013-09-04",
-      "strategy_drawdown": -0.006839201140724671
+      "strategy_drawdown": -0.006836427018104829
     },
     {
       "date": "2013-09-11",
-      "strategy_drawdown": -0.006484671630865968
+      "strategy_drawdown": -0.0064817661342877475
     },
     {
       "date": "2013-09-18",
-      "strategy_drawdown": -0.004124810015355029
+      "strategy_drawdown": -0.004122293933984222
     },
     {
       "date": "2013-09-25",
-      "strategy_drawdown": -0.003653264430338754
+      "strategy_drawdown": -0.0036506932557257565
     },
     {
       "date": "2013-10-02",
-      "strategy_drawdown": -0.003636688067440441
+      "strategy_drawdown": -0.0036341197775882073
     },
     {
       "date": "2013-10-09",
-      "strategy_drawdown": -0.004986176891489946
+      "strategy_drawdown": -0.004983912466921203
     },
     {
       "date": "2013-10-16",
-      "strategy_drawdown": -0.0042697529996879036
+      "strategy_drawdown": -0.004266907322050595
     },
     {
       "date": "2013-10-23",
-      "strategy_drawdown": -0.0006961880793263653
+      "strategy_drawdown": -0.0006933674002196355
     },
     {
       "date": "2013-10-30",
-      "strategy_drawdown": -0.0011831917081355225
+      "strategy_drawdown": -0.0011813262072215558
     },
     {
       "date": "2013-11-06",
-      "strategy_drawdown": -0.0026360637099421824
+      "strategy_drawdown": -0.0026330702080135104
     },
     {
       "date": "2013-11-13",
-      "strategy_drawdown": -0.004223406982839406
+      "strategy_drawdown": -0.004219378701187493
     },
     {
       "date": "2013-11-20",
-      "strategy_drawdown": -0.004246711489554689
+      "strategy_drawdown": -0.004242358894130049
     },
     {
       "date": "2013-11-27",
-      "strategy_drawdown": -0.00265499184584872
+      "strategy_drawdown": -0.002650656266175111
     },
     {
       "date": "2013-12-05",
-      "strategy_drawdown": -0.004253351645609693
+      "strategy_drawdown": -0.004249880848622212
     },
     {
       "date": "2013-12-12",
-      "strategy_drawdown": -0.00483256467678661
+      "strategy_drawdown": -0.004827426582905248
     },
     {
       "date": "2013-12-19",
-      "strategy_drawdown": -0.0052116756398128405
+      "strategy_drawdown": -0.005206719739070387
     },
     {
       "date": "2013-12-27",
-      "strategy_drawdown": -0.006163369962409071
+      "strategy_drawdown": -0.006158839640971969
     },
     {
       "date": "2014-01-06",
-      "strategy_drawdown": -0.0060771528901879535
+      "strategy_drawdown": -0.0060717248550207215
     },
     {
       "date": "2014-01-13",
-      "strategy_drawdown": -0.005605056692729371
+      "strategy_drawdown": -0.0056006876485373835
     },
     {
       "date": "2014-01-21",
-      "strategy_drawdown": -0.006077152890187731
+      "strategy_drawdown": -0.006071724855020499
     },
     {
       "date": "2014-01-28",
-      "strategy_drawdown": -0.005369904412211524
+      "strategy_drawdown": -0.005366126666977888
     },
     {
       "date": "2014-02-04",
-      "strategy_drawdown": -0.003691742133258624
+      "strategy_drawdown": -0.003686166515836975
     },
     {
       "date": "2014-02-11",
-      "strategy_drawdown": -0.006006067264935466
+      "strategy_drawdown": -0.006002698603309264
     },
     {
       "date": "2014-02-19",
-      "strategy_drawdown": -0.005738063052071696
+      "strategy_drawdown": -0.005733712327157914
     },
     {
       "date": "2014-02-26",
-      "strategy_drawdown": -0.0036297511279138606
+      "strategy_drawdown": -0.003624834574955549
     },
     {
       "date": "2014-03-05",
-      "strategy_drawdown": -0.003643371363420189
+      "strategy_drawdown": -0.0036393286582809825
     },
     {
       "date": "2014-03-12",
-      "strategy_drawdown": -0.0048190932031955125
+      "strategy_drawdown": -0.00481502093258912
     },
     {
       "date": "2014-03-19",
-      "strategy_drawdown": -0.006399878831277239
+      "strategy_drawdown": -0.006395781640476383
     },
     {
       "date": "2014-03-26",
-      "strategy_drawdown": -0.004458036766026963
+      "strategy_drawdown": -0.004453324092906108
     },
     {
       "date": "2014-04-02",
-      "strategy_drawdown": -0.006840636372793307
+      "strategy_drawdown": -0.006835856480826297
     },
     {
       "date": "2014-04-09",
-      "strategy_drawdown": -0.0032709842309504022
+      "strategy_drawdown": -0.0032658258820622565
     },
     {
       "date": "2014-04-16",
-      "strategy_drawdown": -0.001364502287310554
+      "strategy_drawdown": -0.0013595410719549061
     },
     {
       "date": "2014-04-24",
-      "strategy_drawdown": -0.002278898173970312
+      "strategy_drawdown": -0.0022747030991793205
     },
     {
       "date": "2014-05-01",
-      "strategy_drawdown": -0.00037963104717164686
+      "strategy_drawdown": -0.00037412063605490875
     },
     {
       "date": "2014-05-08",
-      "strategy_drawdown": -3.827226932040517e-07
+      "strategy_drawdown": -7.239965363892154e-07
     },
     {
       "date": "2014-05-15",
@@ -2430,79 +2430,79 @@
     },
     {
       "date": "2014-05-22",
-      "strategy_drawdown": -0.0010491750692366297
+      "strategy_drawdown": -0.001050405946071753
     },
     {
       "date": "2014-05-30",
-      "strategy_drawdown": -0.00046287682518098006
+      "strategy_drawdown": -0.0004626650225677542
     },
     {
       "date": "2014-06-06",
-      "strategy_drawdown": -0.002547429260701839
+      "strategy_drawdown": -0.0025470090394210665
     },
     {
       "date": "2014-06-13",
-      "strategy_drawdown": -0.003102444357529044
+      "strategy_drawdown": -0.0031026935861412364
     },
     {
       "date": "2014-06-20",
-      "strategy_drawdown": -0.003534067238364913
+      "strategy_drawdown": -0.003534430592444404
     },
     {
       "date": "2014-06-27",
-      "strategy_drawdown": -0.00168450357892036
+      "strategy_drawdown": -0.001684819907267765
     },
     {
       "date": "2014-07-07",
-      "strategy_drawdown": -0.004063268868084169
+      "strategy_drawdown": -0.004064100500982604
     },
     {
       "date": "2014-07-14",
-      "strategy_drawdown": -0.0017382757489254885
+      "strategy_drawdown": -0.001738632177477606
     },
     {
       "date": "2014-07-21",
-      "strategy_drawdown": -0.000707513851997077
+      "strategy_drawdown": -0.0007082927786877802
     },
     {
       "date": "2014-07-28",
-      "strategy_drawdown": -0.0008242958028199521
+      "strategy_drawdown": -0.0008245619181942443
     },
     {
       "date": "2014-08-04",
-      "strategy_drawdown": -6.506876769896142e-05
+      "strategy_drawdown": -6.505097862696818e-05
     },
     {
       "date": "2014-08-11",
-      "strategy_drawdown": -0.00075893548361472
+      "strategy_drawdown": -0.0007589541859662763
     },
     {
       "date": "2014-08-18",
-      "strategy_drawdown": -0.0008500542533613764
+      "strategy_drawdown": -0.0008501412118567808
     },
     {
       "date": "2014-08-25",
-      "strategy_drawdown": -0.0017463617481520144
+      "strategy_drawdown": -0.0017465513263620336
     },
     {
       "date": "2014-09-02",
-      "strategy_drawdown": -0.0024783523876517055
+      "strategy_drawdown": -0.002477523016422345
     },
     {
       "date": "2014-09-09",
-      "strategy_drawdown": -0.00422698781869113
+      "strategy_drawdown": -0.004227247099101272
     },
     {
       "date": "2014-09-16",
-      "strategy_drawdown": -0.005360928053303682
+      "strategy_drawdown": -0.00535961455918621
     },
     {
       "date": "2014-09-23",
-      "strategy_drawdown": -0.003719949079087237
+      "strategy_drawdown": -0.003719554291493954
     },
     {
       "date": "2014-09-30",
-      "strategy_drawdown": -0.0031366996057059504
+      "strategy_drawdown": -0.003136381090363627
     },
     {
       "date": "2014-10-07",
@@ -2514,47 +2514,47 @@
     },
     {
       "date": "2014-10-21",
-      "strategy_drawdown": -0.0025972244511093256
+      "strategy_drawdown": -0.0025987992614473487
     },
     {
       "date": "2014-10-28",
-      "strategy_drawdown": -0.004523142426229865
+      "strategy_drawdown": -0.004525707356370368
     },
     {
       "date": "2014-11-04",
-      "strategy_drawdown": -0.006026967130956851
+      "strategy_drawdown": -0.0060300089252905975
     },
     {
       "date": "2014-11-11",
-      "strategy_drawdown": -0.006923599710553119
+      "strategy_drawdown": -0.006926397275225704
     },
     {
       "date": "2014-11-18",
-      "strategy_drawdown": -0.005255053078948579
+      "strategy_drawdown": -0.005258009767309946
     },
     {
       "date": "2014-11-25",
-      "strategy_drawdown": -0.0029604210393482377
+      "strategy_drawdown": -0.002964133883596398
     },
     {
       "date": "2014-12-03",
-      "strategy_drawdown": -0.003124027161034104
+      "strategy_drawdown": -0.003127936817604371
     },
     {
       "date": "2014-12-10",
-      "strategy_drawdown": -0.0009216438305578167
+      "strategy_drawdown": -0.0009234114192185894
     },
     {
       "date": "2014-12-17",
-      "strategy_drawdown": -0.0020031631159063146
+      "strategy_drawdown": -0.0020030239980736164
     },
     {
       "date": "2014-12-24",
-      "strategy_drawdown": -0.005274891749796451
+      "strategy_drawdown": -0.0052764154536915076
     },
     {
       "date": "2015-01-02",
-      "strategy_drawdown": -0.0009727780079381576
+      "strategy_drawdown": -0.0009728311883659968
     },
     {
       "date": "2015-01-09",
@@ -2562,283 +2562,283 @@
     },
     {
       "date": "2015-01-16",
-      "strategy_drawdown": -0.0025967412079198615
+      "strategy_drawdown": -0.002596753612607028
     },
     {
       "date": "2015-01-26",
-      "strategy_drawdown": -0.0028606295863241593
+      "strategy_drawdown": -0.0028612176573923342
     },
     {
       "date": "2015-02-02",
-      "strategy_drawdown": -0.0006121426147763787
+      "strategy_drawdown": -0.0006116751384472874
     },
     {
       "date": "2015-02-09",
-      "strategy_drawdown": -0.008499675380879812
+      "strategy_drawdown": -0.00849939078927675
     },
     {
       "date": "2015-02-17",
-      "strategy_drawdown": -0.011843218122012722
+      "strategy_drawdown": -0.01184387560905742
     },
     {
       "date": "2015-02-24",
-      "strategy_drawdown": -0.0076229865875129255
+      "strategy_drawdown": -0.007623294428837912
     },
     {
       "date": "2015-03-03",
-      "strategy_drawdown": -0.011704421969729206
+      "strategy_drawdown": -0.011704610945468819
     },
     {
       "date": "2015-03-10",
-      "strategy_drawdown": -0.011562747699816245
+      "strategy_drawdown": -0.01156345718267393
     },
     {
       "date": "2015-03-17",
-      "strategy_drawdown": -0.009260858168790631
+      "strategy_drawdown": -0.009261122506132091
     },
     {
       "date": "2015-03-24",
-      "strategy_drawdown": -0.0037000022255327947
+      "strategy_drawdown": -0.0036998983434292088
     },
     {
       "date": "2015-03-31",
-      "strategy_drawdown": -0.004532749376672696
+      "strategy_drawdown": -0.004532811954080285
     },
     {
       "date": "2015-04-08",
-      "strategy_drawdown": -0.003446269214240627
+      "strategy_drawdown": -0.003446941668743042
     },
     {
       "date": "2015-04-15",
-      "strategy_drawdown": -0.0031402004049173593
+      "strategy_drawdown": -0.003139500898982406
     },
     {
       "date": "2015-04-22",
-      "strategy_drawdown": -0.006026148719419644
+      "strategy_drawdown": -0.006026107255307722
     },
     {
       "date": "2015-04-29",
-      "strategy_drawdown": -0.00709070695230174
+      "strategy_drawdown": -0.0070906232499959865
     },
     {
       "date": "2015-05-06",
-      "strategy_drawdown": -0.008188584328194137
+      "strategy_drawdown": -0.00818756863169634
     },
     {
       "date": "2015-05-13",
-      "strategy_drawdown": -0.007486100811312624
+      "strategy_drawdown": -0.007485139906451832
     },
     {
       "date": "2015-05-20",
-      "strategy_drawdown": -0.007368208446755453
+      "strategy_drawdown": -0.007368755251642822
     },
     {
       "date": "2015-05-28",
-      "strategy_drawdown": -0.007017852264762148
+      "strategy_drawdown": -0.00701737382970713
     },
     {
       "date": "2015-06-04",
-      "strategy_drawdown": -0.009337474378348642
+      "strategy_drawdown": -0.009337429373371786
     },
     {
       "date": "2015-06-11",
-      "strategy_drawdown": -0.010610299239071419
+      "strategy_drawdown": -0.01061126026609105
     },
     {
       "date": "2015-06-18",
-      "strategy_drawdown": -0.008665302976389788
+      "strategy_drawdown": -0.008665635132173222
     },
     {
       "date": "2015-06-25",
-      "strategy_drawdown": -0.009700938664288783
+      "strategy_drawdown": -0.009701594646080669
     },
     {
       "date": "2015-07-02",
-      "strategy_drawdown": -0.0076871738257348055
+      "strategy_drawdown": -0.00768676469275853
     },
     {
       "date": "2015-07-10",
-      "strategy_drawdown": -0.008154528121644411
+      "strategy_drawdown": -0.008155637850377317
     },
     {
       "date": "2015-07-17",
-      "strategy_drawdown": -0.008506093457243513
+      "strategy_drawdown": -0.008506236697966352
     },
     {
       "date": "2015-07-24",
-      "strategy_drawdown": -0.008738886720004668
+      "strategy_drawdown": -0.008739561676117336
     },
     {
       "date": "2015-07-31",
-      "strategy_drawdown": -0.007920850973688776
+      "strategy_drawdown": -0.007921090111501217
     },
     {
       "date": "2015-08-07",
-      "strategy_drawdown": -0.00806624200974615
+      "strategy_drawdown": -0.008066598977187978
     },
     {
       "date": "2015-08-14",
-      "strategy_drawdown": -0.008396089568982856
+      "strategy_drawdown": -0.00839661484527321
     },
     {
       "date": "2015-08-21",
-      "strategy_drawdown": -0.004121893012697164
+      "strategy_drawdown": -0.004122394283354591
     },
     {
       "date": "2015-08-28",
-      "strategy_drawdown": -0.007719121016909636
+      "strategy_drawdown": -0.0077199960404628065
     },
     {
       "date": "2015-09-04",
-      "strategy_drawdown": -0.006299156733725608
+      "strategy_drawdown": -0.006299846369700712
     },
     {
       "date": "2015-09-14",
-      "strategy_drawdown": -0.007271784980807494
+      "strategy_drawdown": -0.007272286042839249
     },
     {
       "date": "2015-09-21",
-      "strategy_drawdown": -0.007585797424292995
+      "strategy_drawdown": -0.00758653799763831
     },
     {
       "date": "2015-09-28",
-      "strategy_drawdown": -0.003921728199022589
+      "strategy_drawdown": -0.003922069179755128
     },
     {
       "date": "2015-10-05",
-      "strategy_drawdown": -0.002481302998373791
+      "strategy_drawdown": -0.0024815960247254187
     },
     {
       "date": "2015-10-12",
-      "strategy_drawdown": -0.0028710312840428687
+      "strategy_drawdown": -0.0028714148618504964
     },
     {
       "date": "2015-10-19",
-      "strategy_drawdown": -0.001625359376332125
+      "strategy_drawdown": -0.0016250794355447962
     },
     {
       "date": "2015-10-26",
-      "strategy_drawdown": -0.002285434961443622
+      "strategy_drawdown": -0.002285606364405557
     },
     {
       "date": "2015-11-02",
-      "strategy_drawdown": -0.00624959834885086
+      "strategy_drawdown": -0.0062500685437824055
     },
     {
       "date": "2015-11-09",
-      "strategy_drawdown": -0.011749943182201461
+      "strategy_drawdown": -0.011750316929949212
     },
     {
       "date": "2015-11-16",
-      "strategy_drawdown": -0.009012026524624517
+      "strategy_drawdown": -0.009011900192228528
     },
     {
       "date": "2015-11-23",
-      "strategy_drawdown": -0.009003158065377437
+      "strategy_drawdown": -0.009003001971343294
     },
     {
       "date": "2015-12-01",
-      "strategy_drawdown": -0.006117911071003013
+      "strategy_drawdown": -0.00611725734104962
     },
     {
       "date": "2015-12-08",
-      "strategy_drawdown": -0.008178674644464312
+      "strategy_drawdown": -0.008178291111954783
     },
     {
       "date": "2015-12-15",
-      "strategy_drawdown": -0.00903993657136215
+      "strategy_drawdown": -0.009039843960586436
     },
     {
       "date": "2015-12-22",
-      "strategy_drawdown": -0.008051740681977115
+      "strategy_drawdown": -0.008051249040747943
     },
     {
       "date": "2015-12-30",
-      "strategy_drawdown": -0.010355878089876591
+      "strategy_drawdown": -0.010355419293641144
     },
     {
       "date": "2016-01-07",
-      "strategy_drawdown": -0.008695554832953145
+      "strategy_drawdown": -0.008695739896155907
     },
     {
       "date": "2016-01-14",
-      "strategy_drawdown": -0.0067020797789622
+      "strategy_drawdown": -0.006701995772787295
     },
     {
       "date": "2016-01-22",
-      "strategy_drawdown": -0.005762829332050745
+      "strategy_drawdown": -0.00576268368788635
     },
     {
       "date": "2016-01-29",
-      "strategy_drawdown": -0.003885986719384449
+      "strategy_drawdown": -0.0038858391502171186
     },
     {
       "date": "2016-02-05",
-      "strategy_drawdown": -0.0014275293020067359
+      "strategy_drawdown": -0.001427236606697857
     },
     {
       "date": "2016-02-12",
-      "strategy_drawdown": -0.00290843568899124
+      "strategy_drawdown": -0.0029081758364299937
     },
     {
       "date": "2016-02-22",
-      "strategy_drawdown": -0.003665220747354314
+      "strategy_drawdown": -0.003665188910622841
     },
     {
       "date": "2016-02-29",
-      "strategy_drawdown": -0.003496059743337443
+      "strategy_drawdown": -0.003496002586655278
     },
     {
       "date": "2016-03-07",
-      "strategy_drawdown": -0.008529304341161836
+      "strategy_drawdown": -0.00852868751279623
     },
     {
       "date": "2016-03-14",
-      "strategy_drawdown": -0.010023172761695731
+      "strategy_drawdown": -0.010022482052192916
     },
     {
       "date": "2016-03-21",
-      "strategy_drawdown": -0.007273299832529445
+      "strategy_drawdown": -0.007272625579242131
     },
     {
       "date": "2016-03-29",
-      "strategy_drawdown": -0.0031342899601544127
+      "strategy_drawdown": -0.0031343278491212656
     },
     {
       "date": "2016-04-05",
-      "strategy_drawdown": -0.0001401914048804187
+      "strategy_drawdown": -0.0001403949955274264
     },
     {
       "date": "2016-04-12",
-      "strategy_drawdown": -0.002490493036997221
+      "strategy_drawdown": -0.002490448834115977
     },
     {
       "date": "2016-04-19",
-      "strategy_drawdown": -0.0028956458592958034
+      "strategy_drawdown": -0.002894876213547559
     },
     {
       "date": "2016-04-26",
-      "strategy_drawdown": -0.008245277513431293
+      "strategy_drawdown": -0.00824502670008398
     },
     {
       "date": "2016-05-03",
-      "strategy_drawdown": -0.0030963045755350027
+      "strategy_drawdown": -0.0030960602095038148
     },
     {
       "date": "2016-05-10",
-      "strategy_drawdown": -0.001449981129102329
+      "strategy_drawdown": -0.0014500026964654467
     },
     {
       "date": "2016-05-17",
-      "strategy_drawdown": -0.002887895526467621
+      "strategy_drawdown": -0.00288748686824869
     },
     {
       "date": "2016-05-24",
-      "strategy_drawdown": -0.006044227527450263
+      "strategy_drawdown": -0.006043355724414501
     },
     {
       "date": "2016-06-01",
-      "strategy_drawdown": -0.005116656041898371
+      "strategy_drawdown": -0.005116822474528382
     },
     {
       "date": "2016-06-08",
@@ -2850,203 +2850,203 @@
     },
     {
       "date": "2016-06-22",
-      "strategy_drawdown": -0.0033866293529926095
+      "strategy_drawdown": -0.003386450265623675
     },
     {
       "date": "2016-06-29",
-      "strategy_drawdown": -0.0014899420645888561
+      "strategy_drawdown": -0.0014901822879012094
     },
     {
       "date": "2016-07-07",
-      "strategy_drawdown": -0.0008143166528682411
+      "strategy_drawdown": -0.0008147894967088787
     },
     {
       "date": "2016-07-14",
-      "strategy_drawdown": -0.004861508133432002
+      "strategy_drawdown": -0.004860898217571519
     },
     {
       "date": "2016-07-21",
-      "strategy_drawdown": -0.005077475319349101
+      "strategy_drawdown": -0.0050771036763639366
     },
     {
       "date": "2016-07-28",
-      "strategy_drawdown": -0.004087396126943088
+      "strategy_drawdown": -0.00408750760186638
     },
     {
       "date": "2016-08-04",
-      "strategy_drawdown": -0.0030904189746686628
+      "strategy_drawdown": -0.00309114226668461
     },
     {
       "date": "2016-08-11",
-      "strategy_drawdown": -0.0053782813524656525
+      "strategy_drawdown": -0.005378012368517093
     },
     {
       "date": "2016-08-18",
-      "strategy_drawdown": -0.004176929728301748
+      "strategy_drawdown": -0.004177054870358243
     },
     {
       "date": "2016-08-25",
-      "strategy_drawdown": -0.005774800618446596
+      "strategy_drawdown": -0.005774321297758012
     },
     {
       "date": "2016-09-01",
-      "strategy_drawdown": -0.005249062851510278
+      "strategy_drawdown": -0.005249411199870324
     },
     {
       "date": "2016-09-09",
-      "strategy_drawdown": -0.00876955532281376
+      "strategy_drawdown": -0.00876828289886189
     },
     {
       "date": "2016-09-16",
-      "strategy_drawdown": -0.008307796651110477
+      "strategy_drawdown": -0.008306163397935773
     },
     {
       "date": "2016-09-23",
-      "strategy_drawdown": -0.006383365927375539
+      "strategy_drawdown": -0.006382402112891428
     },
     {
       "date": "2016-09-30",
-      "strategy_drawdown": -0.0055812709889973
+      "strategy_drawdown": -0.005580528977815358
     },
     {
       "date": "2016-10-07",
-      "strategy_drawdown": -0.006855088409967625
+      "strategy_drawdown": -0.0068535749401559265
     },
     {
       "date": "2016-10-14",
-      "strategy_drawdown": -0.0073226355956969025
+      "strategy_drawdown": -0.007321990319406835
     },
     {
       "date": "2016-10-21",
-      "strategy_drawdown": -0.00638633479237205
+      "strategy_drawdown": -0.006385490596508947
     },
     {
       "date": "2016-10-28",
-      "strategy_drawdown": -0.0068550884099672915
+      "strategy_drawdown": -0.0068535749401560375
     },
     {
       "date": "2016-11-04",
-      "strategy_drawdown": -0.005087007673127197
+      "strategy_drawdown": -0.005086727577950034
     },
     {
       "date": "2016-11-11",
-      "strategy_drawdown": -0.008130396567524567
+      "strategy_drawdown": -0.008130710299272481
     },
     {
       "date": "2016-11-18",
-      "strategy_drawdown": -0.010121118821378783
+      "strategy_drawdown": -0.010120786003580573
     },
     {
       "date": "2016-11-28",
-      "strategy_drawdown": -0.01058943373647725
+      "strategy_drawdown": -0.010589201382831037
     },
     {
       "date": "2016-12-05",
-      "strategy_drawdown": -0.010237155631723893
+      "strategy_drawdown": -0.01023731053608612
     },
     {
       "date": "2016-12-12",
-      "strategy_drawdown": -0.010706347951815243
+      "strategy_drawdown": -0.010705615570135829
     },
     {
       "date": "2016-12-19",
-      "strategy_drawdown": -0.012229303668691238
+      "strategy_drawdown": -0.012228820728010792
     },
     {
       "date": "2016-12-27",
-      "strategy_drawdown": -0.011866058001523183
+      "strategy_drawdown": -0.011865674670739845
     },
     {
       "date": "2017-01-04",
-      "strategy_drawdown": -0.010693735255037917
+      "strategy_drawdown": -0.010693477597999435
     },
     {
       "date": "2017-01-11",
-      "strategy_drawdown": -0.009873251910809677
+      "strategy_drawdown": -0.009873061026801966
     },
     {
       "date": "2017-01-19",
-      "strategy_drawdown": -0.010576492012826844
+      "strategy_drawdown": -0.010575959958681658
     },
     {
       "date": "2017-01-26",
-      "strategy_drawdown": -0.009756666722343432
+      "strategy_drawdown": -0.009756095113491181
     },
     {
       "date": "2017-02-02",
-      "strategy_drawdown": -0.009041581652918684
+      "strategy_drawdown": -0.009040616828670744
     },
     {
       "date": "2017-02-09",
-      "strategy_drawdown": -0.008455255766240066
+      "strategy_drawdown": -0.008454573464901194
     },
     {
       "date": "2017-02-16",
-      "strategy_drawdown": -0.009392763001430438
+      "strategy_drawdown": -0.009392618020616306
     },
     {
       "date": "2017-02-24",
-      "strategy_drawdown": -0.007399079505724493
+      "strategy_drawdown": -0.007398790579465797
     },
     {
       "date": "2017-03-03",
-      "strategy_drawdown": -0.01250691225429712
+      "strategy_drawdown": -0.012506987603193798
     },
     {
       "date": "2017-03-10",
-      "strategy_drawdown": -0.014875409049003863
+      "strategy_drawdown": -0.014875007012074226
     },
     {
       "date": "2017-03-17",
-      "strategy_drawdown": -0.012213711546191441
+      "strategy_drawdown": -0.012213410436488492
     },
     {
       "date": "2017-03-24",
-      "strategy_drawdown": -0.008907856608525555
+      "strategy_drawdown": -0.008907346896151358
     },
     {
       "date": "2017-03-31",
-      "strategy_drawdown": -0.008569235864972824
+      "strategy_drawdown": -0.008569479993545404
     },
     {
       "date": "2017-04-07",
-      "strategy_drawdown": -0.008533709870198747
+      "strategy_drawdown": -0.008533216488266437
     },
     {
       "date": "2017-04-17",
-      "strategy_drawdown": -0.003481745880746012
+      "strategy_drawdown": -0.0034809824822881197
     },
     {
       "date": "2017-04-24",
-      "strategy_drawdown": -0.003958594992499842
+      "strategy_drawdown": -0.003958444193656985
     },
     {
       "date": "2017-05-01",
-      "strategy_drawdown": -0.005796389898374499
+      "strategy_drawdown": -0.005796007013273541
     },
     {
       "date": "2017-05-08",
-      "strategy_drawdown": -0.00728015855201003
+      "strategy_drawdown": -0.007279663949489978
     },
     {
       "date": "2017-05-15",
-      "strategy_drawdown": -0.005678623664952531
+      "strategy_drawdown": -0.00567764240945301
     },
     {
       "date": "2017-05-22",
-      "strategy_drawdown": -0.0025604196413578917
+      "strategy_drawdown": -0.002559786992306301
     },
     {
       "date": "2017-05-30",
-      "strategy_drawdown": -0.0012129923269517118
+      "strategy_drawdown": -0.0012118621982426525
     },
     {
       "date": "2017-06-06",
-      "strategy_drawdown": -0.00020438446187431847
+      "strategy_drawdown": -0.0002040242796021996
     },
     {
       "date": "2017-06-13",
-      "strategy_drawdown": -0.0023676194418355
+      "strategy_drawdown": -0.0023667580948487643
     },
     {
       "date": "2017-06-20",
@@ -3054,35 +3054,35 @@
     },
     {
       "date": "2017-06-27",
-      "strategy_drawdown": -0.002032799370928373
+      "strategy_drawdown": -0.0020325914163578096
     },
     {
       "date": "2017-07-05",
-      "strategy_drawdown": -0.005171819660384047
+      "strategy_drawdown": -0.0051698110146818355
     },
     {
       "date": "2017-07-12",
-      "strategy_drawdown": -0.003984375906751381
+      "strategy_drawdown": -0.0039824682181408555
     },
     {
       "date": "2017-07-19",
-      "strategy_drawdown": -0.0025757480693594514
+      "strategy_drawdown": -0.0025742029464144167
     },
     {
       "date": "2017-07-26",
-      "strategy_drawdown": -0.0029959499087368613
+      "strategy_drawdown": -0.002994289029995101
     },
     {
       "date": "2017-08-02",
-      "strategy_drawdown": -0.0020341341981354732
+      "strategy_drawdown": -0.0020325643129164295
     },
     {
       "date": "2017-08-09",
-      "strategy_drawdown": -0.001311654754039493
+      "strategy_drawdown": -0.0013098545726920596
     },
     {
       "date": "2017-08-16",
-      "strategy_drawdown": -0.0014186013703231248
+      "strategy_drawdown": -0.001418809271233279
     },
     {
       "date": "2017-08-23",
@@ -3098,307 +3098,307 @@
     },
     {
       "date": "2017-09-14",
-      "strategy_drawdown": -0.004949331600838325
+      "strategy_drawdown": -0.004950547452159615
     },
     {
       "date": "2017-09-21",
-      "strategy_drawdown": -0.008129245644323824
+      "strategy_drawdown": -0.008130640623909446
     },
     {
       "date": "2017-09-28",
-      "strategy_drawdown": -0.008877311620733908
+      "strategy_drawdown": -0.008879194423163428
     },
     {
       "date": "2017-10-05",
-      "strategy_drawdown": -0.00956097754023566
+      "strategy_drawdown": -0.00956277489107693
     },
     {
       "date": "2017-10-12",
-      "strategy_drawdown": -0.009133353804352873
+      "strategy_drawdown": -0.009135528210233779
     },
     {
       "date": "2017-10-19",
-      "strategy_drawdown": -0.009002016972303517
+      "strategy_drawdown": -0.009004116248993554
     },
     {
       "date": "2017-10-26",
-      "strategy_drawdown": -0.012211660379182976
+      "strategy_drawdown": -0.012213754926440057
     },
     {
       "date": "2017-11-02",
-      "strategy_drawdown": -0.01008416722066019
+      "strategy_drawdown": -0.01008550755366977
     },
     {
       "date": "2017-11-09",
-      "strategy_drawdown": -0.010789204855052525
+      "strategy_drawdown": -0.010791224669435051
     },
     {
       "date": "2017-11-16",
-      "strategy_drawdown": -0.011258975326505882
+      "strategy_drawdown": -0.01126100742275804
     },
     {
       "date": "2017-11-24",
-      "strategy_drawdown": -0.011611330460611025
+      "strategy_drawdown": -0.011613975768617668
     },
     {
       "date": "2017-12-01",
-      "strategy_drawdown": -0.012093431724927384
+      "strategy_drawdown": -0.012095835199403937
     },
     {
       "date": "2017-12-08",
-      "strategy_drawdown": -0.012211392672579202
+      "strategy_drawdown": -0.012213308334728668
     },
     {
       "date": "2017-12-15",
-      "strategy_drawdown": -0.012446659835518181
+      "strategy_drawdown": -0.012448693757286078
     },
     {
       "date": "2017-12-22",
-      "strategy_drawdown": -0.013222954175569068
+      "strategy_drawdown": -0.013225443694130923
     },
     {
       "date": "2018-01-02",
-      "strategy_drawdown": -0.013447178819216865
+      "strategy_drawdown": -0.013449390675709716
     },
     {
       "date": "2018-01-09",
-      "strategy_drawdown": -0.014877808435936557
+      "strategy_drawdown": -0.01487901572552941
     },
     {
       "date": "2018-01-17",
-      "strategy_drawdown": -0.01504030305141546
+      "strategy_drawdown": -0.01504206635694838
     },
     {
       "date": "2018-01-24",
-      "strategy_drawdown": -0.015820374482746535
+      "strategy_drawdown": -0.015821452740517827
     },
     {
       "date": "2018-01-31",
-      "strategy_drawdown": -0.016951193673369835
+      "strategy_drawdown": -0.016952276155870583
     },
     {
       "date": "2018-02-07",
-      "strategy_drawdown": -0.016901490462219004
+      "strategy_drawdown": -0.016902011399101524
     },
     {
       "date": "2018-02-14",
-      "strategy_drawdown": -0.017842200688783283
+      "strategy_drawdown": -0.017843312253869703
     },
     {
       "date": "2018-02-22",
-      "strategy_drawdown": -0.017842200688783283
+      "strategy_drawdown": -0.01784331225386948
     },
     {
       "date": "2018-03-01",
-      "strategy_drawdown": -0.0165939484854275
+      "strategy_drawdown": -0.01659434587752051
     },
     {
       "date": "2018-03-08",
-      "strategy_drawdown": -0.017065011718741085
+      "strategy_drawdown": -0.01706587315712138
     },
     {
       "date": "2018-03-15",
-      "strategy_drawdown": -0.016829806926713986
+      "strategy_drawdown": -0.01683010951732089
     },
     {
       "date": "2018-03-22",
-      "strategy_drawdown": -0.016475964794012143
+      "strategy_drawdown": -0.01647640925435634
     },
     {
       "date": "2018-03-29",
-      "strategy_drawdown": -0.015533620444297735
+      "strategy_drawdown": -0.015534450760425256
     },
     {
       "date": "2018-04-06",
-      "strategy_drawdown": -0.015250699256296851
+      "strategy_drawdown": -0.015251008281334744
     },
     {
       "date": "2018-04-13",
-      "strategy_drawdown": -0.016666067787104222
+      "strategy_drawdown": -0.016666247759299813
     },
     {
       "date": "2018-04-20",
-      "strategy_drawdown": -0.017963125801866986
+      "strategy_drawdown": -0.01796398904020946
     },
     {
       "date": "2018-04-27",
-      "strategy_drawdown": -0.017491953627009726
+      "strategy_drawdown": -0.017491475301864456
     },
     {
       "date": "2018-05-04",
-      "strategy_drawdown": -0.01757387766758567
+      "strategy_drawdown": -0.017574885868990253
     },
     {
       "date": "2018-05-11",
-      "strategy_drawdown": -0.01792826450800422
+      "strategy_drawdown": -0.017928805345008736
     },
     {
       "date": "2018-05-18",
-      "strategy_drawdown": -0.017809953991958838
+      "strategy_drawdown": -0.01781075911531782
     },
     {
       "date": "2018-05-25",
-      "strategy_drawdown": -0.015566302907292107
+      "strategy_drawdown": -0.015567113505501329
     },
     {
       "date": "2018-06-04",
-      "strategy_drawdown": -0.01788400150179381
+      "strategy_drawdown": -0.017884627814559018
     },
     {
       "date": "2018-06-11",
-      "strategy_drawdown": -0.01745045319366567
+      "strategy_drawdown": -0.017451605775132606
     },
     {
       "date": "2018-06-18",
-      "strategy_drawdown": -0.016272880475442064
+      "strategy_drawdown": -0.01627385964390715
     },
     {
       "date": "2018-06-25",
-      "strategy_drawdown": -0.014600530089946773
+      "strategy_drawdown": -0.014602105773752427
     },
     {
       "date": "2018-07-02",
-      "strategy_drawdown": -0.013556125711577272
+      "strategy_drawdown": -0.013557400681409537
     },
     {
       "date": "2018-07-10",
-      "strategy_drawdown": -0.013366403138866056
+      "strategy_drawdown": -0.013367816112610287
     },
     {
       "date": "2018-07-17",
-      "strategy_drawdown": -0.013091752240826815
+      "strategy_drawdown": -0.013092956286918311
     },
     {
       "date": "2018-07-24",
-      "strategy_drawdown": -0.015367595925464661
+      "strategy_drawdown": -0.015369114262893446
     },
     {
       "date": "2018-07-31",
-      "strategy_drawdown": -0.015553459081206533
+      "strategy_drawdown": -0.01555383286897416
     },
     {
       "date": "2018-08-07",
-      "strategy_drawdown": -0.015309369684777141
+      "strategy_drawdown": -0.015310174598054394
     },
     {
       "date": "2018-08-14",
-      "strategy_drawdown": -0.012773767900346344
+      "strategy_drawdown": -0.01277449842766798
     },
     {
       "date": "2018-08-21",
-      "strategy_drawdown": -0.011006957547905927
+      "strategy_drawdown": -0.011007607025539157
     },
     {
       "date": "2018-08-28",
-      "strategy_drawdown": -0.011884834969570712
+      "strategy_drawdown": -0.011885425065127686
     },
     {
       "date": "2018-09-05",
-      "strategy_drawdown": -0.012111350737160631
+      "strategy_drawdown": -0.012112320566581403
     },
     {
       "date": "2018-09-12",
-      "strategy_drawdown": -0.014168483246231545
+      "strategy_drawdown": -0.014168989074875848
     },
     {
       "date": "2018-09-19",
-      "strategy_drawdown": -0.01741242735124704
+      "strategy_drawdown": -0.017412957696690823
     },
     {
       "date": "2018-09-26",
-      "strategy_drawdown": -0.01633465872121853
+      "strategy_drawdown": -0.016334739020274047
     },
     {
       "date": "2018-10-03",
-      "strategy_drawdown": -0.016513066716404845
+      "strategy_drawdown": -0.01651381144749353
     },
     {
       "date": "2018-10-10",
-      "strategy_drawdown": -0.016513066716404734
+      "strategy_drawdown": -0.016513811447493643
     },
     {
       "date": "2018-10-17",
-      "strategy_drawdown": -0.01615714000793833
+      "strategy_drawdown": -0.016157459332161173
     },
     {
       "date": "2018-10-24",
-      "strategy_drawdown": -0.014259732608123632
+      "strategy_drawdown": -0.014259826982783719
     },
     {
       "date": "2018-10-31",
-      "strategy_drawdown": -0.01461555076925558
+      "strategy_drawdown": -0.014615414628362466
     },
     {
       "date": "2018-11-07",
-      "strategy_drawdown": -0.015494458533345523
+      "strategy_drawdown": -0.015494664055436091
     },
     {
       "date": "2018-11-14",
-      "strategy_drawdown": -0.01359357761884028
+      "strategy_drawdown": -0.013593755407112829
     },
     {
       "date": "2018-11-21",
-      "strategy_drawdown": -0.011811447487824589
+      "strategy_drawdown": -0.0118114487806259
     },
     {
       "date": "2018-11-29",
-      "strategy_drawdown": -0.011217367928374578
+      "strategy_drawdown": -0.011217674201691286
     },
     {
       "date": "2018-12-07",
-      "strategy_drawdown": -0.00893331492454752
+      "strategy_drawdown": -0.008932455687031937
     },
     {
       "date": "2018-12-14",
-      "strategy_drawdown": -0.008456792127912283
+      "strategy_drawdown": -0.00845651866017938
     },
     {
       "date": "2018-12-21",
-      "strategy_drawdown": -0.0060861183514849815
+      "strategy_drawdown": -0.0060863347928604705
     },
     {
       "date": "2018-12-31",
-      "strategy_drawdown": -0.0033446468818219
+      "strategy_drawdown": -0.0033452738848825936
     },
     {
       "date": "2019-01-08",
-      "strategy_drawdown": -0.0065269619581870275
+      "strategy_drawdown": -0.006527049360250059
     },
     {
       "date": "2019-01-15",
-      "strategy_drawdown": -0.006055422757919371
+      "strategy_drawdown": -0.006055662868999501
     },
     {
       "date": "2019-01-23",
-      "strategy_drawdown": -0.006796524547311056
+      "strategy_drawdown": -0.006796808275165156
     },
     {
       "date": "2019-01-30",
-      "strategy_drawdown": -0.0036803485558256632
+      "strategy_drawdown": -0.0036808749965138166
     },
     {
       "date": "2019-02-06",
-      "strategy_drawdown": -0.0035093720715001497
+      "strategy_drawdown": -0.0035097588459227502
     },
     {
       "date": "2019-02-13",
-      "strategy_drawdown": -0.003665215954188006
+      "strategy_drawdown": -0.0036652993800664335
     },
     {
       "date": "2019-02-21",
-      "strategy_drawdown": -0.0027142043551263706
+      "strategy_drawdown": -0.002713976754535774
     },
     {
       "date": "2019-02-28",
-      "strategy_drawdown": -0.0033728908395938006
+      "strategy_drawdown": -0.0033734625025761966
     },
     {
       "date": "2019-03-07",
-      "strategy_drawdown": -0.0005222356628331593
+      "strategy_drawdown": -0.0005219608917790275
     },
     {
       "date": "2019-03-14",
-      "strategy_drawdown": -0.000769484591997216
+      "strategy_drawdown": -0.000770015184076156
     },
     {
       "date": "2019-03-21",
@@ -3410,35 +3410,35 @@
     },
     {
       "date": "2019-04-04",
-      "strategy_drawdown": -0.00407170394902967
+      "strategy_drawdown": -0.004072064114339802
     },
     {
       "date": "2019-04-11",
-      "strategy_drawdown": -0.004153105432093351
+      "strategy_drawdown": -0.004153562621382889
     },
     {
       "date": "2019-04-18",
-      "strategy_drawdown": -0.005270971432661753
+      "strategy_drawdown": -0.00527146703793846
     },
     {
       "date": "2019-04-26",
-      "strategy_drawdown": -0.002042417962442311
+      "strategy_drawdown": -0.002042596882427139
     },
     {
       "date": "2019-05-03",
-      "strategy_drawdown": -0.0028100556836656576
+      "strategy_drawdown": -0.002810298249165455
     },
     {
       "date": "2019-05-10",
-      "strategy_drawdown": -1.8313407962877726e-05
+      "strategy_drawdown": -1.7897921215981327e-05
     },
     {
       "date": "2019-05-17",
-      "strategy_drawdown": -0.0005859598876172267
+      "strategy_drawdown": -0.0005866891734757074
     },
     {
       "date": "2019-05-24",
-      "strategy_drawdown": -0.0002532552414444833
+      "strategy_drawdown": -0.0002531117370477842
     },
     {
       "date": "2019-06-03",
@@ -3446,35 +3446,35 @@
     },
     {
       "date": "2019-06-10",
-      "strategy_drawdown": -0.002904703037426959
+      "strategy_drawdown": -0.00290428831516798
     },
     {
       "date": "2019-06-17",
-      "strategy_drawdown": -0.00042995348473506834
+      "strategy_drawdown": -0.0004299824222796511
     },
     {
       "date": "2019-06-24",
-      "strategy_drawdown": -0.0003981429897828015
+      "strategy_drawdown": -0.0003973668741862335
     },
     {
       "date": "2019-07-01",
-      "strategy_drawdown": -0.0013288750767563862
+      "strategy_drawdown": -0.0013284187377439194
     },
     {
       "date": "2019-07-09",
-      "strategy_drawdown": -0.004896946277122227
+      "strategy_drawdown": -0.0048967894898781505
     },
     {
       "date": "2019-07-16",
-      "strategy_drawdown": -0.006232407664625295
+      "strategy_drawdown": -0.006232302074239304
     },
     {
       "date": "2019-07-23",
-      "strategy_drawdown": -0.004208824348112206
+      "strategy_drawdown": -0.004208357743006208
     },
     {
       "date": "2019-07-30",
-      "strategy_drawdown": -0.003625307506750386
+      "strategy_drawdown": -0.0036258726004856356
     },
     {
       "date": "2019-08-06",
@@ -3482,11 +3482,11 @@
     },
     {
       "date": "2019-08-13",
-      "strategy_drawdown": -0.0018815961090363764
+      "strategy_drawdown": -0.001881794656939939
     },
     {
       "date": "2019-08-20",
-      "strategy_drawdown": -0.002020230549329205
+      "strategy_drawdown": -0.0020196124705745833
     },
     {
       "date": "2019-08-27",
@@ -3498,95 +3498,95 @@
     },
     {
       "date": "2019-09-11",
-      "strategy_drawdown": -0.010888069983078341
+      "strategy_drawdown": -0.010887891064144561
     },
     {
       "date": "2019-09-18",
-      "strategy_drawdown": -0.012882434106281093
+      "strategy_drawdown": -0.012882199850996368
     },
     {
       "date": "2019-09-25",
-      "strategy_drawdown": -0.009745462877308042
+      "strategy_drawdown": -0.009745306977472001
     },
     {
       "date": "2019-10-02",
-      "strategy_drawdown": -0.003962516988238796
+      "strategy_drawdown": -0.003962520974569617
     },
     {
       "date": "2019-10-09",
-      "strategy_drawdown": -0.00231533814528595
+      "strategy_drawdown": -0.0023149340112869066
     },
     {
       "date": "2019-10-16",
-      "strategy_drawdown": -0.008033782946140544
+      "strategy_drawdown": -0.008032859017899074
     },
     {
       "date": "2019-10-23",
-      "strategy_drawdown": -0.008234466017976727
+      "strategy_drawdown": -0.00823423541757673
     },
     {
       "date": "2019-10-30",
-      "strategy_drawdown": -0.00843296296824636
+      "strategy_drawdown": -0.008431923931450758
     },
     {
       "date": "2019-11-06",
-      "strategy_drawdown": -0.008989538215438353
+      "strategy_drawdown": -0.00898900725163776
     },
     {
       "date": "2019-11-13",
-      "strategy_drawdown": -0.010606519958000993
+      "strategy_drawdown": -0.010606441133693578
     },
     {
       "date": "2019-11-20",
-      "strategy_drawdown": -0.005901438640214529
+      "strategy_drawdown": -0.005900878787870489
     },
     {
       "date": "2019-11-27",
-      "strategy_drawdown": -0.00674179950873699
+      "strategy_drawdown": -0.006741635250408939
     },
     {
       "date": "2019-12-05",
-      "strategy_drawdown": -0.006641666546950309
+      "strategy_drawdown": -0.006641626520211719
     },
     {
       "date": "2019-12-12",
-      "strategy_drawdown": -0.007580631262257387
+      "strategy_drawdown": -0.007580103147444617
     },
     {
       "date": "2019-12-19",
-      "strategy_drawdown": -0.006442660520793009
+      "strategy_drawdown": -0.006441721825769076
     },
     {
       "date": "2019-12-27",
-      "strategy_drawdown": -0.005502123877948795
+      "strategy_drawdown": -0.005501452804123841
     },
     {
       "date": "2020-01-06",
-      "strategy_drawdown": -0.00432674126110888
+      "strategy_drawdown": -0.004325642069722968
     },
     {
       "date": "2020-01-13",
-      "strategy_drawdown": -0.0045615872351046916
+      "strategy_drawdown": -0.004560972912547534
     },
     {
       "date": "2020-01-21",
-      "strategy_drawdown": -0.0033858902327571494
+      "strategy_drawdown": -0.0033855839180085834
     },
     {
       "date": "2020-01-28",
-      "strategy_drawdown": -0.0018579766670002718
+      "strategy_drawdown": -0.0018576203990935403
     },
     {
       "date": "2020-02-04",
-      "strategy_drawdown": -0.0027769270231976506
+      "strategy_drawdown": -0.0027773974621913
     },
     {
       "date": "2020-02-11",
-      "strategy_drawdown": -0.002395975191203825
+      "strategy_drawdown": -0.0023962171909319707
     },
     {
       "date": "2020-02-19",
-      "strategy_drawdown": -0.001023752768212094
+      "strategy_drawdown": -0.0010237348168137261
     },
     {
       "date": "2020-02-26",
@@ -3594,27 +3594,27 @@
     },
     {
       "date": "2020-03-04",
-      "strategy_drawdown": -0.0012083878961766104
+      "strategy_drawdown": -0.001208459023137709
     },
     {
       "date": "2020-03-11",
-      "strategy_drawdown": -0.01658232150058825
+      "strategy_drawdown": -0.01658265738761866
     },
     {
       "date": "2020-03-18",
-      "strategy_drawdown": -0.026874072615667988
+      "strategy_drawdown": -0.026874885947116067
     },
     {
       "date": "2020-03-25",
-      "strategy_drawdown": -0.006827578490375852
+      "strategy_drawdown": -0.006827396335325475
     },
     {
       "date": "2020-04-01",
-      "strategy_drawdown": -0.0005405931581129453
+      "strategy_drawdown": -0.0005403314217068411
     },
     {
       "date": "2020-04-08",
-      "strategy_drawdown": -0.0025464059846200815
+      "strategy_drawdown": -0.0025459687931329578
     },
     {
       "date": "2020-04-16",
@@ -3622,867 +3622,867 @@
     },
     {
       "date": "2020-04-23",
-      "strategy_drawdown": -0.0009135842504472969
+      "strategy_drawdown": -0.0009136018373946397
     },
     {
       "date": "2020-04-30",
-      "strategy_drawdown": -0.0006947908212669995
+      "strategy_drawdown": -0.0006943235536767123
     },
     {
       "date": "2020-05-07",
-      "strategy_drawdown": -0.0008539317451174977
+      "strategy_drawdown": -0.0008534579342579507
     },
     {
       "date": "2020-05-14",
-      "strategy_drawdown": -0.001008389396428111
+      "strategy_drawdown": -0.0010083699580376582
     },
     {
       "date": "2020-05-21",
-      "strategy_drawdown": -0.0018539495016521856
+      "strategy_drawdown": -0.0018540317652793181
     },
     {
       "date": "2020-05-29",
-      "strategy_drawdown": -0.0015859774128270665
+      "strategy_drawdown": -0.001585965621745733
     },
     {
       "date": "2020-06-05",
-      "strategy_drawdown": -0.006631560391456848
+      "strategy_drawdown": -0.006632743029031385
     },
     {
       "date": "2020-06-12",
-      "strategy_drawdown": -0.0027019648542160324
+      "strategy_drawdown": -0.002701592155400001
     },
     {
       "date": "2020-06-19",
-      "strategy_drawdown": -0.0024043641524498227
+      "strategy_drawdown": -0.0024045782232214874
     },
     {
       "date": "2020-06-26",
-      "strategy_drawdown": -0.0008238167713727762
+      "strategy_drawdown": -0.00082369006542371
     },
     {
       "date": "2020-07-06",
-      "strategy_drawdown": -0.0015730264343519762
+      "strategy_drawdown": -0.0015723333451099775
     },
     {
       "date": "2020-07-13",
-      "strategy_drawdown": -0.0010851370367003232
+      "strategy_drawdown": -0.0010846973032823115
     },
     {
       "date": "2020-07-20",
-      "strategy_drawdown": -0.0008042530348776333
+      "strategy_drawdown": -0.0008046686383543777
     },
     {
       "date": "2020-07-27",
-      "strategy_drawdown": -0.0008767159041339623
+      "strategy_drawdown": -0.0008766437970454399
     },
     {
       "date": "2020-08-03",
-      "strategy_drawdown": -0.00023157226391878893
+      "strategy_drawdown": -0.00023129507249763925
     },
     {
       "date": "2020-08-10",
-      "strategy_drawdown": -0.001574503052152676
+      "strategy_drawdown": -0.0015730616452019897
     },
     {
       "date": "2020-08-17",
-      "strategy_drawdown": -0.0036182020371184898
+      "strategy_drawdown": -0.003616064349668102
     },
     {
       "date": "2020-08-24",
-      "strategy_drawdown": -0.0029707123641170563
+      "strategy_drawdown": -0.0029688705777256574
     },
     {
       "date": "2020-08-31",
-      "strategy_drawdown": -0.0034953007492094512
+      "strategy_drawdown": -0.0034920251867407437
     },
     {
       "date": "2020-09-08",
-      "strategy_drawdown": -0.0035377089760456615
+      "strategy_drawdown": -0.003534625047135531
     },
     {
       "date": "2020-09-15",
-      "strategy_drawdown": -0.0032217469388959863
+      "strategy_drawdown": -0.003218457176048517
     },
     {
       "date": "2020-09-22",
-      "strategy_drawdown": -0.003043743790423603
+      "strategy_drawdown": -0.0030400783268281772
     },
     {
       "date": "2020-09-29",
-      "strategy_drawdown": -0.00283553936221681
+      "strategy_drawdown": -0.0028318850605971724
     },
     {
       "date": "2020-10-06",
-      "strategy_drawdown": -0.003922972952101977
+      "strategy_drawdown": -0.003919982509981379
     },
     {
       "date": "2020-10-13",
-      "strategy_drawdown": -0.003778490058185535
+      "strategy_drawdown": -0.0037754250280752633
     },
     {
       "date": "2020-10-20",
-      "strategy_drawdown": -0.004203426313697856
+      "strategy_drawdown": -0.0042005765864358
     },
     {
       "date": "2020-10-27",
-      "strategy_drawdown": -0.00418442264493224
+      "strategy_drawdown": -0.004181960596398415
     },
     {
       "date": "2020-11-03",
-      "strategy_drawdown": -0.0049802588291743
+      "strategy_drawdown": -0.004977572922571061
     },
     {
       "date": "2020-11-10",
-      "strategy_drawdown": -0.005325655731062362
+      "strategy_drawdown": -0.005323132736706371
     },
     {
       "date": "2020-11-17",
-      "strategy_drawdown": -0.005325655731062251
+      "strategy_drawdown": -0.00532313273670626
     },
     {
       "date": "2020-11-24",
-      "strategy_drawdown": -0.004864787105488544
+      "strategy_drawdown": -0.004862318018656553
     },
     {
       "date": "2020-12-02",
-      "strategy_drawdown": -0.004830267780682851
+      "strategy_drawdown": -0.004827690323080613
     },
     {
       "date": "2020-12-09",
-      "strategy_drawdown": -0.004830267780682851
+      "strategy_drawdown": -0.004827690323080391
     },
     {
       "date": "2020-12-16",
-      "strategy_drawdown": -0.004138557534655307
+      "strategy_drawdown": -0.004135956001988239
     },
     {
       "date": "2020-12-23",
-      "strategy_drawdown": -0.0040004802354334235
+      "strategy_drawdown": -0.003997752566094692
     },
     {
       "date": "2020-12-31",
-      "strategy_drawdown": -0.004115748305284939
+      "strategy_drawdown": -0.0041135197140265145
     },
     {
       "date": "2021-01-08",
-      "strategy_drawdown": -0.004461450687923585
+      "strategy_drawdown": -0.004458669732948173
     },
     {
       "date": "2021-01-15",
-      "strategy_drawdown": -0.004461450687923363
+      "strategy_drawdown": -0.004458669732948062
     },
     {
       "date": "2021-01-25",
-      "strategy_drawdown": -0.004000480235432646
+      "strategy_drawdown": -0.003997752566094914
     },
     {
       "date": "2021-02-01",
-      "strategy_drawdown": -0.003770249576479423
+      "strategy_drawdown": -0.0037672427582667867
     },
     {
       "date": "2021-02-08",
-      "strategy_drawdown": -0.003885415819414262
+      "strategy_drawdown": -0.0038828050085911725
     },
     {
       "date": "2021-02-16",
-      "strategy_drawdown": -0.004231423682803159
+      "strategy_drawdown": -0.004228877066743797
     },
     {
       "date": "2021-02-23",
-      "strategy_drawdown": -0.004000480235431869
+      "strategy_drawdown": -0.003997855014897911
     },
     {
       "date": "2021-03-02",
-      "strategy_drawdown": -0.004323577042534055
+      "strategy_drawdown": -0.0043208760922676115
     },
     {
       "date": "2021-03-09",
-      "strategy_drawdown": -0.005246128909015768
+      "strategy_drawdown": -0.005243530016401432
     },
     {
       "date": "2021-03-16",
-      "strategy_drawdown": -0.004900121045626538
+      "strategy_drawdown": -0.004897662855855578
     },
     {
       "date": "2021-03-23",
-      "strategy_drawdown": -0.004784852975774467
+      "strategy_drawdown": -0.0047826128495482845
     },
     {
       "date": "2021-03-30",
-      "strategy_drawdown": -0.004669584905922175
+      "strategy_drawdown": -0.004666845701616684
     },
     {
       "date": "2021-04-07",
-      "strategy_drawdown": -0.004911322006476926
+      "strategy_drawdown": -0.004909342019452034
     },
     {
       "date": "2021-04-14",
-      "strategy_drawdown": -0.004796461244292227
+      "strategy_drawdown": -0.004793677320323653
     },
     {
       "date": "2021-04-21",
-      "strategy_drawdown": -0.004334778003383999
+      "strategy_drawdown": -0.004332145460649417
     },
     {
       "date": "2021-04-28",
-      "strategy_drawdown": -0.004796461244292227
+      "strategy_drawdown": -0.004793677320323209
     },
     {
       "date": "2021-05-05",
-      "strategy_drawdown": -0.00431166329326349
+      "strategy_drawdown": -0.004309094479866049
     },
     {
       "date": "2021-05-12",
-      "strategy_drawdown": -0.004542606740634336
+      "strategy_drawdown": -0.00453970673649795
     },
     {
       "date": "2021-05-19",
-      "strategy_drawdown": -0.004542606740634447
+      "strategy_drawdown": -0.004539706736497839
     },
     {
       "date": "2021-05-26",
-      "strategy_drawdown": -0.0038498782254382524
+      "strategy_drawdown": -0.003847665068995476
     },
     {
       "date": "2021-06-03",
-      "strategy_drawdown": -0.004346651989405426
+      "strategy_drawdown": -0.004344737701967194
     },
     {
       "date": "2021-06-10",
-      "strategy_drawdown": -0.002623603148169895
+      "strategy_drawdown": -0.0026220478791353363
     },
     {
       "date": "2021-06-17",
-      "strategy_drawdown": -0.004052498432327467
+      "strategy_drawdown": -0.004050983703324684
     },
     {
       "date": "2021-06-24",
-      "strategy_drawdown": -0.0044821108908028595
+      "strategy_drawdown": -0.0044809456347935095
     },
     {
       "date": "2021-07-01",
-      "strategy_drawdown": -0.0042177931716238515
+      "strategy_drawdown": -0.004216776520275745
     },
     {
       "date": "2021-07-09",
-      "strategy_drawdown": -0.0016853733097359491
+      "strategy_drawdown": -0.0016833440954147072
     },
     {
       "date": "2021-07-16",
-      "strategy_drawdown": -0.0010223277279186593
+      "strategy_drawdown": -0.0010195766295134634
     },
     {
       "date": "2021-07-23",
-      "strategy_drawdown": -0.001147291304940179
+      "strategy_drawdown": -0.001147611680549776
     },
     {
       "date": "2021-07-30",
-      "strategy_drawdown": -0.0001304495399834238
+      "strategy_drawdown": -0.00013073594253465437
     },
     {
       "date": "2021-08-06",
-      "strategy_drawdown": -0.002515831415886849
+      "strategy_drawdown": -0.002516543133871174
     },
     {
       "date": "2021-08-13",
-      "strategy_drawdown": -0.002285565053486538
+      "strategy_drawdown": -0.002286311072382974
     },
     {
       "date": "2021-08-20",
-      "strategy_drawdown": -0.0016284394497642074
+      "strategy_drawdown": -0.0016287778700281308
     },
     {
       "date": "2021-08-27",
-      "strategy_drawdown": -0.001729527295461275
+      "strategy_drawdown": -0.0017300335138588085
     },
     {
       "date": "2021-09-03",
-      "strategy_drawdown": -0.0020165316342115602
+      "strategy_drawdown": -0.0020172782068919037
     },
     {
       "date": "2021-09-13",
-      "strategy_drawdown": -0.0017654082783704617
+      "strategy_drawdown": -0.001766170152031954
     },
     {
       "date": "2021-09-20",
-      "strategy_drawdown": -0.001444522326814468
+      "strategy_drawdown": -0.0014454318475422001
     },
     {
       "date": "2021-09-27",
-      "strategy_drawdown": -0.0051209065199618875
+      "strategy_drawdown": -0.0051210422241301234
     },
     {
       "date": "2021-10-04",
-      "strategy_drawdown": -0.005211278704685851
+      "strategy_drawdown": -0.005211354431675419
     },
     {
       "date": "2021-10-11",
-      "strategy_drawdown": -0.0069438851981626915
+      "strategy_drawdown": -0.006943883109318705
     },
     {
       "date": "2021-10-18",
-      "strategy_drawdown": -0.008098413110183778
+      "strategy_drawdown": -0.008098594878328091
     },
     {
       "date": "2021-10-25",
-      "strategy_drawdown": -0.008329461252040704
+      "strategy_drawdown": -0.00832931184255592
     },
     {
       "date": "2021-11-01",
-      "strategy_drawdown": -0.00901048812411609
+      "strategy_drawdown": -0.009011012854975853
     },
     {
       "date": "2021-11-08",
-      "strategy_drawdown": -0.0079715351971138
+      "strategy_drawdown": -0.00797176201788663
     },
     {
       "date": "2021-11-15",
-      "strategy_drawdown": -0.009357518563714695
+      "strategy_drawdown": -0.009357293200930261
     },
     {
       "date": "2021-11-22",
-      "strategy_drawdown": -0.010512555616638886
+      "strategy_drawdown": -0.010512004969939537
     },
     {
       "date": "2021-11-30",
-      "strategy_drawdown": -0.009126572250038212
+      "strategy_drawdown": -0.009126268887282851
     },
     {
       "date": "2021-12-07",
-      "strategy_drawdown": -0.011799231844004443
+      "strategy_drawdown": -0.011799341625775894
     },
     {
       "date": "2021-12-14",
-      "strategy_drawdown": -0.011486568971348587
+      "strategy_drawdown": -0.011486970890139836
     },
     {
       "date": "2021-12-21",
-      "strategy_drawdown": -0.01181295750538014
+      "strategy_drawdown": -0.011812899020611334
     },
     {
       "date": "2021-12-29",
-      "strategy_drawdown": -0.013582263770219871
+      "strategy_drawdown": -0.013581946548795076
     },
     {
       "date": "2022-01-05",
-      "strategy_drawdown": -0.017677676811820642
+      "strategy_drawdown": -0.017678454079305794
     },
     {
       "date": "2022-01-12",
-      "strategy_drawdown": -0.01942106131760757
+      "strategy_drawdown": -0.019422244535524547
     },
     {
       "date": "2022-01-20",
-      "strategy_drawdown": -0.022368926552754798
+      "strategy_drawdown": -0.022370000403545087
     },
     {
       "date": "2022-01-27",
-      "strategy_drawdown": -0.02318541936490004
+      "strategy_drawdown": -0.02318598600933397
     },
     {
       "date": "2022-02-03",
-      "strategy_drawdown": -0.023552607458172226
+      "strategy_drawdown": -0.023553191129492168
     },
     {
       "date": "2022-02-10",
-      "strategy_drawdown": -0.031376257308871724
+      "strategy_drawdown": -0.03137637743539201
     },
     {
       "date": "2022-02-17",
-      "strategy_drawdown": -0.028269514557362374
+      "strategy_drawdown": -0.028270550044258713
     },
     {
       "date": "2022-02-25",
-      "strategy_drawdown": -0.028844537065265352
+      "strategy_drawdown": -0.028845616423612275
     },
     {
       "date": "2022-03-04",
-      "strategy_drawdown": -0.027061815302437675
+      "strategy_drawdown": -0.027062003345582175
     },
     {
       "date": "2022-03-11",
-      "strategy_drawdown": -0.03131992030192954
+      "strategy_drawdown": -0.031320512096642106
     },
     {
       "date": "2022-03-18",
-      "strategy_drawdown": -0.035002597491310294
+      "strategy_drawdown": -0.03500293502786034
     },
     {
       "date": "2022-03-25",
-      "strategy_drawdown": -0.040986884595584416
+      "strategy_drawdown": -0.04098745846937124
     },
     {
       "date": "2022-04-01",
-      "strategy_drawdown": -0.04276048705872704
+      "strategy_drawdown": -0.0427607751984711
     },
     {
       "date": "2022-04-08",
-      "strategy_drawdown": -0.043681435001340585
+      "strategy_drawdown": -0.04368224745569049
     },
     {
       "date": "2022-04-18",
-      "strategy_drawdown": -0.0422994557968841
+      "strategy_drawdown": -0.042300293929983024
     },
     {
       "date": "2022-04-25",
-      "strategy_drawdown": -0.0442570654625557
+      "strategy_drawdown": -0.044257823555287956
     },
     {
       "date": "2022-05-02",
-      "strategy_drawdown": -0.045592232261963295
+      "strategy_drawdown": -0.04559308670663886
     },
     {
       "date": "2022-05-09",
-      "strategy_drawdown": -0.042827969876394256
+      "strategy_drawdown": -0.04282887382307754
     },
     {
       "date": "2022-05-16",
-      "strategy_drawdown": -0.04167589834954699
+      "strategy_drawdown": -0.041676600239345496
     },
     {
       "date": "2022-05-23",
-      "strategy_drawdown": -0.041675898349547325
+      "strategy_drawdown": -0.041676600239345496
     },
     {
       "date": "2022-05-31",
-      "strategy_drawdown": -0.039832685232143894
+      "strategy_drawdown": -0.03983324794871124
     },
     {
       "date": "2022-06-07",
-      "strategy_drawdown": -0.042888055928762214
+      "strategy_drawdown": -0.04288851109163294
     },
     {
       "date": "2022-06-14",
-      "strategy_drawdown": -0.05499281167927017
+      "strategy_drawdown": -0.054993755223868956
     },
     {
       "date": "2022-06-22",
-      "strategy_drawdown": -0.04784530723742264
+      "strategy_drawdown": -0.04784574435325617
     },
     {
       "date": "2022-06-29",
-      "strategy_drawdown": -0.04738427597557948
+      "strategy_drawdown": -0.04738495725262193
     },
     {
       "date": "2022-07-07",
-      "strategy_drawdown": -0.046127940455669036
+      "strategy_drawdown": -0.04612839490695442
     },
     {
       "date": "2022-07-14",
-      "strategy_drawdown": -0.0478586822102931
+      "strategy_drawdown": -0.04785971068794326
     },
     {
       "date": "2022-07-21",
-      "strategy_drawdown": -0.04624324893390552
+      "strategy_drawdown": -0.04624389751425917
     },
     {
       "date": "2022-07-28",
-      "strategy_drawdown": -0.04151205493187582
+      "strategy_drawdown": -0.04151267420885352
     },
     {
       "date": "2022-08-04",
-      "strategy_drawdown": -0.042904444959849575
+      "strategy_drawdown": -0.04290473391968885
     },
     {
       "date": "2022-08-11",
-      "strategy_drawdown": -0.04886908988800054
+      "strategy_drawdown": -0.04886945357177597
     },
     {
       "date": "2022-08-18",
-      "strategy_drawdown": -0.04800061580388626
+      "strategy_drawdown": -0.048000942596620244
     },
     {
       "date": "2022-08-25",
-      "strategy_drawdown": -0.051861175538483684
+      "strategy_drawdown": -0.05186177916800838
     },
     {
       "date": "2022-09-01",
-      "strategy_drawdown": -0.055900804970201
+      "strategy_drawdown": -0.05590168885474456
     },
     {
       "date": "2022-09-09",
-      "strategy_drawdown": -0.05647532784783005
+      "strategy_drawdown": -0.05647617237311686
     },
     {
       "date": "2022-09-16",
-      "strategy_drawdown": -0.061188127431931916
+      "strategy_drawdown": -0.06118906494050458
     },
     {
       "date": "2022-09-23",
-      "strategy_drawdown": -0.06636135095933282
+      "strategy_drawdown": -0.06636235488134645
     },
     {
       "date": "2022-09-30",
-      "strategy_drawdown": -0.06647575200911127
+      "strategy_drawdown": -0.06647704894533168
     },
     {
       "date": "2022-10-07",
-      "strategy_drawdown": -0.06730495820970728
+      "strategy_drawdown": -0.06730554131389066
     },
     {
       "date": "2022-10-14",
-      "strategy_drawdown": -0.06949207264552759
+      "strategy_drawdown": -0.06949263147748574
     },
     {
       "date": "2022-10-20",
-      "strategy_drawdown": -0.07075803707930117
+      "strategy_drawdown": -0.07075862293463953
     },
     {
       "date": "2022-10-21",
-      "strategy_drawdown": -0.06834101278727944
+      "strategy_drawdown": -0.0683413340843172
     },
     {
       "date": "2022-10-28",
-      "strategy_drawdown": -0.06626910504243277
+      "strategy_drawdown": -0.06626984986330764
     },
     {
       "date": "2022-11-04",
-      "strategy_drawdown": -0.06971412750007067
+      "strategy_drawdown": -0.06971492721634043
     },
     {
       "date": "2022-11-11",
-      "strategy_drawdown": -0.0632572154325921
+      "strategy_drawdown": -0.06325781352571047
     },
     {
       "date": "2022-11-18",
-      "strategy_drawdown": -0.06521703834609693
+      "strategy_drawdown": -0.06521764327806956
     },
     {
       "date": "2022-11-28",
-      "strategy_drawdown": -0.0636025333900665
+      "strategy_drawdown": -0.06360371947486798
     },
     {
       "date": "2022-12-05",
-      "strategy_drawdown": -0.062047847292810765
+      "strategy_drawdown": -0.06204886514101571
     },
     {
       "date": "2022-12-12",
-      "strategy_drawdown": -0.06100816732985781
+      "strategy_drawdown": -0.06100891825696386
     },
     {
       "date": "2022-12-19",
-      "strategy_drawdown": -0.05822356924233263
+      "strategy_drawdown": -0.0582245476099813
     },
     {
       "date": "2022-12-27",
-      "strategy_drawdown": -0.05961309889448507
+      "strategy_drawdown": -0.05961404795759262
     },
     {
       "date": "2023-01-04",
-      "strategy_drawdown": -0.05605484939917749
+      "strategy_drawdown": -0.05605563105556299
     },
     {
       "date": "2023-01-11",
-      "strategy_drawdown": -0.05096253782505389
+      "strategy_drawdown": -0.05096308043180553
     },
     {
       "date": "2023-01-19",
-      "strategy_drawdown": -0.046481422677187134
+      "strategy_drawdown": -0.04648213405014201
     },
     {
       "date": "2023-01-26",
-      "strategy_drawdown": -0.04877423359550015
+      "strategy_drawdown": -0.04877507467084219
     },
     {
       "date": "2023-02-02",
-      "strategy_drawdown": -0.04459228254706349
+      "strategy_drawdown": -0.0445927479846594
     },
     {
       "date": "2023-02-09",
-      "strategy_drawdown": -0.05555003716288753
+      "strategy_drawdown": -0.05555096450728125
     },
     {
       "date": "2023-02-16",
-      "strategy_drawdown": -0.06139486618971279
+      "strategy_drawdown": -0.061396453400157536
     },
     {
       "date": "2023-02-24",
-      "strategy_drawdown": -0.06466337468393513
+      "strategy_drawdown": -0.06466473659544147
     },
     {
       "date": "2023-03-03",
-      "strategy_drawdown": -0.06381415262271595
+      "strategy_drawdown": -0.06381562188707202
     },
     {
       "date": "2023-03-10",
-      "strategy_drawdown": -0.05859755923352972
+      "strategy_drawdown": -0.05859952434740967
     },
     {
       "date": "2023-03-17",
-      "strategy_drawdown": -0.04630991844563315
+      "strategy_drawdown": -0.04631186359799577
     },
     {
       "date": "2023-03-24",
-      "strategy_drawdown": -0.043411944907626676
+      "strategy_drawdown": -0.04341368361101905
     },
     {
       "date": "2023-03-31",
-      "strategy_drawdown": -0.047585119193652714
+      "strategy_drawdown": -0.04758666268095768
     },
     {
       "date": "2023-04-10",
-      "strategy_drawdown": -0.04476847312861376
+      "strategy_drawdown": -0.044770045587286145
     },
     {
       "date": "2023-04-17",
-      "strategy_drawdown": -0.05342406232554342
+      "strategy_drawdown": -0.05342584941429096
     },
     {
       "date": "2023-04-24",
-      "strategy_drawdown": -0.048112975526473534
+      "strategy_drawdown": -0.048114458413389904
     },
     {
       "date": "2023-05-01",
-      "strategy_drawdown": -0.048227382152623344
+      "strategy_drawdown": -0.04822894887855267
     },
     {
       "date": "2023-05-08",
-      "strategy_drawdown": -0.04403228260718839
+      "strategy_drawdown": -0.04403389899595189
     },
     {
       "date": "2023-05-15",
-      "strategy_drawdown": -0.04274469285748628
+      "strategy_drawdown": -0.04274630950117064
     },
     {
       "date": "2023-05-22",
-      "strategy_drawdown": -0.05082063599588016
+      "strategy_drawdown": -0.05082237266512546
     },
     {
       "date": "2023-05-30",
-      "strategy_drawdown": -0.05154928776154721
+      "strategy_drawdown": -0.051550841702649564
     },
     {
       "date": "2023-06-06",
-      "strategy_drawdown": -0.05231130980419152
+      "strategy_drawdown": -0.052312668187687095
     },
     {
       "date": "2023-06-13",
-      "strategy_drawdown": -0.05688716665821414
+      "strategy_drawdown": -0.056888474255229915
     },
     {
       "date": "2023-06-21",
-      "strategy_drawdown": -0.05202558008572167
+      "strategy_drawdown": -0.05202720461287913
     },
     {
       "date": "2023-06-28",
-      "strategy_drawdown": -0.05158778901530792
+      "strategy_drawdown": -0.051589084606874724
     },
     {
       "date": "2023-07-06",
-      "strategy_drawdown": -0.057344694544887664
+      "strategy_drawdown": -0.057346235419774017
     },
     {
       "date": "2023-07-13",
-      "strategy_drawdown": -0.049519339473635404
+      "strategy_drawdown": -0.04952081978257161
     },
     {
       "date": "2023-07-20",
-      "strategy_drawdown": -0.052439364764965246
+      "strategy_drawdown": -0.05244091805225315
     },
     {
       "date": "2023-07-27",
-      "strategy_drawdown": -0.05407407378197593
+      "strategy_drawdown": -0.05407612468051304
     },
     {
       "date": "2023-08-03",
-      "strategy_drawdown": -0.05253247602657185
+      "strategy_drawdown": -0.05253389169009537
     },
     {
       "date": "2023-08-10",
-      "strategy_drawdown": -0.05089315654881432
+      "strategy_drawdown": -0.05089455065928461
     },
     {
       "date": "2023-08-17",
-      "strategy_drawdown": -0.051713016742507834
+      "strategy_drawdown": -0.0517144732724063
     },
     {
       "date": "2023-08-24",
-      "strategy_drawdown": -0.05171301674250772
+      "strategy_drawdown": -0.05171447327240619
     },
     {
       "date": "2023-08-31",
-      "strategy_drawdown": -0.04866830855619575
+      "strategy_drawdown": -0.048670040408949844
     },
     {
       "date": "2023-09-08",
-      "strategy_drawdown": -0.05012411165074371
+      "strategy_drawdown": -0.05012545094580734
     },
     {
       "date": "2023-09-15",
-      "strategy_drawdown": -0.05024147794497513
+      "strategy_drawdown": -0.05024292848169254
     },
     {
       "date": "2023-09-22",
-      "strategy_drawdown": -0.05024147794497491
+      "strategy_drawdown": -0.050242928481692206
     },
     {
       "date": "2023-09-29",
-      "strategy_drawdown": -0.04941941274831496
+      "strategy_drawdown": -0.04942098908683823
     },
     {
       "date": "2023-10-06",
-      "strategy_drawdown": -0.04884260401791052
+      "strategy_drawdown": -0.04884459286784859
     },
     {
       "date": "2023-10-13",
-      "strategy_drawdown": -0.047430600300458314
+      "strategy_drawdown": -0.04743203894279502
     },
     {
       "date": "2023-10-20",
-      "strategy_drawdown": -0.04731273286918858
+      "strategy_drawdown": -0.04731425888964946
     },
     {
       "date": "2023-10-27",
-      "strategy_drawdown": -0.04554732731274291
+      "strategy_drawdown": -0.04554907067876535
     },
     {
       "date": "2023-11-03",
-      "strategy_drawdown": -0.04141394902570916
+      "strategy_drawdown": -0.041415676519145794
     },
     {
       "date": "2023-11-10",
-      "strategy_drawdown": -0.04389267304163125
+      "strategy_drawdown": -0.04389399875044475
     },
     {
       "date": "2023-11-17",
-      "strategy_drawdown": -0.04058787473274739
+      "strategy_drawdown": -0.04058930020448104
     },
     {
       "date": "2023-11-27",
-      "strategy_drawdown": -0.03928882730359495
+      "strategy_drawdown": -0.039291097803628605
     },
     {
       "date": "2023-12-04",
-      "strategy_drawdown": -0.0341885046412318
+      "strategy_drawdown": -0.03419047659831553
     },
     {
       "date": "2023-12-11",
-      "strategy_drawdown": -0.0337485978810963
+      "strategy_drawdown": -0.033750227925076426
     },
     {
       "date": "2023-12-18",
-      "strategy_drawdown": -0.0251372998335625
+      "strategy_drawdown": -0.025138744351888564
     },
     {
       "date": "2023-12-26",
-      "strategy_drawdown": -0.022183993632201582
+      "strategy_drawdown": -0.02218571351125187
     },
     {
       "date": "2024-01-03",
-      "strategy_drawdown": -0.021777234244897192
+      "strategy_drawdown": -0.021778904599641713
     },
     {
       "date": "2024-01-10",
-      "strategy_drawdown": -0.02561394108243209
+      "strategy_drawdown": -0.025615415083481863
     },
     {
       "date": "2024-01-18",
-      "strategy_drawdown": -0.02804022788698357
+      "strategy_drawdown": -0.028041835076550004
     },
     {
       "date": "2024-01-25",
-      "strategy_drawdown": -0.02678760141653025
+      "strategy_drawdown": -0.02678905295645395
     },
     {
       "date": "2024-02-01",
-      "strategy_drawdown": -0.016315649265465026
+      "strategy_drawdown": -0.016317256473952102
     },
     {
       "date": "2024-02-08",
-      "strategy_drawdown": -0.027553747893802494
+      "strategy_drawdown": -0.027555378792339047
     },
     {
       "date": "2024-02-15",
-      "strategy_drawdown": -0.029974987252451513
+      "strategy_drawdown": -0.02997663103300885
     },
     {
       "date": "2024-02-23",
-      "strategy_drawdown": -0.030377352985447748
+      "strategy_drawdown": -0.030379289831682144
     },
     {
       "date": "2024-03-01",
-      "strategy_drawdown": -0.02636120913010198
+      "strategy_drawdown": -0.026362742385106497
     },
     {
       "date": "2024-03-08",
-      "strategy_drawdown": -0.0223643835272217
+      "strategy_drawdown": -0.022365547317544476
     },
     {
       "date": "2024-03-15",
-      "strategy_drawdown": -0.03070317916134191
+      "strategy_drawdown": -0.030704824884664195
     },
     {
       "date": "2024-03-22",
-      "strategy_drawdown": -0.02574879568582933
+      "strategy_drawdown": -0.025750219988741496
     },
     {
       "date": "2024-04-01",
-      "strategy_drawdown": -0.026796397138106887
+      "strategy_drawdown": -0.026797987501845255
     },
     {
       "date": "2024-04-08",
-      "strategy_drawdown": -0.027155342457629517
+      "strategy_drawdown": -0.027156808519107067
     },
     {
       "date": "2024-04-15",
-      "strategy_drawdown": -0.028710872216063388
+      "strategy_drawdown": -0.02871216929884013
     },
     {
       "date": "2024-04-22",
-      "strategy_drawdown": -0.028351826856038875
+      "strategy_drawdown": -0.02835324763052105
     },
     {
       "date": "2024-04-29",
-      "strategy_drawdown": -0.02787303301567201
+      "strategy_drawdown": -0.027874551204687292
     },
     {
       "date": "2024-05-06",
-      "strategy_drawdown": -0.024244363943840663
+      "strategy_drawdown": -0.02424597995831701
     },
     {
       "date": "2024-05-13",
-      "strategy_drawdown": -0.02412431534199344
+      "strategy_drawdown": -0.024126003898688353
     },
     {
       "date": "2024-05-20",
-      "strategy_drawdown": -0.022923929364023765
+      "strategy_drawdown": -0.022925438093947426
     },
     {
       "date": "2024-05-28",
-      "strategy_drawdown": -0.024124315341993108
+      "strategy_drawdown": -0.02412600389868791
     },
     {
       "date": "2024-06-04",
-      "strategy_drawdown": -0.020012550688228492
+      "strategy_drawdown": -0.0200140056268171
     },
     {
       "date": "2024-06-11",
-      "strategy_drawdown": -0.020252948013427363
+      "strategy_drawdown": -0.020254662303471616
     },
     {
       "date": "2024-06-18",
-      "strategy_drawdown": -0.016881383030551533
+      "strategy_drawdown": -0.016883355158116897
     },
     {
       "date": "2024-06-26",
-      "strategy_drawdown": -0.017603975573169506
+      "strategy_drawdown": -0.01760542583913738
     },
     {
       "date": "2024-07-03",
-      "strategy_drawdown": -0.015012319461869428
+      "strategy_drawdown": -0.015013894057077537
     },
     {
       "date": "2024-07-11",
-      "strategy_drawdown": -0.008606815309273319
+      "strategy_drawdown": -0.008608823640952723
     },
     {
       "date": "2024-07-18",
-      "strategy_drawdown": -0.00731657950207576
+      "strategy_drawdown": -0.007318474425625832
     },
     {
       "date": "2024-07-25",
-      "strategy_drawdown": -0.008241838548017633
+      "strategy_drawdown": -0.008243603642443587
     },
     {
       "date": "2024-08-01",
@@ -4490,19 +4490,19 @@
     },
     {
       "date": "2024-08-08",
-      "strategy_drawdown": -0.00745686624779629
+      "strategy_drawdown": -0.007457066678570157
     },
     {
       "date": "2024-08-15",
-      "strategy_drawdown": -0.004867036427249505
+      "strategy_drawdown": -0.004867081793835326
     },
     {
       "date": "2024-08-22",
-      "strategy_drawdown": -0.0026399493149646958
+      "strategy_drawdown": -0.002640325828807355
     },
     {
       "date": "2024-08-29",
-      "strategy_drawdown": -0.001526956722464834
+      "strategy_drawdown": -0.0015271495052678885
     },
     {
       "date": "2024-09-06",
@@ -4514,159 +4514,159 @@
     },
     {
       "date": "2024-09-20",
-      "strategy_drawdown": -0.0037254747447122982
+      "strategy_drawdown": -0.0037257873933808083
     },
     {
       "date": "2024-09-27",
-      "strategy_drawdown": -0.0035791695966734816
+      "strategy_drawdown": -0.003579275053085973
     },
     {
       "date": "2024-10-04",
-      "strategy_drawdown": -0.013890030195353065
+      "strategy_drawdown": -0.013890529947321206
     },
     {
       "date": "2024-10-11",
-      "strategy_drawdown": -0.017034207211845565
+      "strategy_drawdown": -0.017035203709814706
     },
     {
       "date": "2024-10-18",
-      "strategy_drawdown": -0.016254051886083087
+      "strategy_drawdown": -0.016254916208940706
     },
     {
       "date": "2024-10-25",
-      "strategy_drawdown": -0.021852987499107024
+      "strategy_drawdown": -0.021853991304323972
     },
     {
       "date": "2024-11-01",
-      "strategy_drawdown": -0.023333408638351316
+      "strategy_drawdown": -0.02333464845923583
     },
     {
       "date": "2024-11-08",
-      "strategy_drawdown": -0.0230955684093338
+      "strategy_drawdown": -0.023096726186922933
     },
     {
-      "date": "2024-11-14",
-      "strategy_drawdown": -0.02476200579482213
+      "date": "2024-11-12",
+      "strategy_drawdown": -0.024763062562047966
     },
     {
       "date": "2024-11-15",
-      "strategy_drawdown": -0.023690363454673458
+      "strategy_drawdown": -0.023691727527468176
     },
     {
       "date": "2024-11-22",
-      "strategy_drawdown": -0.02380938080558015
+      "strategy_drawdown": -0.02381098215326971
     },
     {
       "date": "2024-12-02",
-      "strategy_drawdown": -0.020179254366529897
+      "strategy_drawdown": -0.020180417413220297
     },
     {
       "date": "2024-12-09",
-      "strategy_drawdown": -0.018388159919062397
+      "strategy_drawdown": -0.018389250109036248
     },
     {
       "date": "2024-12-16",
-      "strategy_drawdown": -0.019582222884040434
+      "strategy_drawdown": -0.019583263815276974
     },
     {
       "date": "2024-12-23",
-      "strategy_drawdown": -0.02066096348122859
+      "strategy_drawdown": -0.020662131750747825
     },
     {
       "date": "2024-12-31",
-      "strategy_drawdown": -0.017665401774217937
+      "strategy_drawdown": -0.017666776432625375
     },
     {
       "date": "2025-01-08",
-      "strategy_drawdown": -0.017665401774217715
+      "strategy_drawdown": -0.017666776432625042
     },
     {
       "date": "2025-01-16",
-      "strategy_drawdown": -0.016227567159956102
+      "strategy_drawdown": -0.016228579341642235
     },
     {
       "date": "2025-01-24",
-      "strategy_drawdown": -0.015748288955202083
+      "strategy_drawdown": -0.0157495064109201
     },
     {
       "date": "2025-01-31",
-      "strategy_drawdown": -0.013950971378275168
+      "strategy_drawdown": -0.013952175824188506
     },
     {
       "date": "2025-02-07",
-      "strategy_drawdown": -0.01451581761309284
+      "strategy_drawdown": -0.01451704556116784
     },
     {
       "date": "2025-02-14",
-      "strategy_drawdown": -0.012952936991260766
+      "strategy_drawdown": -0.012954115371007768
     },
     {
       "date": "2025-02-24",
-      "strategy_drawdown": -0.01054847534647363
+      "strategy_drawdown": -0.010549750368280875
     },
     {
       "date": "2025-03-03",
-      "strategy_drawdown": -0.005593863471197391
+      "strategy_drawdown": -0.005594629194833778
     },
     {
       "date": "2025-03-10",
-      "strategy_drawdown": -0.005152156900549265
+      "strategy_drawdown": -0.005153397479922162
     },
     {
       "date": "2025-03-17",
-      "strategy_drawdown": -0.007465792971120266
+      "strategy_drawdown": -0.007466960386979027
     },
     {
       "date": "2025-03-24",
-      "strategy_drawdown": -0.006848275491162847
+      "strategy_drawdown": -0.006849367908277504
     },
     {
       "date": "2025-03-31",
-      "strategy_drawdown": -0.0025618821572697126
+      "strategy_drawdown": -0.0025631025858586787
     },
     {
       "date": "2025-04-07",
-      "strategy_drawdown": -0.0046127006181239105
+      "strategy_drawdown": -0.004612266473536186
     },
     {
       "date": "2025-04-14",
-      "strategy_drawdown": -0.009841193374770851
+      "strategy_drawdown": -0.009840462792138571
     },
     {
       "date": "2025-04-22",
-      "strategy_drawdown": -0.009823552571901262
+      "strategy_drawdown": -0.009822778717727965
     },
     {
       "date": "2025-04-29",
-      "strategy_drawdown": -0.0006127578866317318
+      "strategy_drawdown": -0.0006125606896506541
     },
     {
       "date": "2025-05-06",
-      "strategy_drawdown": -0.00566728627687163
+      "strategy_drawdown": -0.0056668272165095734
     },
     {
       "date": "2025-05-13",
-      "strategy_drawdown": -0.011477544626843028
+      "strategy_drawdown": -0.011476832056687591
     },
     {
       "date": "2025-05-20",
-      "strategy_drawdown": -0.01055750657364496
+      "strategy_drawdown": -0.010556823899930845
     },
     {
       "date": "2025-05-28",
-      "strategy_drawdown": -0.01023345252096275
+      "strategy_drawdown": -0.010233065358040916
     },
     {
       "date": "2025-06-04",
-      "strategy_drawdown": -0.005341758337821134
+      "strategy_drawdown": -0.005341008233499256
     },
     {
       "date": "2025-06-11",
-      "strategy_drawdown": -0.006377283576105119
+      "strategy_drawdown": -0.006376681410817486
     },
     {
       "date": "2025-06-18",
-      "strategy_drawdown": -0.004947777458115921
+      "strategy_drawdown": -0.004947080059627296
     },
     {
       "date": "2025-06-26",
@@ -4674,19 +4674,19 @@
     },
     {
       "date": "2025-07-03",
-      "strategy_drawdown": -0.0032661009929686458
+      "strategy_drawdown": -0.0032657391930601687
     },
     {
       "date": "2025-07-11",
-      "strategy_drawdown": -0.0037832903745658175
+      "strategy_drawdown": -0.0037835453612776737
     },
     {
       "date": "2025-07-18",
-      "strategy_drawdown": -0.0028392156886294373
+      "strategy_drawdown": -0.002839484523333935
     },
     {
       "date": "2025-07-25",
-      "strategy_drawdown": -0.0019396255491204162
+      "strategy_drawdown": -0.0019395229183043483
     },
     {
       "date": "2025-08-01",
@@ -4694,11 +4694,11 @@
     },
     {
       "date": "2025-08-08",
-      "strategy_drawdown": -0.0019633082822814174
+      "strategy_drawdown": -0.0019633268308208995
     },
     {
       "date": "2025-08-15",
-      "strategy_drawdown": -0.0030685951788824717
+      "strategy_drawdown": -0.003068575100154569
     },
     {
       "date": "2025-08-22",
@@ -4706,7 +4706,7 @@
     },
     {
       "date": "2025-08-29",
-      "strategy_drawdown": -3.5802752822333694e-05
+      "strategy_drawdown": -3.574651558990727e-05
     },
     {
       "date": "2025-09-08",
@@ -4714,19 +4714,19 @@
     },
     {
       "date": "2025-09-15",
-      "strategy_drawdown": -0.0003193239818828353
+      "strategy_drawdown": -0.0003194926513692131
     },
     {
       "date": "2025-09-22",
-      "strategy_drawdown": -0.004227550295186844
+      "strategy_drawdown": -0.004227639329930977
     },
     {
       "date": "2025-09-29",
-      "strategy_drawdown": -0.0030799595524978463
+      "strategy_drawdown": -0.0030800184496193594
     },
     {
       "date": "2025-10-06",
-      "strategy_drawdown": -0.0029431934114982905
+      "strategy_drawdown": -0.002943418972186751
     },
     {
       "date": "2025-10-13",
@@ -4738,19 +4738,19 @@
     },
     {
       "date": "2025-10-27",
-      "strategy_drawdown": -0.0008758206632486498
+      "strategy_drawdown": -0.0008757141368397336
     },
     {
       "date": "2025-11-03",
-      "strategy_drawdown": -0.0044282433544116095
+      "strategy_drawdown": -0.004428061676066353
     },
     {
       "date": "2025-11-10",
-      "strategy_drawdown": -0.0037517822447445948
+      "strategy_drawdown": -0.0037515428532511885
     },
     {
       "date": "2025-11-17",
-      "strategy_drawdown": -0.004193755306194813
+      "strategy_drawdown": -0.004193567856274005
     },
     {
       "date": "2025-11-24",
@@ -4758,39 +4758,39 @@
     },
     {
       "date": "2025-12-02",
-      "strategy_drawdown": -0.0028354383512564363
+      "strategy_drawdown": -0.002835386120328298
     },
     {
       "date": "2025-12-09",
-      "strategy_drawdown": -0.005665038018185964
+      "strategy_drawdown": -0.0056651547416565196
     },
     {
       "date": "2025-12-16",
-      "strategy_drawdown": -0.002768966288427488
+      "strategy_drawdown": -0.0027690208726056653
     },
     {
       "date": "2025-12-23",
-      "strategy_drawdown": -0.003262330907161992
+      "strategy_drawdown": -0.0032624655459650986
     },
     {
       "date": "2025-12-31",
-      "strategy_drawdown": -0.0022153171826054807
+      "strategy_drawdown": -0.0022154721009944867
     },
     {
       "date": "2026-01-08",
-      "strategy_drawdown": -0.0018018019332722846
+      "strategy_drawdown": -0.0018019885029045835
     },
     {
       "date": "2026-01-15",
-      "strategy_drawdown": -0.0020228832021630394
+      "strategy_drawdown": -0.00202298737202522
     },
     {
       "date": "2026-01-23",
-      "strategy_drawdown": -0.002530458901447097
+      "strategy_drawdown": -0.002530559431804358
     },
     {
       "date": "2026-01-30",
-      "strategy_drawdown": -0.0011409568867135622
+      "strategy_drawdown": -0.0011412008435968124
     },
     {
       "date": "2026-02-06",
@@ -4806,123 +4806,163 @@
     },
     {
       "date": "2026-03-02",
-      "strategy_drawdown": -0.0034209059624219496
+      "strategy_drawdown": -0.0034208356857226008
     },
     {
       "date": "2026-03-09",
-      "strategy_drawdown": -0.0048898568883831706
+      "strategy_drawdown": -0.0048898039929528014
     },
     {
       "date": "2026-03-16",
-      "strategy_drawdown": -0.009495805900348264
+      "strategy_drawdown": -0.00949545094573745
     },
     {
       "date": "2026-03-23",
-      "strategy_drawdown": -0.013908774698299098
+      "strategy_drawdown": -0.013908395530504714
     },
     {
       "date": "2026-03-30",
-      "strategy_drawdown": -0.012694812093868468
+      "strategy_drawdown": -0.012694319826668798
     },
     {
       "date": "2026-04-07",
-      "strategy_drawdown": -0.011296066663527893
+      "strategy_drawdown": -0.011295812591388676
     },
     {
       "date": "2026-04-14",
-      "strategy_drawdown": -0.008441145258111571
+      "strategy_drawdown": -0.008440801695091649
     },
     {
       "date": "2026-04-21",
-      "strategy_drawdown": -0.009941819496362525
+      "strategy_drawdown": -0.009941353314007806
     },
     {
       "date": "2026-04-28",
-      "strategy_drawdown": -0.010042744017474625
+      "strategy_drawdown": -0.010042253251781541
     },
     {
       "date": "2026-05-05",
-      "strategy_drawdown": -0.012295178170127263
+      "strategy_drawdown": -0.01229482183321784
     },
     {
       "date": "2026-05-12",
-      "strategy_drawdown": -0.013106791303453158
+      "strategy_drawdown": -0.013106573139148647
     },
     {
       "date": "2026-05-19",
-      "strategy_drawdown": -0.01733290479927041
+      "strategy_drawdown": -0.01733262496452126
     },
     {
       "date": "2026-05-27",
-      "strategy_drawdown": -0.012555673461636663
+      "strategy_drawdown": -0.012555447385306562
     },
     {
       "date": "2026-06-03",
-      "strategy_drawdown": -0.012124011071810381
+      "strategy_drawdown": -0.01212388961667632
     },
     {
       "date": "2026-06-10",
-      "strategy_drawdown": -0.01248564353727133
+      "strategy_drawdown": -0.012485396322143516
     },
     {
       "date": "2026-06-17",
-      "strategy_drawdown": -0.013208722920494242
+      "strategy_drawdown": -0.0132085030733059
     },
     {
       "date": "2026-06-25",
-      "strategy_drawdown": -0.01067794507921338
+      "strategy_drawdown": -0.01067758277412223
     },
     {
       "date": "2026-07-02",
-      "strategy_drawdown": -0.01087462830139474
+      "strategy_drawdown": -0.010874454795217092
     },
     {
       "date": "2026-07-10",
-      "strategy_drawdown": -0.013375721866014323
+      "strategy_drawdown": -0.01337560521373038
     },
     {
       "date": "2026-07-17",
-      "strategy_drawdown": -0.012164091153869516
+      "strategy_drawdown": -0.01216382000071059
     },
     {
       "date": "2026-07-24",
-      "strategy_drawdown": -0.01592264271796373
+      "strategy_drawdown": -0.01592254236018209
     },
     {
       "date": "2026-07-31",
-      "strategy_drawdown": -0.016243590249621076
+      "strategy_drawdown": -0.016243401331026086
     },
     {
       "date": "2026-08-07",
-      "strategy_drawdown": -0.014247703165878534
+      "strategy_drawdown": -0.01424755349843676
     },
     {
       "date": "2026-08-14",
-      "strategy_drawdown": -0.013285009837393558
+      "strategy_drawdown": -0.013284819582593421
     },
     {
       "date": "2026-08-21",
-      "strategy_drawdown": -0.013285009837393225
+      "strategy_drawdown": -0.013284819582593421
     },
     {
       "date": "2026-08-28",
-      "strategy_drawdown": -0.014608655614243293
+      "strategy_drawdown": -0.014608578716877818
     },
     {
       "date": "2026-09-04",
-      "strategy_drawdown": -0.014077539868791233
+      "strategy_drawdown": -0.01407746309529101
     },
     {
       "date": "2026-09-14",
-      "strategy_drawdown": -0.018301788471140834
+      "strategy_drawdown": -0.018301652698899384
     },
     {
       "date": "2026-09-21",
-      "strategy_drawdown": -0.01890518678597186
+      "strategy_drawdown": -0.018905121591104912
     },
     {
-      "date": "2026-09-25",
-      "strategy_drawdown": -0.01987073458534916
+      "date": "2026-09-28",
+      "strategy_drawdown": -0.021077572546312706
+    },
+    {
+      "date": "2026-10-05",
+      "strategy_drawdown": -0.018526587066456934
+    },
+    {
+      "date": "2026-10-12",
+      "strategy_drawdown": -0.017437211766572203
+    },
+    {
+      "date": "2026-10-19",
+      "strategy_drawdown": -0.01574251473784616
+    },
+    {
+      "date": "2026-10-26",
+      "strategy_drawdown": -0.013684569086716003
+    },
+    {
+      "date": "2026-11-02",
+      "strategy_drawdown": -0.010851581870926053
+    },
+    {
+      "date": "2026-11-09",
+      "strategy_drawdown": -0.009273057699250353
+    },
+    {
+      "date": "2026-11-16",
+      "strategy_drawdown": -0.01364436253172352
+    },
+    {
+      "date": "2026-11-23",
+      "strategy_drawdown": -0.009515871940342202
+    },
+    {
+      "date": "2026-12-01",
+      "strategy_drawdown": -0.017207602091007246
+    },
+    {
+      "date": "2026-12-04",
+      "strategy_drawdown": -0.014892114365307463
     }
   ]
 }
