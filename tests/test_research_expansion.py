@@ -8,7 +8,7 @@ import pytest
 from analytics.failure_modes import drawdown_events, ranked_period_returns
 from analytics.generate_outputs import gen_rebalance_log, load_rebalance_log
 from analytics.holdout_analysis import evaluate_holdout
-from analytics.rate_shock import duration_impact, scenario
+from analytics.rate_shock import DURATIONS, duration_impact, scenario
 from analytics.signal_diagnostics import build_decision_records, explain_change
 from analytics.yield_curve import align_curve_and_allocation, calculate_curve, parse_treasury_xml
 
@@ -99,7 +99,8 @@ def test_duration_basis_point_conversion(bps, expected):
 def test_rate_shock_portfolio_weighting():
     weights = {"SHY": 0.5, "IEF": 0.3, "TLT": 0.2}
     result = scenario(weights, 100)
-    assert result["portfolio_impact"] == pytest.approx(-0.5 * 0.0179 - 0.3 * 0.0686 - 0.2 * 0.1484)
+    expected = -sum(w * DURATIONS[t]["years"] / 100 for t, w in weights.items())
+    assert result["portfolio_impact"] == pytest.approx(expected)
     with pytest.raises(ValueError):
         scenario({"SHY": 1, "IEF": 1, "TLT": 0}, 100)
 

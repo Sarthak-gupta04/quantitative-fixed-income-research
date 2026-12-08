@@ -263,17 +263,65 @@ def compute_weights(
 # Rebalance dates
 # ---------------------------------------------------------------------------
 
-def get_rebalance_dates(date_index: pd.DatetimeIndex) -> pd.DatetimeIndex:
+def is_complete_final_month(date_index: pd.DatetimeIndex) -> bool:
+    """True when the last date in ``date_index`` is its month's last weekday.
+
+    A snapshot that stops part-way through a month (for example on the 4th)
+    has not yet seen that month's final trading day, so the month must not be
+    treated as rebalanced.  The check uses weekdays (``BMonthEnd``), not an
+    exchange calendar: when a month's last weekday is a market holiday (for
+    example Good Friday or Memorial Day falling on the 29th-31st) and the data
+    ends on the trading day before it, the final month is conservatively
+    treated as incomplete.  Only the final month of a snapshot is affected.
     """
-    Returns the last trading day of each calendar month within date_index.
+    if len(date_index) == 0:
+        return False
+    last = pd.Timestamp(date_index[-1]).normalize()
+    return last >= last + pd.offsets.BMonthEnd(0)
+
+
+def get_rebalance_dates(
+    date_index: pd.DatetimeIndex,
+    offset: int = 0,
+) -> pd.DatetimeIndex:
+    """
+    Returns one rebalance (signal) date per complete calendar month.
+
+    ``offset = 0`` selects the last trading day of each month (the published
+    rule); ``offset = k`` selects the (k+1)-th last trading day, which is used
+    only to measure how much the results depend on the choice of day
+    ("timing luck").  A final month that is not yet complete is excluded, so
+    a snapshot ending mid-month never reports a month-end signal it has not
+    seen.
 
     These are the dates on which signals are computed and weights are set.
     The weights become effective on the NEXT trading day (applied in backtest
     via a 1-day forward shift).
     """
-    series = pd.Series(date_index, index=date_index)
-    rebalance = series.groupby(series.dt.to_period("M")).last()
-    return pd.DatetimeIndex(rebalance.values)
+    if offset < 0:
+        raise ValueError("Rebalance offset must be non-negative.")
+    index = pd.DatetimeIndex(date_index)
+    if len(index) == 0:
+        return index
+    months = index.to_period("M")
+    selected = []
+    unique_months = months.unique()
+    for position, month in enumerate(unique_months):
+        is_last_month = position == len(unique_months) - 1
+        if is_last_month and not is_complete_final_month(index):
+            continue
+        days = index[months == month]
+        # The first month of a sample can be partial at its start; it only
+        # matters during indicator warm-up and is kept as before.
+        if offset >= len(days):
+            if position == 0:
+                continue
+            raise ValueError(
+                f"Rebalance offset {offset} needs at least {offset + 1} trading days; "
+                f"{month} has {len(days)}."
+            )
+        selected.append(days[len(days) - 1 - offset])
+    return pd.DatetimeIndex(selected)
 
 
 # ---------------------------------------------------------------------------

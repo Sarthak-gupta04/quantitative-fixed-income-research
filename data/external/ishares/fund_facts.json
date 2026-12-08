@@ -1,0 +1,65 @@
+{
+  "source": "Parsed from the iShares product-page snapshots in this folder.",
+  "funds": {
+    "SHY": {
+      "effective_duration_years": 1.83,
+      "effective_duration_years_as_of": "Dec 03, 2026",
+      "weighted_avg_maturity_years": 1.94,
+      "weighted_avg_maturity_years_as_of": "Dec 03, 2026",
+      "avg_yield_to_maturity_pct": 4.86,
+      "avg_yield_to_maturity_pct_as_of": "Dec 03, 2026",
+      "trailing_12m_yield_pct": 3.63,
+      "trailing_12m_yield_pct_as_of": "Dec 03, 2026",
+      "expense_ratio_pct": 0.15,
+      "expense_ratio_pct_as_of": null,
+      "number_of_holdings": 88.0,
+      "number_of_holdings_as_of": "Dec 04, 2026",
+      "inception": "Jul 22, 2002"
+    },
+    "IEF": {
+      "effective_duration_years": 6.93,
+      "effective_duration_years_as_of": "Dec 04, 2026",
+      "weighted_avg_maturity_years": 8.5,
+      "weighted_avg_maturity_years_as_of": "Dec 04, 2026",
+      "avg_yield_to_maturity_pct": 4.97,
+      "avg_yield_to_maturity_pct_as_of": "Dec 04, 2026",
+      "trailing_12m_yield_pct": 4.14,
+      "trailing_12m_yield_pct_as_of": "Dec 03, 2026",
+      "expense_ratio_pct": 0.15,
+      "expense_ratio_pct_as_of": null,
+      "number_of_holdings": 14.0,
+      "number_of_holdings_as_of": "Dec 04, 2026",
+      "inception": "Jul 22, 2002"
+    },
+    "TLT": {
+      "effective_duration_years": 14.88,
+      "effective_duration_years_as_of": "Dec 03, 2026",
+      "weighted_avg_maturity_years": 26.07,
+      "weighted_avg_maturity_years_as_of": "Dec 03, 2026",
+      "avg_yield_to_maturity_pct": 5.48,
+      "avg_yield_to_maturity_pct_as_of": "Dec 03, 2026",
+      "trailing_12m_yield_pct": 4.9,
+      "trailing_12m_yield_pct_as_of": "Dec 03, 2026",
+      "expense_ratio_pct": 0.15,
+      "expense_ratio_pct_as_of": null,
+      "number_of_holdings": 41.0,
+      "number_of_holdings_as_of": "Dec 04, 2026",
+      "inception": "Jul 22, 2002"
+    },
+    "AGG": {
+      "effective_duration_years": 5.71,
+      "effective_duration_years_as_of": "Dec 04, 2026",
+      "weighted_avg_maturity_years": 8.17,
+      "weighted_avg_maturity_years_as_of": "Dec 04, 2026",
+      "avg_yield_to_maturity_pct": 5.38,
+      "avg_yield_to_maturity_pct_as_of": "Dec 04, 2026",
+      "trailing_12m_yield_pct": 4.2,
+      "trailing_12m_yield_pct_as_of": "Dec 03, 2026",
+      "expense_ratio_pct": 0.03,
+      "expense_ratio_pct_as_of": null,
+      "number_of_holdings": 13478.0,
+      "number_of_holdings_as_of": "Dec 04, 2026",
+      "inception": "Sep 22, 2003"
+    }
+  }
+}

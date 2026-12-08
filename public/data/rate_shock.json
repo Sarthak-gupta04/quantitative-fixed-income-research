@@ -3,50 +3,50 @@
     "label": "Illustrative duration-based scenario, not a historical forecast",
     "formula": "Approximate price return = -effective duration in years \u00d7 parallel yield change in decimal units",
     "duration_definition": "Issuer-published effective duration",
-    "duration_as_of": "2026-09-25",
-    "source_retrieved_at_utc": "2026-09-28T06:35:22.645149+00:00",
+    "duration_as_of": "2026-12-04",
+    "source_retrieved_at_utc": "2026-12-08T05:40:22.758107+00:00",
     "limitations": "Current issuer durations are applied to both model allocations. No historical duration, convexity, income, spread, tax, transaction cost, or rebalancing effect is modeled."
   },
   "durations": {
     "SHY": {
-      "years": 1.79,
+      "years": 1.83,
       "source": "https://www.ishares.com/us/products/239452/ishares-1-3-year-treasury-bond-etf"
     },
     "IEF": {
-      "years": 6.86,
+      "years": 6.93,
       "source": "https://www.ishares.com/us/products/239456/ishares-710-year-treasury-bond-etf"
     },
     "TLT": {
-      "years": 14.84,
+      "years": 14.88,
       "source": "https://www.ishares.com/us/products/239454/ishares-20-year-treasury-bond-etf"
     }
   },
   "allocations": {
     "current_model_target": {
-      "as_of": "2026-09-25",
+      "as_of": "2026-12-04",
       "weights": {
-        "SHY": 1.0,
-        "IEF": 0.0,
-        "TLT": 0.0
+        "SHY": 0.6487692673218182,
+        "IEF": 0.22272516652963675,
+        "TLT": 0.1285055661485451
       },
       "scenarios": [
         {
           "shock_bps": -100,
           "asset_impact": {
-            "SHY": 0.0179,
-            "IEF": 0.06860000000000001,
-            "TLT": 0.1484
+            "SHY": 0.0183,
+            "IEF": 0.0693,
+            "TLT": 0.14880000000000002
           },
-          "portfolio_impact": 0.0179
+          "portfolio_impact": 0.046428959875396615
         },
         {
           "shock_bps": -50,
           "asset_impact": {
-            "SHY": 0.00895,
-            "IEF": 0.034300000000000004,
-            "TLT": 0.0742
+            "SHY": 0.00915,
+            "IEF": 0.03465,
+            "TLT": 0.07440000000000001
           },
-          "portfolio_impact": 0.00895
+          "portfolio_impact": 0.023214479937698308
         },
         {
           "shock_bps": 0,
@@ -60,48 +60,48 @@
         {
           "shock_bps": 50,
           "asset_impact": {
-            "SHY": -0.00895,
-            "IEF": -0.034300000000000004,
-            "TLT": -0.0742
+            "SHY": -0.00915,
+            "IEF": -0.03465,
+            "TLT": -0.07440000000000001
           },
-          "portfolio_impact": -0.00895
+          "portfolio_impact": -0.023214479937698308
         },
         {
           "shock_bps": 100,
           "asset_impact": {
-            "SHY": -0.0179,
-            "IEF": -0.06860000000000001,
-            "TLT": -0.1484
+            "SHY": -0.0183,
+            "IEF": -0.0693,
+            "TLT": -0.14880000000000002
           },
-          "portfolio_impact": -0.0179
+          "portfolio_impact": -0.046428959875396615
         }
       ]
     },
     "latest_effective": {
-      "as_of": "2026-09-25",
+      "as_of": "2026-12-04",
       "weights": {
-        "SHY": 1.0,
+        "SHY": 0.846842908994533,
         "IEF": 0.0,
-        "TLT": 0.0
+        "TLT": 0.153157091005467
       },
       "scenarios": [
         {
           "shock_bps": -100,
           "asset_impact": {
-            "SHY": 0.0179,
-            "IEF": 0.06860000000000001,
-            "TLT": 0.1484
+            "SHY": 0.0183,
+            "IEF": 0.0693,
+            "TLT": 0.14880000000000002
           },
-          "portfolio_impact": 0.0179
+          "portfolio_impact": 0.03828700037621345
         },
         {
           "shock_bps": -50,
           "asset_impact": {
-            "SHY": 0.00895,
-            "IEF": 0.034300000000000004,
-            "TLT": 0.0742
+            "SHY": 0.00915,
+            "IEF": 0.03465,
+            "TLT": 0.07440000000000001
           },
-          "portfolio_impact": 0.00895
+          "portfolio_impact": 0.019143500188106725
         },
         {
           "shock_bps": 0,
@@ -115,20 +115,20 @@
         {
           "shock_bps": 50,
           "asset_impact": {
-            "SHY": -0.00895,
-            "IEF": -0.034300000000000004,
-            "TLT": -0.0742
+            "SHY": -0.00915,
+            "IEF": -0.03465,
+            "TLT": -0.07440000000000001
           },
-          "portfolio_impact": -0.00895
+          "portfolio_impact": -0.019143500188106725
         },
         {
           "shock_bps": 100,
           "asset_impact": {
-            "SHY": -0.0179,
-            "IEF": -0.06860000000000001,
-            "TLT": -0.1484
+            "SHY": -0.0183,
+            "IEF": -0.0693,
+            "TLT": -0.14880000000000002
           },
-          "portfolio_impact": -0.0179
+          "portfolio_impact": -0.03828700037621345
         }
       ]
     }

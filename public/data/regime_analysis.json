@@ -1,5 +1,5 @@
 {
-  "analysis_timestamp_utc": "2026-09-27T19:58:44.315054+00:00",
+  "analysis_timestamp_utc": "2026-12-08T05:40:09.521591+00:00",
   "methodology": {
     "period_definition": "Calendar-date intervals, included only when the common strategy/benchmark evaluation data covers the full interval.",
     "return_convention": "Compounded daily net strategy and benchmark returns, each rebased to NAV 1.0 immediately before the period's first return.",
@@ -15,15 +15,15 @@
       "actual_start_date": "2007-01-03",
       "actual_end_date": "2009-12-31",
       "trading_days": 756,
-      "strategy_return": 0.16607314374661852,
-      "benchmark_return": 0.184309890169841,
-      "strategy_annualized_volatility": 0.03903375126092913,
-      "benchmark_annualized_volatility": 0.08067745117314176,
-      "strategy_maximum_drawdown": -0.03342616949664989,
+      "strategy_return": 0.16607600640998355,
+      "benchmark_return": 0.18430966136245952,
+      "strategy_annualized_volatility": 0.039033547500829505,
+      "benchmark_annualized_volatility": 0.08067757816557863,
+      "strategy_maximum_drawdown": -0.033426569578489884,
       "average_allocation": {
-        "SHY": 0.8029876435888269,
-        "IEF": 0.1324969493821709,
-        "TLT": 0.06451540702900214
+        "SHY": 0.8029911161296737,
+        "IEF": 0.13249456830344492,
+        "TLT": 0.06451431556688136
       },
       "beginning_allocation": {
         "SHY": 1.0,
@@ -31,13 +31,13 @@
         "TLT": 0.0
       },
       "ending_allocation": {
-        "SHY": 0.811254598610849,
-        "IEF": 0.1274349135073914,
-        "TLT": 0.0613104878817596
+        "SHY": 0.811342600570581,
+        "IEF": 0.127374050629583,
+        "TLT": 0.061283348799836
       },
       "number_of_rebalances": 36,
       "defensive_shy_allocation": {
-        "average_weight": 0.8029876435888269,
+        "average_weight": 0.8029911161296737,
         "fully_defensive_trading_days": 252,
         "fully_defensive_fraction": 0.3333333333333333
       }
@@ -50,15 +50,15 @@
       "actual_start_date": "2020-01-02",
       "actual_end_date": "2020-12-31",
       "trading_days": 253,
-      "strategy_return": 0.043712037871970866,
-      "benchmark_return": 0.0747613705970287,
-      "strategy_annualized_volatility": 0.03279481397556157,
-      "benchmark_annualized_volatility": 0.08356888952198409,
-      "strategy_maximum_drawdown": -0.026874072615667655,
+      "strategy_return": 0.04371385605145006,
+      "benchmark_return": 0.07476056251914609,
+      "strategy_annualized_volatility": 0.03279724464405795,
+      "benchmark_annualized_volatility": 0.08356883733959058,
+      "strategy_maximum_drawdown": -0.026875837469260144,
       "average_allocation": {
-        "SHY": 0.8842604759955033,
-        "IEF": 0.09044575358147396,
-        "TLT": 0.02529377042302278
+        "SHY": 0.8842528912543571,
+        "IEF": 0.09045144991641701,
+        "TLT": 0.0252956588292257
       },
       "beginning_allocation": {
         "SHY": 1.0,
@@ -72,7 +72,7 @@
       },
       "number_of_rebalances": 12,
       "defensive_shy_allocation": {
-        "average_weight": 0.8842604759955033,
+        "average_weight": 0.8842528912543571,
         "fully_defensive_trading_days": 63,
         "fully_defensive_fraction": 0.2490118577075099
       }
@@ -85,20 +85,20 @@
       "actual_start_date": "2022-01-03",
       "actual_end_date": "2022-12-30",
       "trading_days": 251,
-      "strategy_return": -0.048227885846391816,
-      "benchmark_return": -0.1302159920983329,
-      "strategy_annualized_volatility": 0.02583306966604505,
-      "benchmark_annualized_volatility": 0.08013755242506,
-      "strategy_maximum_drawdown": -0.05904413045852874,
+      "strategy_return": -0.048228815948524906,
+      "benchmark_return": -0.13021653948254264,
+      "strategy_annualized_volatility": 0.02583365985290073,
+      "benchmark_annualized_volatility": 0.08013765281744847,
+      "strategy_maximum_drawdown": -0.059045212427546456,
       "average_allocation": {
-        "SHY": 0.9672320385351604,
-        "IEF": 0.028832359443232577,
-        "TLT": 0.003935602021607092
+        "SHY": 0.9672270159476197,
+        "IEF": 0.028836246330069044,
+        "TLT": 0.003936737722311123
       },
       "beginning_allocation": {
-        "SHY": 0.8112798975333301,
-        "IEF": 0.1393282970955009,
-        "TLT": 0.049391805371169
+        "SHY": 0.8112258534877096,
+        "IEF": 0.1393680880972857,
+        "TLT": 0.0494060584150046
       },
       "ending_allocation": {
         "SHY": 1.0,
@@ -107,7 +107,7 @@
       },
       "number_of_rebalances": 12,
       "defensive_shy_allocation": {
-        "average_weight": 0.9672320385351604,
+        "average_weight": 0.9672270159476197,
         "fully_defensive_trading_days": 208,
         "fully_defensive_fraction": 0.8286852589641435
       }
@@ -120,15 +120,15 @@
       "actual_start_date": "2025-01-02",
       "actual_end_date": "2025-12-31",
       "trading_days": 250,
-      "strategy_return": 0.047662392321970115,
-      "benchmark_return": 0.07191763570154297,
-      "strategy_annualized_volatility": 0.02421081301576695,
-      "benchmark_annualized_volatility": 0.04550724857320733,
-      "strategy_maximum_drawdown": -0.01344726376643679,
+      "strategy_return": 0.047663301607967945,
+      "benchmark_return": 0.07191795385914923,
+      "strategy_annualized_volatility": 0.024210262491039473,
+      "benchmark_annualized_volatility": 0.04550686519093859,
+      "strategy_maximum_drawdown": -0.01344648607135246,
       "average_allocation": {
-        "SHY": 0.7925339129218316,
-        "IEF": 0.15811623508628506,
-        "TLT": 0.049349851991883235
+        "SHY": 0.7925374472742575,
+        "IEF": 0.15811484852812402,
+        "TLT": 0.04934770419761856
       },
       "beginning_allocation": {
         "SHY": 1.0,
@@ -136,13 +136,13 @@
         "TLT": 0.0
       },
       "ending_allocation": {
-        "SHY": 0.7420075458063813,
-        "IEF": 0.175705623815201,
-        "TLT": 0.0822868303784176
+        "SHY": 0.7420311542086474,
+        "IEF": 0.1756914425666986,
+        "TLT": 0.0822774032246538
       },
       "number_of_rebalances": 12,
       "defensive_shy_allocation": {
-        "average_weight": 0.7925339129218316,
+        "average_weight": 0.7925374472742575,
         "fully_defensive_trading_days": 39,
         "fully_defensive_fraction": 0.156
       }

@@ -8,33 +8,34 @@
       "annualization_factor": 252,
       "transaction_cost_rate": 0.0002,
       "signal_to_weight_lag": 1,
-      "min_realized_volatility": 1e-06
+      "min_realized_volatility": 1e-06,
+      "rebalance_offset": 0
     },
     "note": "Pre-specified parameters were not fitted or tuned. Full-history warm-up is retained for later-period signals; each period NAV is rebased to one at the preceding trading date."
   },
   "periods": {
     "full": {
       "start_date": "2004-01-02",
-      "end_date": "2026-09-25",
+      "end_date": "2026-12-04",
       "nav_base_date": "2003-12-31",
-      "trading_days": 5719,
+      "trading_days": 5768,
       "strategy": {
-        "cumulative_return": 0.6635845043493718,
-        "cagr": 0.022680660063817415,
-        "annualized_volatility": 0.02543960436682316,
-        "sharpe_ratio": 0.8943412974952794,
-        "maximum_drawdown": -0.07075803707930117,
-        "monthly_win_rate": 0.6153846153846154,
-        "one_way_turnover": 20.842597196612353,
-        "number_of_rebalances": 273
+        "cumulative_return": 0.6720462420052373,
+        "cagr": 0.022712504023121305,
+        "annualized_volatility": 0.025431912529472918,
+        "sharpe_ratio": 0.8958288108342388,
+        "maximum_drawdown": -0.07075870593438427,
+        "monthly_win_rate": 0.6159420289855072,
+        "one_way_turnover": 20.99588298768158,
+        "number_of_rebalances": 276
       },
       "benchmark": {
-        "cumulative_return": 0.9273977592069336,
-        "cagr": 0.029335324611632574,
-        "annualized_volatility": 0.0516901704860718,
-        "sharpe_ratio": 0.5853349674910582,
-        "maximum_drawdown": -0.18432930635062472,
-        "monthly_win_rate": 0.5860805860805861,
+        "cumulative_return": 0.9505070507974982,
+        "cagr": 0.02961852576780344,
+        "annualized_volatility": 0.05168977172938949,
+        "sharpe_ratio": 0.5906610129322641,
+        "maximum_drawdown": -0.1843296141767945,
+        "monthly_win_rate": 0.5869565217391305,
         "one_way_turnover": 0.0,
         "number_of_rebalances": 0
       }
@@ -45,21 +46,21 @@
       "nav_base_date": "2003-12-31",
       "trading_days": 4027,
       "strategy": {
-        "cumulative_return": 0.516323484632595,
-        "cagr": 0.026392620700265157,
-        "annualized_volatility": 0.02454776696970264,
-        "sharpe_ratio": 1.0735314712755577,
-        "maximum_drawdown": -0.033426169496651115,
+        "cumulative_return": 0.5163324164185741,
+        "cagr": 0.026392999036275455,
+        "annualized_volatility": 0.02454752520144611,
+        "sharpe_ratio": 1.0735568213234603,
+        "maximum_drawdown": -0.033426569578491105,
         "monthly_win_rate": 0.6197916666666666,
-        "one_way_turnover": 14.180477223745083,
+        "one_way_turnover": 14.180247790255322,
         "number_of_rebalances": 192
       },
       "benchmark": {
-        "cumulative_return": 0.8701428840421852,
-        "cagr": 0.03995194648238476,
-        "annualized_volatility": 0.04612461052439606,
-        "sharpe_ratio": 0.8725605327418519,
-        "maximum_drawdown": -0.12835330778504528,
+        "cumulative_return": 0.8701430330323883,
+        "cagr": 0.03995195166698284,
+        "annualized_volatility": 0.04612457596737696,
+        "sharpe_ratio": 0.8725612626141916,
+        "maximum_drawdown": -0.12835362470564604,
         "monthly_win_rate": 0.6145833333333334,
         "one_way_turnover": 0.0,
         "number_of_rebalances": 0
@@ -67,26 +68,26 @@
     },
     "holdout": {
       "start_date": "2020-01-02",
-      "end_date": "2026-09-25",
+      "end_date": "2026-12-04",
       "nav_base_date": "2019-12-31",
-      "trading_days": 1692,
+      "trading_days": 1741,
       "strategy": {
-        "cumulative_return": 0.09711715290913725,
-        "cagr": 0.013900012523863081,
-        "annualized_volatility": 0.027445969622503702,
-        "sharpe_ratio": 0.516686354954365,
-        "maximum_drawdown": -0.07075803707930206,
-        "monthly_win_rate": 0.6049382716049383,
-        "one_way_turnover": 6.662119972867274,
-        "number_of_rebalances": 81
+        "cumulative_return": 0.10269108798349214,
+        "cagr": 0.014249866350452445,
+        "annualized_volatility": 0.027368565462143942,
+        "sharpe_ratio": 0.5306775206793439,
+        "maximum_drawdown": -0.07075870593438438,
+        "monthly_win_rate": 0.6071428571428571,
+        "one_way_turnover": 6.815635197426256,
+        "number_of_rebalances": 84
       },
       "benchmark": {
-        "cumulative_return": 0.030615241034955165,
-        "cagr": 0.004501412057439591,
-        "annualized_volatility": 0.0629792080918982,
-        "sharpe_ratio": 0.10286817120208537,
-        "maximum_drawdown": -0.18432930635062172,
-        "monthly_win_rate": 0.5185185185185185,
+        "cumulative_return": 0.042972123706920495,
+        "cagr": 0.006108622813829179,
+        "annualized_volatility": 0.06268989727571932,
+        "sharpe_ratio": 0.12855457034677784,
+        "maximum_drawdown": -0.1843296141767945,
+        "monthly_win_rate": 0.5238095238095238,
         "one_way_turnover": 0.0,
         "number_of_rebalances": 0
       }

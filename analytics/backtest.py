@@ -415,9 +415,16 @@ def assert_no_lookahead(
     """
     if signal_to_weight_lag != 1:
         raise NotImplementedError("The timing audit currently supports a one-trading-day execution lag only.")
+    # Warm-up: until every momentum and volatility input exists, a target can
+    # be the defensive fallback (e.g. when the volatility window is longer
+    # than the momentum window).  Those months are never evaluated, so the
+    # audit starts at the first signal date with complete inputs.
+    complete = momentum[TICKERS].notna().all(axis=1) & realized_volatility[TICKERS].notna().all(axis=1)
+    first_complete = complete[complete].index.min() if complete.any() else None
     valid_signal_dates = [
         date for date in rebalance_dates
         if date in target_weights.index and _is_fully_invested(target_weights.loc[date])
+        and first_complete is not None and date >= first_complete
     ]
     for position, signal_date in enumerate(valid_signal_dates):
         effective_date = _next_trading_date(signal_date, returns_index)
@@ -465,7 +472,7 @@ def run_backtest(
         rvol,
         min_realized_volatility=parameters.min_realized_volatility,
     )
-    rebalance_dates = get_rebalance_dates(prices.index)
+    rebalance_dates = get_rebalance_dates(prices.index, offset=parameters.rebalance_offset)
     active_weights = build_active_weights(
         target_weights,
         rebalance_dates,

@@ -59,3 +59,8 @@ desktop.ini
 .idea/
 *.swp
 *.swo
+
+# --- External source snapshots ---
+# iShares product pages are large, script-heavy HTML; their SHA-256 hashes are
+# kept in data/external/manifest.json and the parsed facts in fund_facts.json.
+data/external/ishares/*.html

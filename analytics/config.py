@@ -39,8 +39,10 @@ DEFENSIVE_ASSET = "SHY"
 # Intended start of backtest history.  The actual first date will be later
 # once warm-up periods and common sample alignment are applied.
 DESIRED_START = "2003-10-01"
-# End date: None → use latest date available from yfinance
-DESIRED_END = None
+# End date (exclusive, yfinance convention). Pinned so the published snapshot
+# is reproducible and cannot include a partial trading day.
+# Set to None to use the latest date available from yfinance.
+DESIRED_END = "2026-12-05"  # last included trading day: 2026-12-04
 
 # ---------------------------------------------------------------------------
 # Strategy parameters (all configurable)
@@ -88,6 +90,9 @@ class StrategyParameters:
     transaction_cost_rate: float = TRANSACTION_COST_RATE
     signal_to_weight_lag: int = SIGNAL_TO_WEIGHT_LAG
     min_realized_volatility: float = MIN_REALIZED_VOLATILITY
+    # 0 = last trading day of the month (published rule); k = (k+1)-th last.
+    # Non-zero values exist only for the rebalance-day ("timing luck") study.
+    rebalance_offset: int = 0
 
 
 DEFAULT_STRATEGY_PARAMETERS = StrategyParameters()

@@ -1,9 +1,9 @@
 {
-  "analysis_timestamp_utc": "2026-09-27T20:01:51.103462+00:00",
+  "analysis_timestamp_utc": "2026-12-08T05:40:09.203649+00:00",
   "methodology": {
     "purpose": "Pre-specified descriptive sensitivity analysis; no configuration is selected or optimised.",
     "common_evaluation_start_date": "2004-03-01",
-    "common_evaluation_end_date": "2026-09-25",
+    "common_evaluation_end_date": "2026-12-04",
     "baseline_configuration_id": "mom_60_vol_20",
     "baseline_parameters": {
       "momentum_window_days": 60,
@@ -28,17 +28,17 @@
       },
       "native_first_investable_date": "2003-12-01",
       "evaluation_start_date": "2004-03-01",
-      "evaluation_end_date": "2026-09-25",
+      "evaluation_end_date": "2026-12-04",
       "metrics": {
-        "cumulative_return": 0.5919973611441602,
-        "cagr": 0.020844078201714744,
-        "annualized_volatility": 0.025123933516710484,
-        "sharpe_ratio": 0.8337115294250527,
-        "maximum_drawdown": -0.06920866842395146,
-        "monthly_win_rate": 0.6125461254612546,
-        "total_trading_notional": 49.607546164175396,
-        "total_one_way_turnover": 24.803773082087698,
-        "number_of_rebalances": 271
+        "cumulative_return": 0.5987623285188053,
+        "cagr": 0.020854361307731883,
+        "annualized_volatility": 0.02516689544225809,
+        "sharpe_ratio": 0.8327319083849483,
+        "maximum_drawdown": -0.06920981511298907,
+        "monthly_win_rate": 0.6131386861313869,
+        "total_trading_notional": 50.27405982142055,
+        "total_one_way_turnover": 25.137029910710275,
+        "number_of_rebalances": 274
       }
     },
     {
@@ -52,17 +52,17 @@
       },
       "native_first_investable_date": "2003-12-01",
       "evaluation_start_date": "2004-03-01",
-      "evaluation_end_date": "2026-09-25",
+      "evaluation_end_date": "2026-12-04",
       "metrics": {
-        "cumulative_return": 0.6081730857224341,
-        "cagr": 0.02130204431496141,
-        "annualized_volatility": 0.025080456112048982,
-        "sharpe_ratio": 0.8529979981852148,
-        "maximum_drawdown": -0.0697343786641974,
-        "monthly_win_rate": 0.6162361623616236,
-        "total_trading_notional": 46.63409405022338,
-        "total_one_way_turnover": 23.31704702511169,
-        "number_of_rebalances": 271
+        "cumulative_return": 0.6152452611421677,
+        "cagr": 0.0213150471547916,
+        "annualized_volatility": 0.025125411539509524,
+        "sharpe_ratio": 0.8520238121379048,
+        "maximum_drawdown": -0.06973495303565169,
+        "monthly_win_rate": 0.6167883211678832,
+        "total_trading_notional": 47.292256642295754,
+        "total_one_way_turnover": 23.646128321147877,
+        "number_of_rebalances": 274
       }
     },
     {
@@ -76,17 +76,17 @@
       },
       "native_first_investable_date": "2004-01-02",
       "evaluation_start_date": "2004-03-01",
-      "evaluation_end_date": "2026-09-25",
+      "evaluation_end_date": "2026-12-04",
       "metrics": {
-        "cumulative_return": 0.6401284117781301,
-        "cagr": 0.02219396637010962,
-        "annualized_volatility": 0.025340509063724603,
-        "sharpe_ratio": 0.8789530678435016,
-        "maximum_drawdown": -0.0707580370793025,
-        "monthly_win_rate": 0.6125461254612546,
-        "total_trading_notional": 40.561654400926955,
-        "total_one_way_turnover": 20.280827200463477,
-        "number_of_rebalances": 271
+        "cumulative_return": 0.6484708747042913,
+        "cagr": 0.02223017459315435,
+        "annualized_volatility": 0.02533356224165316,
+        "sharpe_ratio": 0.880585735590371,
+        "maximum_drawdown": -0.07075870593438449,
+        "monthly_win_rate": 0.6131386861313869,
+        "total_trading_notional": 40.86826327809444,
+        "total_one_way_turnover": 20.43413163904722,
+        "number_of_rebalances": 274
       }
     },
     {
@@ -100,17 +100,17 @@
       },
       "native_first_investable_date": "2004-01-02",
       "evaluation_start_date": "2004-03-01",
-      "evaluation_end_date": "2026-09-25",
+      "evaluation_end_date": "2026-12-04",
       "metrics": {
-        "cumulative_return": 0.6604641780113938,
-        "cagr": 0.022752961921577386,
-        "annualized_volatility": 0.025280243429816274,
-        "sharpe_ratio": 0.9026157817628335,
-        "maximum_drawdown": -0.07114171151096849,
-        "monthly_win_rate": 0.6162361623616236,
-        "total_trading_notional": 36.12944453715357,
-        "total_one_way_turnover": 18.064722268576784,
-        "number_of_rebalances": 271
+        "cumulative_return": 0.6691519073840293,
+        "cagr": 0.022790925962480557,
+        "annualized_volatility": 0.025269944356967666,
+        "sharpe_ratio": 0.9044426243951035,
+        "maximum_drawdown": -0.07114182377542111,
+        "monthly_win_rate": 0.6167883211678832,
+        "total_trading_notional": 36.40166499335718,
+        "total_one_way_turnover": 18.20083249667859,
+        "number_of_rebalances": 274
       }
     },
     {
@@ -124,17 +124,17 @@
       },
       "native_first_investable_date": "2004-03-01",
       "evaluation_start_date": "2004-03-01",
-      "evaluation_end_date": "2026-09-25",
+      "evaluation_end_date": "2026-12-04",
       "metrics": {
-        "cumulative_return": 0.5769470840030257,
-        "cagr": 0.020413964532846496,
-        "annualized_volatility": 0.02591670370620028,
-        "sharpe_ratio": 0.7927259159056215,
-        "maximum_drawdown": -0.06333195573444761,
-        "monthly_win_rate": 0.6014760147601476,
-        "total_trading_notional": 40.09826960261469,
-        "total_one_way_turnover": 20.049134801307346,
-        "number_of_rebalances": 271
+        "cumulative_return": 0.585257873446889,
+        "cagr": 0.020473525008840365,
+        "annualized_volatility": 0.02589835105460379,
+        "sharpe_ratio": 0.7955234311282574,
+        "maximum_drawdown": -0.06333211058151111,
+        "monthly_win_rate": 0.6021897810218978,
+        "total_trading_notional": 40.57975596732193,
+        "total_one_way_turnover": 20.289877983660965,
+        "number_of_rebalances": 274
       }
     },
     {
@@ -148,43 +148,43 @@
       },
       "native_first_investable_date": "2004-03-01",
       "evaluation_start_date": "2004-03-01",
-      "evaluation_end_date": "2026-09-25",
+      "evaluation_end_date": "2026-12-04",
       "metrics": {
-        "cumulative_return": 0.5905951914132648,
-        "cagr": 0.020804170869245908,
-        "annualized_volatility": 0.025889953683739027,
-        "sharpe_ratio": 0.8082867302898197,
-        "maximum_drawdown": -0.06237281363770031,
-        "monthly_win_rate": 0.6051660516605166,
-        "total_trading_notional": 36.10180600036506,
-        "total_one_way_turnover": 18.05090300018253,
-        "number_of_rebalances": 271
+        "cumulative_return": 0.5990927942683206,
+        "cagr": 0.02086364210206404,
+        "annualized_volatility": 0.02586997059542977,
+        "sharpe_ratio": 0.811143437112088,
+        "maximum_drawdown": -0.06237208474538358,
+        "monthly_win_rate": 0.6058394160583942,
+        "total_trading_notional": 36.54998832205377,
+        "total_one_way_turnover": 18.274994161026886,
+        "number_of_rebalances": 274
       }
     }
   ],
   "interpretation": {
     "metric_ranges": {
       "cagr": {
-        "minimum": 0.020413964532846496,
-        "maximum": 0.022752961921577386
+        "minimum": 0.020473525008840365,
+        "maximum": 0.022790925962480557
       },
       "annualized_volatility": {
-        "minimum": 0.025080456112048982,
-        "maximum": 0.02591670370620028
+        "minimum": 0.025125411539509524,
+        "maximum": 0.02589835105460379
       },
       "sharpe_ratio": {
-        "minimum": 0.7927259159056215,
-        "maximum": 0.9026157817628335
+        "minimum": 0.7955234311282574,
+        "maximum": 0.9044426243951035
       },
       "maximum_drawdown": {
-        "minimum": -0.07114171151096849,
-        "maximum": -0.06237281363770031
+        "minimum": -0.07114182377542111,
+        "maximum": -0.06237208474538358
       },
       "monthly_win_rate": {
-        "minimum": 0.6014760147601476,
-        "maximum": 0.6162361623616236
+        "minimum": 0.6021897810218978,
+        "maximum": 0.6167883211678832
       }
     },
-    "summary": "Across the six pre-specified configurations, CAGR ranged from 2.04% to 2.28%, annualized volatility from 2.51% to 2.59%, and maximum drawdown from -7.11% to -6.24%. The baseline is reported as one row within these ranges. Results varied across reasonable parameter choices; this descriptive table does not identify, select, or optimise a winning configuration."
+    "summary": "Across the six pre-specified configurations, CAGR ranged from 2.05% to 2.28%, annualized volatility from 2.51% to 2.59%, and maximum drawdown from -7.11% to -6.24%. The baseline is reported as one row within these ranges. Results varied across reasonable parameter choices; this descriptive table does not identify, select, or optimise a winning configuration."
   }
 }

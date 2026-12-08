@@ -7,7 +7,7 @@ Usage:
     python run_pipeline.py
 
 Steps:
-    1. Download raw data (yfinance)
+    1. Load raw prices (committed Yahoo snapshot; --live re-downloads)
     2. Clean and validate data
     3. Compute signals (momentum, volatility, weights)
     4. Run backtest
@@ -25,6 +25,8 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
+# Prices come from the committed snapshot unless --live is passed.
+LIVE = "--live" in sys.argv[1:]
 SCRIPTS = [
     ROOT / "analytics" / "download_data.py",
     ROOT / "analytics" / "clean_data.py",
@@ -43,7 +45,7 @@ def run_step(script: Path) -> None:
     print(f"Running: {script.name}")
     print('='*60)
     result = subprocess.run(
-        [sys.executable, str(script)],
+        [sys.executable, str(script), *(["--live"] if LIVE and script.name == "download_data.py" else [])],
         cwd=str(ROOT),
         capture_output=False,
     )
