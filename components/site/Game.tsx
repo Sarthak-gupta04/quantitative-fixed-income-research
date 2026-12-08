@@ -98,7 +98,7 @@ export function Game({ data }: { data: SiteData }) {
   const swing = finals.length ? Math.max(1, ...finals.map(f => Math.abs(f.v - 10000))) : 1;
 
   return (
-    <Chapter id="game" n="08" title={game.title}>
+    <Chapter id="game" n="09" title={game.title}>
       <Txt c={game.intro} className="lede" />
       <div className="panel game">
         {deck.length === 0 ? (

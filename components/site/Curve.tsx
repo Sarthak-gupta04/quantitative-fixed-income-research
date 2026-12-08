@@ -114,7 +114,7 @@ export function Curve({ data }: { data: SiteData }) {
   const step = (d: number) => { setPlaying(false); go(Math.max(0, Math.min(n - 1, Math.round(posRef.current) + d))); };
 
   return (
-    <Chapter id="curve" n="09" title="The yield curve, month by month">
+    <Chapter id="curve" n="10" title="The yield curve, month by month">
       <p className="lede">{mode === "expert"
         ? `Month-end U.S. Treasury par yields across ${data.curve.tenors.length} maturities, with the 10Y − 2Y slope, NBER recessions and the effective fed funds rate. The square-root maturity axis keeps the short end readable.`
         : `Each line shows what the U.S. government paid to borrow for one month up to 30 years. Normally longer loans pay more, so the line slopes up. When it slopes down (inverted), a recession has often followed. Watch ${Math.round(n / 12)} years go by.`}</p>

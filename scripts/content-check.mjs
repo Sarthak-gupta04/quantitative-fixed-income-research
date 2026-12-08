@@ -10,6 +10,7 @@ const context = buildContext({
   funds: read("site/funds.json"), summary: read("summary_stats.json"), meta: read("meta.json"),
   holdout: read("holdout_analysis.json"), researcherView: read("researcher_view.json"), sensitivity: read("sensitivity.json"),
   alternatives: read("site/alternatives.json"), timing: read("site/timing.json"),
+  longHistory: read("site/long_history.json"), settingsMap: read("site/settings_map.json"),
   rebalanceCount: read("rebalance_log.json").length, startDollars: read("site/growth.json").meta.start_dollars,
 });
 const { claims, ...copy } = site;

@@ -233,6 +233,8 @@ python -m analytics.site_data         # growth, metrics, crises, curve, funds, g
 python -m analytics.robustness        # PSR, Deflated Sharpe, PBO
 python -m analytics.alternatives      # the rule vs simpler alternatives, with bootstrap intervals
 python -m analytics.timing_luck       # the rule on every rebalance day of the month
+python -m analytics.long_history      # the rule on Treasuries rebuilt from yields, 1962-2026; duration; break-even cost
+python -m analytics.settings_map      # every look-back x volatility window, 2004-2026 and 1962-2003
 pytest -q                             # engine parity and content tests need Node.js >= 22.6
 ```
 
@@ -241,6 +243,10 @@ pytest -q                             # engine parity and content tests need Nod
 - `content/site.ts` holds all site copy (plain and expert versions). Numbers are
   placeholders filled from the data; every qualitative claim has a checked
   condition (`tests/test_site_content.py`).
+- `analytics/bond_proxies.py` rebuilds daily SHY/IEF/TLT-like returns from
+  Federal Reserve yields so the unchanged rule can be tested from 1962. See
+  `docs/PHASE5_LONG_HISTORY.md` for the method, the validation against the real
+  funds, and the results.
 
 ---
 

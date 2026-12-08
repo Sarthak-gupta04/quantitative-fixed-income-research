@@ -143,7 +143,7 @@ export function Lab({ data }: { data: SiteData }) {
   const ticks = baseline ? yearTicks(chartRows.map(r => r.date), 4) : [];
 
   return (
-    <Chapter id="lab" n="10" title={lab.title}>
+    <Chapter id="lab" n="11" title={lab.title}>
       <Txt c={lab.intro} className="lede" />
       <div className="lab" ref={box}>
         <form className="panel lab-controls" onSubmit={e => e.preventDefault()} aria-label="Strategy settings">

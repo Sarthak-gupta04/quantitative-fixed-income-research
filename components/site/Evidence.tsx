@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type CSSProperties } from "react";
+import { Fragment, useState, type CSSProperties } from "react";
 import type { SiteData } from "@/lib/site-data";
 import { Chapter, CountUp, DataTable, Stat, Txt, longDate, num, pct, spct, usd, useInView, useMode, useMotion } from "./ui";
 
@@ -132,10 +132,76 @@ export function Evidence({ data }: { data: SiteData }) {
         <DataTable caption="The rule on each possible trading day" head={["Trading day", "$10,000 became", "Per year", "Worst fall", "2022"]}
           rows={t.variants.map(v => [v.label, usd(v.final), pct(v.cagr, 2), pct(v.mdd, 1), spct(v.r2022, 1)])} />
       </div>
+      <SettingsMap data={data} />
       <div className="panel callout">
         <Txt c={evidence.meter} />
         <a className="button small" href="#lab">Open the lab</a>
       </div>
     </Chapter>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Did I pick lucky settings? Every look-back × volatility window, both periods.
+// ---------------------------------------------------------------------------
+function SettingsMap({ data }: { data: SiteData }) {
+  const { evidence } = data.copy.chapters;
+  const mode = useMode();
+  const motion = useMotion();
+  const S = data.settings;
+  const [panel, setPanel] = useState<"real" | "before">("real");
+  const base = { m: data.meta.momentum, v: data.meta.volatility };
+  const [sel, setSel] = useState(base);
+  const P = S.panels[panel];
+  const maxAbs = Math.max(...Object.values(S.panels).flatMap(p => p.cells.map(c => Math.abs(c.vsShort))));
+  const cell = (m: number, v: number) => P.cells.find(c => c.momentum === m && c.volatility === v)!;
+  const chosen = cell(sel.m, sel.v);
+  const [ref, seen] = useInView<HTMLDivElement>(0.3);
+  const digits = mode === "expert" ? 2 : 1;
+  const describe = (c: typeof chosen) =>
+    `Trend look-back ${c.momentum} days, volatility window ${c.volatility} days: ${pct(c.cagr, 2)} a year against ${pct(P.shortCagr, 2)} for short bonds (${spct(c.vsShort, 2)}), worst fall ${pct(c.mdd, 1)}, reward for risk vs cash ${num(c.sharpe)}.`;
+  const label = (p: "real" | "before") => `${S.panels[p].start.slice(0, 4)}–${S.panels[p].end.slice(0, 4)} · ${p === "real" ? "real funds" : "rebuilt"}`;
+  return (
+    <div className="panel">
+      <h3 className="panel-title">Did I pick lucky settings?</h3>
+      <Txt c={evidence.settings} />
+      <div className="smap-head">
+        <div className="segmented" role="group" aria-label="Period">
+          {(["real", "before"] as const).map(p => <button key={p} type="button" aria-pressed={panel === p} onClick={() => setPanel(p)}>{label(p)}</button>)}
+        </div>
+        <span className="fine" style={{ margin: 0 }}>{pct(P.shareAhead, 0)} of settings ahead of short bonds · yours ranks {P.baselineRank} of {P.cells.length}</span>
+      </div>
+      <div className={`smap${seen || !motion ? " in" : ""}`} ref={ref} style={{ "--cols": S.volatility.length } as CSSProperties}
+        role="group" aria-label={`Growth per year minus short bonds, ${label(panel)}; rows: trend look-back, columns: volatility window`}>
+        <span className="corner" aria-hidden="true">look-back ↓ · volatility →</span>
+        {S.volatility.map(v => <span key={v} className="axis" aria-hidden="true">{v}d</span>)}
+        {S.momentum.map((m, r) => (
+          <Fragment key={m}>
+            <span className="axis row" aria-hidden="true">{m}d</span>
+            {S.volatility.map((v, k) => {
+              const c = cell(m, v);
+              const share = Math.round(6 + (Math.abs(c.vsShort) / maxAbs) * 52);
+              const tone = c.vsShort >= 0 ? "var(--div-pos)" : "var(--div-neg)";
+              const isBase = m === base.m && v === base.v;
+              return (
+                <button key={v} type="button" className={isBase ? "base" : undefined} aria-pressed={sel.m === m && sel.v === v}
+                  style={{ background: `color-mix(in srgb, ${tone} ${share}%, transparent)`, "--d": `${(r + k) * 45}ms` } as CSSProperties}
+                  onClick={() => setSel({ m, v })} onPointerEnter={() => setSel({ m, v })}>
+                  <span className="sr-only">Look-back {m} days, volatility {v} days{isBase ? " (the published setting)" : ""}: </span>{spct(c.vsShort, digits).replace("%", "")}<span className="pct">%</span>
+                </button>
+              );
+            })}
+          </Fragment>
+        ))}
+      </div>
+      <p className="smap-caption" aria-hidden="true">
+        <span><span className="sw" style={{ background: "color-mix(in srgb, var(--div-pos) 50%, transparent)" }} />ahead of short bonds</span>
+        <span><span className="sw" style={{ background: "color-mix(in srgb, var(--div-neg) 50%, transparent)" }} />behind</span>
+        <span><span className="sw" style={{ boxShadow: "inset 0 0 0 2px var(--text-primary)" }} />the published 60/20 setting</span>
+      </p>
+      <p className="fine" aria-live="polite">{describe(chosen)}</p>
+      <DataTable caption={`Every setting, ${label(panel)}`} head={["Look-back", "Volatility window", "Per year", "Vs short bonds", "Worst fall", "Sharpe vs T-bills"]}
+        rows={P.cells.map(c => [`${c.momentum} days`, `${c.volatility} days`, pct(c.cagr, 2), spct(c.vsShort, 2), pct(c.mdd, 1), num(c.sharpe)])} />
+    </div>
   );
 }

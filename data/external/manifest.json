@@ -551,6 +551,42 @@
       "bytes": 2491,
       "sha256": "c162eec6c9792937f89559fcd3b7e7ad4aeb1029cf485bd562bf0c4017857919",
       "note": "Dated fund facts; expense ratio is undated on the page."
+    },
+    {
+      "file": "fred/DGS3.csv",
+      "source": "Federal Reserve Bank of St. Louis (FRED)",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS3",
+      "retrieved_at_utc": "2026-12-08T12:18:18.872395+00:00",
+      "bytes": 269364,
+      "sha256": "893feecc1e79c32a8dc9339af88924e346922c2f53827524788efbef3960137d",
+      "rows": 16939,
+      "first_date": "1962-01-02",
+      "last_date": "2026-12-04",
+      "note": "3-Year Treasury constant maturity (%); long-history bond returns"
+    },
+    {
+      "file": "fred/DGS7.csv",
+      "source": "Federal Reserve Bank of St. Louis (FRED)",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS7",
+      "retrieved_at_utc": "2026-12-08T12:18:19.333748+00:00",
+      "bytes": 238663,
+      "sha256": "95d4ec1d742ac9453ecab36c34c0b2f8b294454d9b95a4f47e0195203de19c59",
+      "rows": 14984,
+      "first_date": "1969-07-01",
+      "last_date": "2026-12-04",
+      "note": "7-Year Treasury constant maturity (%); long-history bond returns"
+    },
+    {
+      "file": "fred/DGS20.csv",
+      "source": "Federal Reserve Bank of St. Louis (FRED)",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS20",
+      "retrieved_at_utc": "2026-12-08T12:18:19.790989+00:00",
+      "bytes": 262912,
+      "sha256": "452503c44cdbc7e8ffc8479d921bbc4a79066d7a1bf9c66981880f628b29e70c",
+      "rows": 16939,
+      "first_date": "1962-01-02",
+      "last_date": "2026-12-04",
+      "note": "20-Year Treasury constant maturity (%); long-history bond returns (gap 1987-1993)"
     }
   ]
 }

@@ -12,7 +12,7 @@ export function Now({ data }: { data: SiteData }) {
   const motion = useMotion();
   const [bar, seen] = useInView<HTMLDivElement>(0.6);
   return (
-    <Chapter id="now" n="11" title={current.title}>
+    <Chapter id="now" n="12" title={current.title}>
       <div className="panel now">
         <Txt c={current.text} />
         <div className={`alloc-bar large${seen || !motion ? " in" : ""}`} ref={bar} aria-label="Latest allocation">
@@ -32,7 +32,7 @@ export function Research({ data }: { data: SiteData }) {
   const [stance, setStance] = useState<Stance>("all");
   const papers = research.papers.filter(p => stance === "all" || p.stance === stance);
   return (
-    <Chapter id="research" n="12" title={research.title}>
+    <Chapter id="research" n="13" title={research.title}>
       <Txt c={research.intro} className="lede" />
       <Segmented label="Filter papers" value={stance} onChange={setStance}
         options={[{ value: "all", label: "All" }, ...(Object.keys(STANCE_LABEL) as Exclude<Stance, "all">[]).map(k => ({ value: k, label: STANCE_LABEL[k] }))]} />
@@ -87,7 +87,7 @@ const SOURCES = [
 
 export function Sources({ data }: { data: SiteData }) {
   return (
-    <Chapter id="sources" n="13" title="Glossary, sources and method">
+    <Chapter id="sources" n="14" title="Glossary, sources and method">
       <div className="cols-2">
         <div className="panel"><h3 className="panel-title">Glossary</h3><GlossaryList data={data} /></div>
         <div className="panel">

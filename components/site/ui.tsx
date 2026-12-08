@@ -298,7 +298,7 @@ export const FUND_NAME = { SHY: "Short", IEF: "Medium", TLT: "Long" } as const;
 /** Short section names, used for the chapter kicker, the masthead and the "now reading" label. */
 export const CHAPTER_LABEL: Record<string, string> = {
   bonds: "Bonds in brief", rule: "The rule", race: "Results", crises: "Crises", worth: "Worth it?", honesty: "Limits",
-  evidence: "Luck or skill?", game: "Play", curve: "Yield curve", lab: "Lab", now: "Today", research: "Research", sources: "Sources",
+  evidence: "Luck or skill?", history: "Since 1962", game: "Play", curve: "Yield curve", lab: "Lab", now: "Today", research: "Research", sources: "Sources",
 };
 
 export function Chapter({ id, n, title, children }: { id: string; n?: string; title: string; children: ReactNode }) {

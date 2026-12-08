@@ -5,6 +5,7 @@ import { Bonds, GuessFirst, Hero, Rule, TopBar } from "@/components/site/Opening
 import { Crises, Race } from "@/components/site/Results";
 import { Worth } from "@/components/site/Worth";
 import { Evidence, Honesty } from "@/components/site/Evidence";
+import { History } from "@/components/site/History";
 import { Game } from "@/components/site/Game";
 import { Curve } from "@/components/site/Curve";
 import { Lab } from "@/components/site/Lab";
@@ -32,6 +33,7 @@ export default async function Page() {
         <Part><Worth data={data} /></Part>
         <Part><Honesty data={data} /></Part>
         <Part><Evidence data={data} /></Part>
+        <Part><History data={data} /></Part>
         <Part><Game data={data} /></Part>
         <Part><Curve data={data} /></Part>
         <Part><Lab data={data} /></Part>

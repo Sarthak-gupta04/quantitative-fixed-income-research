@@ -8,7 +8,7 @@ file in `public/data/`.
 | Folder | Source | Contents |
 |---|---|---|
 | `yahoo/` | Yahoo Finance via yfinance | Daily OHLC, Adj Close, volume, dividends for SHY, IEF, TLT, AGG (strategy + benchmark) and SPY (equity context only), full history |
-| `fred/` | FRED, St. Louis Fed | DTB3 & DGS3MO (T-bill, for a real risk-free rate), DGS1/2/5/10/30, T10Y2Y, FEDFUNDS, CPIAUCSL (inflation), USREC (recessions) |
+| `fred/` | FRED, St. Louis Fed | DTB3 & DGS3MO (T-bill, for a real risk-free rate), DGS1/2/3/5/7/10/20/30 (3, 7 and 20 years added for the 1962-2003 rebuilt history), T10Y2Y, FEDFUNDS, CPIAUCSL (inflation), USREC (recessions) |
 | `treasury/` | U.S. Department of the Treasury | Daily par yield curve, all tenors 1M–30Y, 2002 → latest (yearly files + `par_yield_all.csv`) |
 | `ishares/` | BlackRock iShares product pages | `fund_facts.json`: effective duration, maturity, yield, expense ratio, holdings, inception (HTML snapshots are git-ignored; hashes in the manifest) |
 

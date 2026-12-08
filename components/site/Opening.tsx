@@ -7,7 +7,7 @@ import { HeroChart } from "./HeroChart";
 
 const ASSETS: Asset[] = ["SHY", "IEF", "TLT"];
 
-export const NAV = ["bonds", "rule", "race", "crises", "worth", "evidence", "game", "curve", "lab"].map(id => ({ id, label: CHAPTER_LABEL[id] }));
+export const NAV = ["bonds", "rule", "race", "crises", "worth", "evidence", "history", "game", "curve", "lab"].map(id => ({ id, label: CHAPTER_LABEL[id] }));
 
 /** Masthead: brand, chapter links with the current one marked, reading progress, detail level and theme. */
 export function TopBar() {

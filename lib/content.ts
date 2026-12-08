@@ -13,11 +13,40 @@ export interface ContentSources {
   sensitivity: Record<string, unknown>;
   alternatives: { series: Record<string, { final_value_of_10000: number }>; versus: Record<string, unknown> };
   timing: Record<string, unknown>;
+  longHistory: LongHistorySource;
+  settingsMap: SettingsMapSource;
   rebalanceCount: number;
   startDollars: number;
 }
 
+interface LongHistorySource {
+  eras: { id: string }[];
+  stress: { id: string }[];
+  [key: string]: unknown;
+}
+interface SettingsMapSource {
+  panels: Record<string, { cells: { momentum: number; volatility: number; vs_short_bonds: number }[]; [key: string]: unknown }>;
+  [key: string]: unknown;
+}
+
 export type ContentContext = Record<string, unknown>;
+
+/** Rank (1 = best) of the cell with the given settings in a panel, by CAGR difference versus short bonds. */
+function rankIn(cells: SettingsMapSource["panels"][string]["cells"], momentum: number, volatility: number): number {
+  const target = cells.find(c => c.momentum === momentum && c.volatility === volatility)!;
+  return cells.filter(c => c.vs_short_bonds > target.vs_short_bonds).length + 1;
+}
+
+/** Facts about the settings map that the copy states: where each period's best setting ranks in the other period. */
+function settingsFacts(map: SettingsMapSource) {
+  const best = (name: string) => [...map.panels[name].cells].sort((a, b) => b.vs_short_bonds - a.vs_short_bonds)[0];
+  const bReal = best("real"), bBefore = best("before");
+  return {
+    cells: map.panels.real.cells.length,
+    best_real: { momentum: bReal.momentum, volatility: bReal.volatility, rank_before: rankIn(map.panels.before.cells, bReal.momentum, bReal.volatility) },
+    best_before: { momentum: bBefore.momentum, volatility: bBefore.volatility, rank_real: rankIn(map.panels.real.cells, bBefore.momentum, bBefore.volatility) },
+  };
+}
 
 export function buildContext(src: ContentSources): ContentContext {
   const full = src.metrics.calendar_years.filter(y => !y.partial);
@@ -37,6 +66,11 @@ export function buildContext(src: ContentSources): ContentContext {
     start_dollars: src.startDollars,
     alt: src.alternatives,
     timing: src.timing,
+    hist: src.longHistory,
+    hist_era: Object.fromEntries(src.longHistory.eras.map(e => [e.id, e])),
+    hist_stress: Object.fromEntries(src.longHistory.stress.map(e => [e.id, e])),
+    smap: src.settingsMap,
+    smap_facts: settingsFacts(src.settingsMap),
     alt_extra_vs_shy: src.alternatives.series.strategy.final_value_of_10000 - src.alternatives.series.shy.final_value_of_10000,
     beat_agg_years: full.filter(y => y.strategy > y.agg).length,
     years_count: full.length,
@@ -73,7 +107,9 @@ export function format(value: unknown, kind: string): string {
     case "spct2": return (value > 0 ? "+" : value < 0 ? MINUS : "") + pct(value, 2);
     case "apct1": return pct(value, 1);
     case "usd0": return `$${Math.round(value).toLocaleString("en-US")}`;
+    case "num1": return sign(value, Math.abs(value).toFixed(1));
     case "num2": return sign(value, Math.abs(value).toFixed(2));
+    case "rate1": return `${sign(value, Math.abs(value).toFixed(1))}%`; // a yield already in percent, e.g. 15.84 -> 15.8%
     case "int": return Math.round(value).toLocaleString("en-US");
     case "pp2": return `${value > 0 ? "+" : value < 0 ? MINUS : ""}${Math.abs(value).toFixed(2)} pp`;
     default: throw new Error(`Unknown format: ${kind}`);
