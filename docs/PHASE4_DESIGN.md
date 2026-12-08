@@ -171,6 +171,14 @@ keyboard walk through both pages, a link check (no broken anchors, every interna
 returns 200), and the Playwright walkthroughs from batch 2 plus /research in dark mode. None
 of them logged console errors or overflowed horizontally.
 
+## About the author
+
+The story page now ends with an About block (`#about`) instead of a one-line footer: name,
+degree and university, one sentence on what was built, the skills list from
+`content/site.ts`, and links to LinkedIn, GitHub and the source code. The disclaimer and data
+date sit below it. The block passes axe in light and dark and fits a 390 px phone.
+
 ## Still to do
 
-- **About.** Empty until LinkedIn is added.
+Nothing planned. The CV link in `content/site.ts` (`person.cv`) is ready for a URL if one is
+added later.

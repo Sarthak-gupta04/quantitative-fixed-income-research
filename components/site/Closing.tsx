@@ -111,11 +111,25 @@ export function Sources({ data }: { data: SiteData }) {
 export function Footer({ data }: { data: SiteData }) {
   const p = data.copy.person;
   return (
-    <footer className="footer">
-      <div className="wrap footer-inner">
-        <span>{p.name} · {p.degree}, {p.university}</span>
-        <span className="fine">Historical research, not investment advice. Data through {longDate(data.meta.end)}.</span>
-        <a href={p.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    <footer className="footer" id="about" aria-labelledby="about-title">
+      <div className="wrap">
+        <div className="about">
+          <div>
+            <p className="kicker"><span>About the author</span></p>
+            <h2 id="about-title" className="about-name">{p.name}</h2>
+            <p className="about-meta">{p.degree}<br />{p.university}</p>
+          </div>
+          <div>
+            <p className="about-copy">I built this project on my own, from start to finish: the data pipeline, the backtest, the statistical tests and this site. Every number here comes from code you can read and tests you can run.</p>
+            <ul className="about-skills" aria-label="Skills used">{p.skills.map(s => <li key={s}>{s}</li>)}</ul>
+            <div className="chip-row">
+              <a className="button small primary" href={p.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+              <a className="button small" href={p.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              <a className="button small" href={p.repository} target="_blank" rel="noopener noreferrer">Source code ↗</a>
+            </div>
+          </div>
+        </div>
+        <p className="fine footer-note">Historical research, not investment advice. Data through {longDate(data.meta.end)}.</p>
       </div>
     </footer>
   );
