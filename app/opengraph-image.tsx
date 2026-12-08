@@ -65,7 +65,7 @@ export default async function Image() {
             <div style={{ display: "flex", fontFamily: "Newsreader", fontSize: 50, lineHeight: 1.06, letterSpacing: -1 }}>{text(hero.headline)}</div>
             <div style={{ display: "flex", marginTop: "auto", gap: 16 }}>
               {hero.proof.map((p, i) => (
-                <div key={p.label} style={{ display: "flex", flexDirection: "column", borderTop: `1px solid ${LINE}`, paddingTop: 10, width: [184, 150, 210][i] }}>
+                <div key={p.label} style={{ display: "flex", flexDirection: "column", borderTop: `1px solid ${LINE}`, paddingTop: 10, width: [150, 190, 230][i] }}>
                   <span style={{ fontFamily: "Plex Mono", fontSize: 12, letterSpacing: 1, color: FAINT, textTransform: "uppercase" }}>{p.label}</span>
                   <span style={{ fontFamily: "Newsreader", fontSize: 40, lineHeight: 1.1, marginTop: 4 }}>{p.value}</span>
                   <span style={{ fontSize: 15, color: MUTED, marginTop: 2 }}>{p.context}</span>

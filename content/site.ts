@@ -34,17 +34,17 @@ export const person = {
 export const hero = {
   eyebrow: "Independent quantitative research",
   headline: {
-    simple: "A bond rule that earned more than playing it safe, without the big bond crashes.",
-    expert: "Trend and volatility rules on U.S. Treasuries, tested honestly against simpler alternatives.",
+    simple: "A bond rule that avoided the big bond crashes, tested back to {{hist.periods.before.start|year}}.",
+    expert: "Trend and volatility rules on U.S. Treasuries, tested honestly against simpler alternatives and back to {{hist.periods.before.start|year}}.",
   } satisfies Copy,
   sub: {
-    simple: "I built and tested a rule that moves money between safer and riskier U.S. government bonds once a month. Since {{meta.start_date|year}} it turned {{start_dollars|usd0}} into {{s.strategy.final_value_of_10000|usd0}}, {{alt_extra_vs_shy|usd0}} more than keeping everything in the safest short-term bonds. In 2022, the worst year for U.S. bonds on record, it lost {{crisis.2022.returns.strategy|apct1}} while the bond market lost {{crisis.2022.returns.agg|apct1}}.",
-    expert: "Monthly {{meta.momentum_window_days|int}}-day momentum filter and inverse {{meta.volatility_window_days|int}}-day volatility sizing across SHY, IEF and TLT, {{meta.start_date|year}}–{{meta.end_date|year}}, net of costs. Compared with five simpler alternatives using block-bootstrap intervals, with a holdout, rebalance-day timing luck, T-bill-adjusted Sharpe, Deflated Sharpe and CSCV overfitting tests.",
+    simple: "I built and tested a rule that moves money between safer and riskier U.S. government bonds once a month. Since {{meta.start_date|year}} it turned {{start_dollars|usd0}} into {{s.strategy.final_value_of_10000|usd0}}, {{alt_extra_vs_shy|usd0}} more than keeping everything in the safest short-term bonds. In 2022, the worst year for U.S. bonds on record, it lost {{crisis.2022.returns.strategy|apct1}} while the bond market lost {{crisis.2022.returns.agg|apct1}}. Rebuilt back to {{hist.periods.before.start|year}}, its worst fall stayed small, but simply holding short bonds did about as well, and the site shows that too.",
+    expert: "Monthly {{meta.momentum_window_days|int}}-day momentum filter and inverse {{meta.volatility_window_days|int}}-day volatility sizing across SHY, IEF and TLT, {{meta.start_date|year}}–{{meta.end_date|year}}, net of costs. Compared with five simpler alternatives using block-bootstrap intervals, with a holdout, rebalance-day timing luck, T-bill-adjusted Sharpe, Deflated Sharpe and CSCV overfitting tests, plus an out-of-sample run on Treasuries rebuilt from yields, {{hist.periods.before.start|year}}–{{hist.periods.before.end|year}}.",
   } satisfies Copy,
   proof: [
-    { label: "Extra vs short bonds", value: "{{alt_extra_vs_shy|usd0}}", context: "on {{start_dollars|usd0}}, {{meta.start_date|year}}–{{meta.end_date|year}}" },
     { label: "2022", value: "{{crisis.2022.returns.strategy|spct1}}", context: "Bond market: {{crisis.2022.returns.agg|spct1}}" },
-    { label: "Worst fall", value: "{{s.strategy.max_drawdown|pct1}}", context: "Bond market (AGG): {{s.agg.max_drawdown|pct1}}" },
+    { label: "Worst fall since {{meta.start_date|year}}", value: "{{s.strategy.max_drawdown|pct1}}", context: "Bond market (AGG): {{s.agg.max_drawdown|pct1}}" },
+    { label: "Worst fall since {{hist.periods.before.start|year}}", value: "{{hist.periods.all.series.strategy.max_drawdown|pct1}}", context: "Medium bonds: {{hist.periods.all.series.ief.max_drawdown|pct1}}" },
   ],
 };
 
@@ -379,6 +379,7 @@ export const claims: { id: string; text: string; check: string }[] = [
   { id: "ci-include-zero", text: "Every 95-percent interval for the CAGR difference includes zero.", check: "alt.versus.shy.bootstrap.cagr_difference_ci95.0 < 0 < alt.versus.shy.bootstrap.cagr_difference_ci95.1 and alt.versus.static_mix.bootstrap.cagr_difference_ci95.0 < 0 < alt.versus.static_mix.bootstrap.cagr_difference_ci95.1 and alt.versus.inverse_vol.bootstrap.cagr_difference_ci95.0 < 0 < alt.versus.inverse_vol.bootstrap.cagr_difference_ci95.1 and alt.versus.equal_weight.bootstrap.cagr_difference_ci95.0 < 0 < alt.versus.equal_weight.bootstrap.cagr_difference_ci95.1 and alt.versus.agg_vol_matched.bootstrap.cagr_difference_ci95.0 < 0 < alt.versus.agg_vol_matched.bootstrap.cagr_difference_ci95.1 and alt.versus.agg.bootstrap.cagr_difference_ci95.0 < 0 < alt.versus.agg.bootstrap.cagr_difference_ci95.1" },
   { id: "timing-middle", text: "The last trading day landed in the middle of all possible days.", check: "timing.spread.final_value_of_10000.count / 4 <= timing.spread.final_value_of_10000.baseline_rank_from_best <= 3 * timing.spread.final_value_of_10000.count / 4" },
   { id: "now-mostly-short", text: "The rule currently holds mostly the short fund.", check: "latest.target_weights.SHY > 0.5" },
+  { id: "hero-falls-1962", text: "Since 1962 the rule's worst fall was far smaller than medium bonds'.", check: "hist.periods.all.series.strategy.max_drawdown > hist.periods.all.series.ief.max_drawdown / 2" },
   { id: "standin-valid", text: "The rebuilt history reproduces the real rule closely on 2004-2026.", check: "hist.validation.rule.monthly_correlation > 0.98 and -0.0025 < hist.validation.rule.cagr_standin - hist.validation.rule.cagr_real < 0.0025 and hist.validation.rule.same_defensive_call_share > 0.9" },
   { id: "hist-small-falls", text: "1962-2003: much smaller worst fall than medium and long bonds; at most two losing years.", check: "hist.periods.before.series.strategy.max_drawdown > hist.periods.before.series.ief.max_drawdown / 2 and hist.periods.before.series.strategy.max_drawdown > hist.periods.before.series.tlt.max_drawdown / 2 and hist.periods.before.series.strategy.losing_years <= 2" },
   { id: "hist-shy-as-good", text: "1962-2003: short bonds grew about as fast, with a smaller worst fall; the gap could be luck.", check: "-0.005 < hist.periods.before.series.strategy.cagr - hist.periods.before.series.shy.cagr < 0.005 and hist.periods.before.series.shy.max_drawdown > hist.periods.before.series.strategy.max_drawdown and hist.versus_before.shy.bootstrap.cagr_difference_ci95.0 < 0 < hist.versus_before.shy.bootstrap.cagr_difference_ci95.1" },
