@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { CartesianGrid, Line, LineChart, ReferenceArea, ResponsiveContainer, Tooltip, XAxis, YAxis, ReferenceLine } from "recharts";
 import type { SiteData, SeriesKey, Asset } from "@/lib/site-data";
-import { Chapter, COLOR, DataTable, FUND_NAME, INK, LegendKey, SERIES_NAME, TipBody, Txt, longDate, monthYear, niceTicks, pct, spct, usd, usdK, useMode, useMotion } from "./ui";
+import { Chapter, COLOR, DataTable, FUND_NAME, INK, LegendKey, longDate, monthYear, NearView, niceTicks, pct, SERIES_NAME, spct, TipBody, Txt, usd, usdK, useMode, useMotion } from "./ui";
 
 const AXIS = { fontSize: 12, fill: "var(--text-secondary)" };
 const GRID = "var(--grid)";
@@ -120,6 +120,7 @@ export function Race({ data }: { data: SiteData }) {
         </div>
         <LegendKey items={keys.map(k => ({ label: k === "inflation" ? "Inflation (what $10,000 needed to keep its buying power)" : SERIES_NAME[k], color: COLOR[k], dashed: k === "inflation" }))} />
         <div className="chart" style={{ height: 380 }}>
+          <NearView>
           <ResponsiveContainer>
             <LineChart data={visible} margin={{ top: 20, right: 24, left: 4, bottom: 0 }}>
               <CartesianGrid stroke={GRID} vertical={false} />
@@ -140,6 +141,7 @@ export function Race({ data }: { data: SiteData }) {
               {keys.map(k => <Line key={k} dataKey={k} stroke={COLOR[k]} strokeWidth={k === "strategy" ? 2.75 : 2} strokeDasharray={k === "inflation" ? "4 4" : undefined} dot={head(k)} activeDot={{ r: 4, strokeWidth: 2, stroke: "var(--surface-0)" }} isAnimationActive={false} connectNulls={false} />)}
             </LineChart>
           </ResponsiveContainer>
+          </NearView>
         </div>
         <p className="fine">Shaded: the crises in the next chapter. {mode === "expert" ? `Month-end values, total return; the rule is net of ${data.meta.costBps} bp per trade. Inflation is CPI-U.` : "Drag the slider to stop at any month."}</p>
         <DataTable caption="Value of $10,000 at each year end" head={["Date", "The rule", "Bond market", "Stocks", "Cash", "Inflation"]}
@@ -259,6 +261,7 @@ export function Crises({ data }: { data: SiteData }) {
         <div className="crisis-chart">
           <LegendKey items={CRISIS_KEYS.map(k => ({ label: SERIES_NAME[k], color: COLOR[k] }))} />
           <div className="chart" style={{ height: 300 }}>
+            <NearView>
             <ResponsiveContainer>
               <LineChart data={path} margin={{ top: 8, right: 28, left: 4, bottom: 0 }}>
                 <CartesianGrid stroke={GRID} vertical={false} />
@@ -273,6 +276,7 @@ export function Crises({ data }: { data: SiteData }) {
                 {CRISIS_KEYS.map(k => <Line key={k} dataKey={k} stroke={COLOR[k]} strokeWidth={k === "strategy" ? 2.75 : 2} dot={false} isAnimationActive={motion} animationDuration={1400} animationEasing="ease-out" />)}
               </LineChart>
             </ResponsiveContainer>
+            </NearView>
           </div>
           <p className="fine">$10,000 invested at the start of the episode. {mode === "expert" ? ep.rule : ""}</p>
         </div>

@@ -203,7 +203,7 @@ export function Lab({ data }: { data: SiteData }) {
               </div>
               {result.firstInvestableDate !== baseline.firstInvestableDate && <p className="fine">Your version starts on {result.firstInvestableDate}: longer look-backs need more history before the first decision.</p>}
               <div className="table-scroll flat"><table className="compare">
-                <thead><tr><th scope="col" /><th scope="col">Your version</th><th scope="col">Published rule</th></tr></thead>
+                <thead><tr><th scope="col"><span className="sr-only">Measure</span></th><th scope="col">Your version</th><th scope="col">Published rule</th></tr></thead>
                 <tbody>{rows.map(r => {
                   const v = verdict(r);
                   return (

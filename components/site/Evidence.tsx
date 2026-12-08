@@ -22,15 +22,16 @@ export function Honesty({ data }: { data: SiteData }) {
         <ul className="limits">{honesty.points.map((p, i) => <li key={i}><Txt c={p} /></li>)}</ul>
         <div className="panel">
           <h3 className="panel-title">Year by year: did the rule beat the bond market?</h3>
-          <div className={`year-bars${seen || !motion ? " in" : ""}`} ref={bars} role="list" aria-label="Rule minus bond market return, each calendar year">
+          <div className={`year-bars${seen || !motion ? " in" : ""}`} ref={bars} role="group" aria-label="Rule minus bond market return, each calendar year">
             {years.map((y, i) => {
               const d = y.strategy - y.agg;
               const h = (Math.abs(d) / max) * 50;
               return (
-                <button type="button" role="listitem" key={y.year} className="year-col" aria-label={`${y.year}: rule ${spct(y.strategy)}, bond market ${spct(y.agg)}`}
+                <button type="button" key={y.year} className="year-col"
                   onPointerEnter={() => setHover(y.year)} onPointerLeave={() => setHover(null)} onFocus={() => setHover(y.year)} onBlur={() => setHover(null)}>
                   <span className={`year-bar ${d >= 0 ? "pos" : "neg"}`} style={{ height: `${h}%`, top: d >= 0 ? `${50 - h}%` : "50%", "--i": i } as CSSProperties} />
-                  <span className="year-label">{String(y.year).slice(2)}</span>
+                  <span className="year-label" aria-hidden="true">{String(y.year).slice(2)}</span>
+                  <span className="sr-only">{y.year}: rule {spct(y.strategy)}, bond market {spct(y.agg)}</span>
                 </button>
               );
             })}
@@ -79,7 +80,10 @@ export function Evidence({ data }: { data: SiteData }) {
   const hi = Math.max(...finals, t.blended.final) * 1.005;
   const x = (v: number) => `${((v - lo) / (hi - lo)) * 100}%`;
   const [hover, setHover] = useState<number | null>(null);
-  const shown = hover == null ? null : t.variants[hover];
+  const [pick, setPick] = useState<number | null>(null);
+  const chosen = t.variants.findIndex(v => v.offset === 0);
+  const shown = hover != null ? t.variants[hover] : pick != null ? t.variants[pick] : null;
+  const active = hover ?? pick;
   const r = data.robustness;
   const motion = useMotion();
   const [strip, stripSeen] = useInView<HTMLDivElement>(0.5);
@@ -105,16 +109,22 @@ export function Evidence({ data }: { data: SiteData }) {
       <div className="panel">
         <h3 className="panel-title">Did I pick a lucky trading day?</h3>
         <Txt c={evidence.timing} />
-        <div className={`strip${stripSeen || !motion ? " in" : ""}`} ref={strip} role="list" aria-label="Final value of $10,000 for each possible trading day">
-          <span className="strip-axis" aria-hidden="true" />
+        <div className={`strip${stripSeen || !motion ? " in" : ""}`} ref={strip} aria-hidden="true">
+          <span className="strip-axis" />
           {t.variants.map((v, i) => (
-            <button key={v.offset} type="button" role="listitem" className={`strip-dot${v.offset === 0 ? " chosen" : ""}`} style={{ left: x(v.final), "--i": v.offset === 0 ? t.variants.length + 2 : i } as CSSProperties}
-              aria-label={`${v.label}: ${usd(v.final)}`} onPointerEnter={() => setHover(i)} onPointerLeave={() => setHover(null)} onFocus={() => setHover(i)} onBlur={() => setHover(null)} />
+            <span key={v.offset} className={`strip-dot${v.offset === 0 ? " chosen" : ""}${active === i ? " on" : ""}`} style={{ left: x(v.final), "--i": v.offset === 0 ? t.variants.length + 2 : i } as CSSProperties}
+              onPointerEnter={() => setHover(i)} onPointerLeave={() => setHover(null)} onClick={() => setPick(i)} />
           ))}
-          <span className="strip-blend" style={{ left: x(t.blended.final) }} aria-hidden="true" />
-          <span className="strip-tick lo" style={{ left: x(Math.min(...finals)) }} aria-hidden="true">{usd(Math.min(...finals))}</span>
-          <span className="strip-tick hi" style={{ left: x(Math.max(...finals)) }} aria-hidden="true">{usd(Math.max(...finals))}</span>
+          <span className="strip-blend" style={{ left: x(t.blended.final) }} />
+          <span className="strip-tick lo" style={{ left: x(Math.min(...finals)) }}>{usd(Math.min(...finals))}</span>
+          <span className="strip-tick hi" style={{ left: x(Math.max(...finals)) }}>{usd(Math.max(...finals))}</span>
         </div>
+        <label className="strip-pick">
+          <span>Try each trading day</span>
+          <input type="range" min={0} max={t.variants.length - 1} step={1} value={pick ?? chosen}
+            aria-valuetext={`${t.variants[pick ?? chosen].label}: ${usd(t.variants[pick ?? chosen].final)}`}
+            onChange={e => setPick(Number(e.target.value))} />
+        </label>
         <p className="fine" aria-live="polite">
           {shown ? `${shown.label}: ${usd(shown.final)}, ${pct(shown.cagr, 2)} a year, worst fall ${pct(shown.mdd, 1)}, 2022 ${spct(shown.r2022, 1)}.`
             : `Blue dot: the last trading day (the one used). Grey dots: every other day. Diamond: money split across all days (${usd(t.blended.final)}). From ${longDate(t.start)}.`}

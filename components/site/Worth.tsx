@@ -3,7 +3,7 @@
 import { useMemo, useState, type CSSProperties } from "react";
 import { CartesianGrid, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import type { SiteData, AltSeries } from "@/lib/site-data";
-import { Chapter, COLOR, DataTable, LegendKey, TipBody, Txt, longDate, monthYear, num, pct, spct, usd, usdK, useInView, useMode, useMotion, useSize, yearTicks } from "./ui";
+import { Chapter, COLOR, DataTable, LegendKey, longDate, monthYear, NearView, num, pct, spct, TipBody, Txt, usd, usdK, useInView, useMode, useMotion, useSize, yearTicks } from "./ui";
 
 const AXIS = { fontSize: 12, fill: "var(--text-secondary)" };
 const POINT_TO_ALT: Record<string, string | null> = { shy: "shy", "shy-cost": "shy", static: "static_mix", filter: "inverse_vol", "agg-risk": "agg_vol_matched", uncertain: null };
@@ -67,7 +67,7 @@ function RiskMap({ series, selected, onSelect }: { series: AltSeries[]; selected
     <figure className={`riskmap${seen || !motion ? " in" : ""}`} ref={view}>
       <div ref={box} className="riskmap-box" style={size ? undefined : { height: 320 }}>
         {size && labels && (
-          <svg width={W} height={H} role="img" aria-label="Yearly growth against worst fall for each approach">
+          <svg width={W} height={H} role="group" aria-label="Yearly growth against worst fall for each approach">
             {yTicks.map(t => <g key={t}><line x1={P.l} x2={W - P.r} y1={y(t)} y2={y(t)} className="gridline" /><text x={P.l - 8} y={y(t) + 4} textAnchor="end" className="axis-text">{pct(t, 1)}</text></g>)}
             {xTicks.map(t => <text key={t} x={x(t)} y={H - P.b + 18} textAnchor="middle" className="axis-text">{pct(t, 0)}</text>)}
             <text x={(W + P.l) / 2} y={H - 6} textAnchor="middle" className="axis-title">{narrow ? "Worst fall (left = deeper)" : "Worst fall from a peak (further left = deeper)"}</text>
@@ -105,18 +105,18 @@ function GapPlot({ data, selected, onSelect }: { data: SiteData; selected: strin
   const motion = useMotion();
   const [box, seen] = useInView<HTMLDivElement>(0.4);
   return (
-    <div className={`gap-plot${seen || !motion ? " in" : ""}`} ref={box} role="list" aria-label="How much faster the rule grew than each alternative, with the range that luck could explain">
+    <div className={`gap-plot${seen || !motion ? " in" : ""}`} ref={box} role="group" aria-label="How much faster the rule grew than each alternative, with the range that luck could explain">
       <div className="gap-axis" aria-hidden="true"><span>Alternative ahead</span><span>Rule ahead</span></div>
       {data.alternatives.versus.map((v, i) => (
-        <button key={v.key} type="button" role="listitem" className={`gap-row${v.key === selected ? " active" : ""}`} onClick={() => onSelect(v.key)} style={{ "--i": i } as CSSProperties}
-          aria-label={`Versus ${label(v.key)}: ${spct(v.diff, 2)} a year; plausible range ${spct(v.ci[0], 2)} to ${spct(v.ci[1], 2)}`}>
-          <span className="gap-name">{label(v.key)}</span>
+        <button key={v.key} type="button" className={`gap-row${v.key === selected ? " active" : ""}`} onClick={() => onSelect(v.key)} style={{ "--i": i } as CSSProperties}
+          aria-pressed={v.key === selected}>
+          <span className="gap-name"><span className="sr-only">Versus </span>{label(v.key)}</span>
           <span className="gap-track">
             <span className="gap-zero" style={{ left: pos(0) }} />
             <span className="gap-range" style={{ left: pos(v.ci[0]), width: `calc(${pos(v.ci[1])} - ${pos(v.ci[0])})`, transformOrigin: `${((v.diff - v.ci[0]) / (v.ci[1] - v.ci[0])) * 100}% 50%` }} />
             <span className="gap-point" style={{ left: pos(v.diff) }} />
           </span>
-          <span className="gap-value"><strong>{spct(v.diff, 2)}</strong>{mode === "expert" ? <small>P(IR&gt;0) {num(v.pAbove)}</small> : <small>ahead {pct(v.ahead3y, 0)} of 3-yr spells</small>}</span>
+          <span className="gap-value"><strong>{spct(v.diff, 2)}<span className="sr-only"> a year, plausible range {spct(v.ci[0], 2)} to {spct(v.ci[1], 2)};</span></strong>{mode === "expert" ? <small>P(IR&gt;0) {num(v.pAbove)}</small> : <small>ahead {pct(v.ahead3y, 0)} of 3-yr spells</small>}</span>
         </button>
       ))}
       <p className="fine">{mode === "expert" ? "Point: CAGR difference. Bar: 95 percent stationary block-bootstrap interval. Every bar crosses zero." : "Dot: how much faster the rule grew each year. Bar: the range that luck alone could explain. Every bar crosses zero, so no gap is proven."}</p>
@@ -150,6 +150,7 @@ export function Worth({ data }: { data: SiteData }) {
         <p className="fine">{alt.plain}</p>
         <LegendKey items={[{ label: `The rule · ${usd(rule.final)}`, color: COLOR.strategy }, { label: `${alt.label} · ${usd(alt.final)}`, color: altColor(alt.key) }]} />
         <div className="chart" style={{ height: 300 }}>
+          <NearView>
           <ResponsiveContainer>
             <LineChart data={rows} margin={{ top: 8, right: 24, left: 4, bottom: 0 }}>
               <CartesianGrid stroke="var(--grid)" vertical={false} />
@@ -165,6 +166,7 @@ export function Worth({ data }: { data: SiteData }) {
               <Line dataKey="rule" stroke={COLOR.strategy} strokeWidth={2.75} dot={false} isAnimationActive={false} />
             </LineChart>
           </ResponsiveContainer>
+          </NearView>
         </div>
       </div>
       <ol className="findings">

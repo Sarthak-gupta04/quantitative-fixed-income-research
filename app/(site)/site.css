@@ -501,7 +501,10 @@ html:not([data-mode="expert"]) .year-bars.in .year-bar { animation: bar-grow-y .
 .strip { position: relative; height: 74px; margin: 28px 8px 10px; }
 .strip-axis { position: absolute; left: 0; right: 0; top: 30px; height: 1px; background: var(--line-strong); }
 .strip-dot { position: absolute; top: 22px; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; background: var(--compare); opacity: .55; border: 2px solid var(--surface-0); cursor: pointer; padding: 0; transition: opacity .15s, transform .15s; }
-.strip-dot:hover, .strip-dot:focus-visible { opacity: 1; transform: scale(1.25); }
+.strip-dot:hover, .strip-dot.on { opacity: 1; transform: scale(1.25); }
+.strip-dot.on { box-shadow: 0 0 0 2px var(--text-primary); }
+.strip-pick { display: flex; align-items: center; gap: 14px; margin: 4px 8px 0; font: 500 13px var(--sans); color: var(--text-secondary); }
+.strip-pick input { flex: 1; min-height: 24px; }
 .strip-dot.chosen { background: var(--series-1); opacity: 1; width: 20px; height: 20px; margin-left: -10px; top: 20px; z-index: 1; }
 /* Plain English: the trading days drop onto the line one by one; the day used lands last. */
 .strip:not(.in) .strip-dot { opacity: 0; }

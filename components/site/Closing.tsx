@@ -57,7 +57,7 @@ export function GlossaryList({ data }: { data: SiteData }) {
   return (
     <div className="glossary">
       <input type="search" placeholder="Search terms…" aria-label="Search the glossary" value={q} onChange={e => setQ(e.target.value)} />
-      <dl>
+      <dl tabIndex={0} aria-label="Glossary terms">
         {items.map(g => <div key={g.term}><dt>{g.term}</dt><dd>{mode === "expert" ? g.expert : g.simple}</dd></div>)}
         {!items.length && <p className="fine">No matching term.</p>}
       </dl>

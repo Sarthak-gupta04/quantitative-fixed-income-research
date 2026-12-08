@@ -5,12 +5,28 @@
    same palette; this file only sets what they cannot: type families and the header. */
 
 :root {
-  color-scheme: light;
+  color-scheme: light dark;
   --serif: var(--font-serif), "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  /* Chart colours: the story page's tokens, light and dark. */
+  --r-strategy: light-dark(#1d5fb0, #5a93e0);
+  --r-agg: light-dark(#d4561c, #e0703d);
+  --r-compare: light-dark(#6b655b, #958d7f);
+  --r-tick: light-dark(#716a5d, #8f8779);
+  --r-grid: light-dark(#e6dfd2, #282622);
+  --r-line: light-dark(#dcd4c6, #302d28);
+  --r-ink: light-dark(#1a1814, #ece6da);
+  --fund-short: light-dark(#86acd9, #2f5f9c);
+  --fund-mid: light-dark(#3d73b8, #6d9ad6);
+  --fund-long: light-dark(#163d70, #c3d8f0);
+  --div-neg: light-dark(#c43d2f, #d9604f);
 }
+/* With no saved choice the page follows the system, as the story page does. */
+html[data-theme="light"] { color-scheme: light; }
+html[data-theme="dark"] { color-scheme: dark; }
+html { background: var(--paper); }
 
 body { font-family: var(--font-ui), -apple-system, "Segoe UI", system-ui, sans-serif; line-height: 1.5; }
-::selection { background: #d6e2f2; }
+::selection { background: light-dark(#d6e2f2, #2c405d); }
 
 h1, h2, h3 { font-family: var(--serif); font-weight: 400; text-wrap: balance; }
 .hero h1 span { font-style: italic; }
@@ -28,7 +44,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; text-wrap: balance; }
 .topbar .brand em { font-style: italic; }
 .topbar .brand-divider {
   margin-left: 12px; padding-left: 12px; border-left: 1px solid var(--line);
-  font: 500 11px/1 var(--font-ui), sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #716a5d;
+  font: 500 11px/1 var(--font-ui), sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--muted);
 }
 .back-link {
   display: inline-flex; align-items: center; min-height: 36px; padding: 0 12px;
@@ -36,6 +52,19 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; text-wrap: balance; }
   font-size: 12px; text-decoration: none; color: var(--ink); white-space: nowrap;
 }
 .back-link:hover, .back-link:focus-visible { border-color: var(--ink); }
+
+.theme-toggle {
+  display: inline-grid; place-items: center; width: 34px; height: 34px; flex: none; margin-left: 4px;
+  border-radius: 50%; border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer;
+}
+.theme-toggle:hover { border-color: var(--ink); }
+.theme-toggle .icon-sun { display: none; }
+html[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) .theme-toggle .icon-sun { display: block; }
+  html:not([data-theme="light"]) .theme-toggle .icon-moon { display: none; }
+}
 
 @media (max-width: 800px) {
   .topbar .brand { font-size: 16px; }
@@ -50,3 +79,13 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; text-wrap: balance; }
 
 /* Readers who chose Expert on the story page get the dashboard still, as there. */
 html[data-mode="expert"] .reveal-ready { opacity: 1; transform: none; transition: none; }
+
+/* Recharts draws its tooltip with an inline white box; give it the page's raised surface. */
+.recharts-default-tooltip {
+  background-color: light-dark(#fdfbf7, #1b1a18) !important;
+  border-color: var(--line) !important;
+  color: var(--ink);
+}
+
+/* Every control shows where keyboard focus is (zero specificity: existing focus styles win). */
+:where(a, button, input, select, summary, [tabindex]):focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }

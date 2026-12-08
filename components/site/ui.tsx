@@ -59,22 +59,7 @@ export function ModeToggle() {
   );
 }
 
-/** Light/dark switch. With no saved choice the page follows the system; the icon is chosen in CSS so the server render never mismatches. */
-export function ThemeToggle() {
-  const toggle = () => {
-    const root = document.documentElement;
-    const current = root.getAttribute("data-theme") ?? (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-    const next = current === "dark" ? "light" : "dark";
-    root.setAttribute("data-theme", next);
-    try { window.localStorage.setItem("qfi-theme", next); } catch { /* storage unavailable */ }
-  };
-  return (
-    <button type="button" className="theme-toggle" onClick={toggle} aria-label="Switch between light and dark theme" title="Light / dark">
-      <svg className="icon-moon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" /></svg>
-      <svg className="icon-sun" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" strokeWidth="1.6" /><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>
-    </button>
-  );
-}
+export { ThemeToggle } from "../ThemeToggle";
 
 // ---------------------------------------------------------------------------
 // Hooks
@@ -130,7 +115,7 @@ export function useMotion() {
 }
 
 /** One-shot visibility: true from the first time the element is at least `threshold` on screen. */
-export function useInView<T extends Element>(threshold = 0.35) {
+export function useInView<T extends Element>(threshold = 0.35, rootMargin = "0px") {
   const ref = useRef<T>(null);
   const [seen, setSeen] = useState(false);
   useEffect(() => {
@@ -138,11 +123,19 @@ export function useInView<T extends Element>(threshold = 0.35) {
     if (!el || seen) return;
     const observer = new IntersectionObserver(entries => {
       if (entries.some(e => e.isIntersecting)) { setSeen(true); observer.disconnect(); }
-    }, { threshold });
+    }, { threshold, rootMargin });
     observer.observe(el);
     return () => observer.disconnect();
-  }, [threshold, seen]);
+  }, [threshold, rootMargin, seen]);
   return [ref, seen] as const;
+}
+
+/** Mounts its children once they come within about a screen of the viewport, then keeps them.
+ *  Charts further down cost nothing while the page loads, and Plain mode's line drawing plays
+ *  where the reader can see it. The wrapper fills its parent, which sets the height. */
+export function NearView({ children }: { children: ReactNode }) {
+  const [ref, near] = useInView<HTMLDivElement>(0, "600px 0px");
+  return <div ref={ref} style={{ width: "100%", height: "100%" }}>{near ? children : null}</div>;
 }
 
 /** 0 → 1 over `duration` ms once `run` turns true (ease-out). Jumps to 1 when motion is off. */
@@ -352,7 +345,7 @@ export function DataTable({ caption, head, rows }: { caption: string; head: stri
   return (
     <details className="data-table" open={expert}>
       <summary>Show the numbers</summary>
-      <div className="table-scroll">
+      <div className="table-scroll" tabIndex={0} role="region" aria-label={caption}>
         <table>
           <caption>{caption}</caption>
           <thead><tr>{head.map(h => <th key={h} scope="col">{h}</th>)}</tr></thead>

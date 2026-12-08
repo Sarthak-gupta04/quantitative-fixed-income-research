@@ -115,12 +115,62 @@ get it without the scroll reveal.
 mode (animations caught mid-flight and at rest), Expert mode (no reveal classes, tables
 open), phones (390 px) and /research. No console errors and no horizontal overflow.
 
+## Batch 3 — accessibility, speed, share image, dark /research
+
+**Dark mode for /research.** The dashboard now has the same theme button as the story page.
+It follows the system setting until the reader picks a theme, and that choice is saved for
+both pages.
+
+- Colours are `light-dark()` pairs on warm neutrals. Chart colours are CSS variables, so
+  Recharts lines, the heat map and the fund colours switch with the page.
+- The navy bands stay dark in both themes, so their rules keep single light-mode values.
+- Tooltips, selection and focus rings are themed too.
+- On narrow phones the "← Story" link shrinks to its arrow.
+
+**Share image.** `app/opengraph-image.tsx` draws a 1200×630 editorial card: the masthead,
+the plain headline, three proof figures, the growth of $10,000 (the rule, the bond market
+and short bonds) and a byline. Every number comes from the site data, so the card follows
+the data when it is refreshed. The fonts (Newsreader, IBM Plex Sans and Mono) are bundled as
+WOFF files in `assets/og-fonts/` with their OFL licences.
+
+**Speed.**
+
+- Each story chapter is its own `<Suspense>` boundary, so React hydrates chapter by chapter
+  and the main thread gets breaks in between.
+- Recharts charts mount only when they come within 600 px of the screen (`NearView`).
+- /research rounds its inline data to six significant figures and drops three series it
+  never draws.
+
+| Lighthouse (mobile, simulated) | Before | After |
+|---|---|---|
+| Story page: performance | 63 | 72 |
+| Story page: total blocking time | 1,130 ms | 390 ms |
+| /research: performance | 45 | 56 |
+| /research: total blocking time | 3,100 ms | 610 ms |
+
+Lighthouse's simulated largest paint (5.0 s and 6.6 s) assumes a slow phone on 4G. On this
+machine the measured value is about 0.25 s. /research stays the heaviest page because it
+carries 22 years of daily data inline (about 360 KB compressed).
+
+**Accessibility.**
+
+- axe-core reports no violations on the story page (light and dark, Plain and Expert) or on
+  /research (light and dark). Lighthouse accessibility is 100 on both pages.
+- Charts with controls inside are groups, not images. Toggle buttons report
+  `aria-pressed`, and their spoken names start with their visible text.
+- Scrollable tables and the glossary can be reached with the keyboard. The heat-map cells
+  and the year bars have spoken labels.
+- Secondary text in light mode is at least 4.7:1 against the paper.
+- Every focus stop shows a visible ring.
+- The strip of 19 possible trading days now has a "Try each trading day" slider. The dots
+  were too small to tap reliably; they still respond to the mouse.
+- With reduced motion turned on, no animation runs.
+
+**Checks.** `tsc`, `next build`, the 137 Python tests, axe on every theme and mode, a
+keyboard walk through both pages, a link check (no broken anchors, every internal route
+returns 200), and the Playwright walkthroughs from batch 2 plus /research in dark mode. None
+of them logged console errors or overflowed horizontally.
+
 ## Still to do
 
-- **Batch 3, release.**
-  - Accessibility pass.
-  - Performance pass.
-  - New share image (`app/opengraph-image.tsx`).
-  - Dark mode for /research.
-  - Final QA.
 - **About.** Empty until LinkedIn is added.
