@@ -12,7 +12,9 @@
 // Placeholder roots: s (metrics.series), years (calendar years by year),
 // crisis (episodes by id), rb (robustness), funds, summary (summary_stats),
 // meta, holdout (holdout periods), latest (latest signal), sens (sensitivity),
+// alt (site/alternatives.json), timing (site/timing.json), alt_extra_vs_shy,
 // start_dollars, rebalances, beat_agg_years, years_count, corr.
+// List items are addressed by index, e.g. ...cagr_difference_ci95.0.
 // Formats: pct0 pct1 pct2 (percent), spct1 (signed), apct1 (absolute value),
 // usd0 (dollars), num2, int, pp2 (percentage points), date, year.
 
@@ -32,17 +34,17 @@ export const person = {
 export const hero = {
   eyebrow: "Independent quantitative research",
   headline: {
-    simple: "A simple rule that protected savings when bonds crashed.",
-    expert: "Trend and volatility rules on U.S. Treasuries, tested honestly.",
+    simple: "A bond rule that earned more than playing it safe, without the big bond crashes.",
+    expert: "Trend and volatility rules on U.S. Treasuries, tested honestly against simpler alternatives.",
   } satisfies Copy,
   sub: {
-    simple: "I built and tested a rule that moves money between safer and riskier U.S. government bonds every month. In 2022, the worst year for U.S. bonds on record, it lost {{crisis.2022.returns.strategy|apct1}} while the bond market lost {{crisis.2022.returns.agg|apct1}}.",
-    expert: "Monthly {{meta.momentum_window_days|int}}-day momentum filter and inverse {{meta.volatility_window_days|int}}-day volatility sizing across SHY, IEF and TLT, {{meta.start_date|year}}–{{meta.end_date|year}}, net of costs, with a holdout, T-bill-adjusted Sharpe, Deflated Sharpe and CSCV overfitting tests.",
+    simple: "I built and tested a rule that moves money between safer and riskier U.S. government bonds once a month. Since {{meta.start_date|year}} it turned {{start_dollars|usd0}} into {{s.strategy.final_value_of_10000|usd0}}, {{alt_extra_vs_shy|usd0}} more than keeping everything in the safest short-term bonds. In 2022, the worst year for U.S. bonds on record, it lost {{crisis.2022.returns.strategy|apct1}} while the bond market lost {{crisis.2022.returns.agg|apct1}}.",
+    expert: "Monthly {{meta.momentum_window_days|int}}-day momentum filter and inverse {{meta.volatility_window_days|int}}-day volatility sizing across SHY, IEF and TLT, {{meta.start_date|year}}–{{meta.end_date|year}}, net of costs. Compared with five simpler alternatives using block-bootstrap intervals, with a holdout, rebalance-day timing luck, T-bill-adjusted Sharpe, Deflated Sharpe and CSCV overfitting tests.",
   } satisfies Copy,
   proof: [
-    { label: "Worst fall", value: "{{s.strategy.max_drawdown|pct1}}", context: "Bond market (AGG): {{s.agg.max_drawdown|pct1}}" },
+    { label: "Extra vs short bonds", value: "{{alt_extra_vs_shy|usd0}}", context: "on {{start_dollars|usd0}}, {{meta.start_date|year}}–{{meta.end_date|year}}" },
     { label: "2022", value: "{{crisis.2022.returns.strategy|spct1}}", context: "Bond market: {{crisis.2022.returns.agg|spct1}}" },
-    { label: "Years tested", value: "{{meta.start_date|year}}–{{meta.end_date|year}}", context: "{{rebalances|int}} monthly decisions" },
+    { label: "Worst fall", value: "{{s.strategy.max_drawdown|pct1}}", context: "Bond market (AGG): {{s.agg.max_drawdown|pct1}}" },
   ],
 };
 
@@ -117,6 +119,34 @@ export const chapters = {
     ] satisfies (Copy & { id: string })[],
   },
 
+  alternatives: {
+    title: "Was the rule worth it?",
+    intro: {
+      simple: "A rule is only worth having if it beats the simple things you could do instead. Here it is against five of them, all tested the same way, with the same trading costs.",
+      expert: "Five simpler alternatives plus AGG on the same dates, execution lag and {{alt.meta.transaction_cost_bps|num2}} bp cost model. Differences use daily strategy-minus-alternative returns; intervals are 95 percent stationary block bootstrap ({{alt.meta.bootstrap.resamples|int}} resamples, mean block {{alt.meta.bootstrap.mean_block_length_days|int}} days).",
+    } satisfies Copy,
+    points: [
+      { id: "shy",
+        simple: "Against simply holding short-term bonds, the safest choice, the rule ended {{alt_extra_vs_shy|usd0}} ahead ({{alt.series.strategy.cagr|pct2}} a year versus {{alt.series.shy.cagr|pct2}}). It was ahead in {{alt.versus.shy.rolling_3y.share_strategy_ahead|pct0}} of all three-year stretches.",
+        expert: "vs SHY: ΔCAGR {{alt.versus.shy.cagr_difference|spct2}}, 95 percent CI {{alt.versus.shy.bootstrap.cagr_difference_ci95.0|spct2}} to {{alt.versus.shy.bootstrap.cagr_difference_ci95.1|spct2}}; IR {{alt.versus.shy.information_ratio|num2}}, P(IR > 0) {{alt.versus.shy.probability_information_ratio_above_zero|num2}}; ahead in {{alt.versus.shy.rolling_3y.share_strategy_ahead|pct0}} of rolling 3-year windows." },
+      { id: "shy-cost",
+        simple: "The price of that extra growth: short bonds alone had a smaller worst fall ({{alt.series.shy.max_drawdown|apct1}} versus {{alt.series.strategy.max_drawdown|apct1}}) and lost a little less in 2022.",
+        expert: "SHY max drawdown {{alt.series.shy.max_drawdown|pct1}} vs {{alt.series.strategy.max_drawdown|pct1}}; volatility {{alt.series.shy.annualized_volatility|pct2}} vs {{alt.series.strategy.annualized_volatility|pct2}}; 2022 {{alt.series.shy.episodes.2022|spct1}} vs {{alt.series.strategy.episodes.2022|spct1}}." },
+      { id: "static",
+        simple: "Does checking every month matter? A fixed mix with the rule's average holdings (which you could only choose with hindsight) grew to {{alt.series.static_mix.final_value_of_10000|usd0}} and fell up to {{alt.series.static_mix.max_drawdown|apct1}}. The rule did better on both.",
+        expert: "Static mix SHY {{alt.meta.static_mix_weights.SHY|pct1}} / IEF {{alt.meta.static_mix_weights.IEF|pct1}} / TLT {{alt.meta.static_mix_weights.TLT|pct1}} (hindsight): CAGR {{alt.series.static_mix.cagr|pct2}}, max drawdown {{alt.series.static_mix.max_drawdown|pct1}}; ΔCAGR CI {{alt.versus.static_mix.bootstrap.cagr_difference_ci95.0|spct2}} to {{alt.versus.static_mix.bootstrap.cagr_difference_ci95.1|spct2}}." },
+      { id: "filter",
+        simple: "Switching off the trend filter left growth almost unchanged, but the worst fall deepened from {{alt.series.strategy.max_drawdown|apct1}} to {{alt.series.inverse_vol.max_drawdown|apct1}}, and the 2022 loss from {{alt.series.strategy.episodes.2022|apct1}} to {{alt.series.inverse_vol.episodes.2022|apct1}}. The filter's job is protection.",
+        expert: "Inverse-volatility without the filter: CAGR {{alt.series.inverse_vol.cagr|pct2}}, volatility {{alt.series.inverse_vol.annualized_volatility|pct2}}, max drawdown {{alt.series.inverse_vol.max_drawdown|pct1}}; P(IR > 0) of the filter {{alt.versus.inverse_vol.probability_information_ratio_above_zero|num2}}." },
+      { id: "agg-risk",
+        simple: "A mix of the bond market and cash, with the same day-to-day ups and downs as the rule, grew slightly more ({{alt.series.agg_vol_matched.final_value_of_10000|usd0}}) but fell further at its worst ({{alt.series.agg_vol_matched.max_drawdown|apct1}}). The rule mainly buys smaller crashes, not higher returns.",
+        expert: "AGG/T-bill mix at {{alt.meta.agg_vol_matched_fraction|pct0}} AGG (volatility-matched, hindsight): CAGR {{alt.series.agg_vol_matched.cagr|pct2}}, max drawdown {{alt.series.agg_vol_matched.max_drawdown|pct1}}, 2022 {{alt.series.agg_vol_matched.episodes.2022|spct1}}; ΔCAGR {{alt.versus.agg_vol_matched.cagr_difference|spct2}}." },
+      { id: "uncertain",
+        simple: "None of these gaps is large enough to rule out luck: for every alternative, the plausible range of the difference includes zero.",
+        expert: "All six 95 percent bootstrap intervals for ΔCAGR contain zero, including against equal weight ({{alt.versus.equal_weight.cagr_difference|spct2}}) and AGG ({{alt.versus.agg.cagr_difference|spct2}})." },
+    ] satisfies (Copy & { id: string })[],
+  },
+
   honesty: {
     title: "What it did not do",
     points: [
@@ -141,6 +171,10 @@ export const chapters = {
       simple: "Statistics can estimate how likely a result is just luck. Allowing for the fact that {{rb.meta.configurations.length|int}} versions of the rule were tested, the evidence that it beats cash is suggestive, not conclusive.",
       expert: "On T-bill excess returns: PSR(0) {{rb.tbill_excess.psr_vs_zero|num2}}, Deflated Sharpe over {{rb.meta.configurations.length|int}} trials {{rb.tbill_excess.dsr_six_trials|num2}}, CSCV PBO {{rb.tbill_excess.pbo.pbo|num2}} ({{rb.tbill_excess.pbo.splits|int}} splits). Below the 0.95 significance convention.",
     } satisfies Copy,
+    timing: {
+      simple: "Did I pick a lucky day to trade? I re-ran the rule trading on each of the last {{timing.spread.cagr.count|int}} trading days of the month (every month has at least that many). The day I use, the last one, landed in the middle (rank {{timing.spread.final_value_of_10000.baseline_rank_from_best|int}} of {{timing.spread.final_value_of_10000.count|int}}); final values ranged from {{timing.spread.final_value_of_10000.min|usd0}} to {{timing.spread.final_value_of_10000.max|usd0}}.",
+      expert: "Rebalance-day timing luck ({{timing.spread.cagr.count|int}} offsets from the last trading day back, common window from {{timing.meta.common_start|date}}): CAGR {{timing.spread.cagr.min|pct2}}–{{timing.spread.cagr.max|pct2}}, T-bill Sharpe {{timing.spread.sharpe_tbill.min|num2}}–{{timing.spread.sharpe_tbill.max|num2}}, max drawdown {{timing.spread.max_drawdown.min|pct1}} to {{timing.spread.max_drawdown.max|pct1}}; equal split across all days: CAGR {{timing.blended.cagr|pct2}}.",
+    } satisfies Copy,
     meter: {
       simple: "Try it yourself in the lab: every version you test makes a good-looking result more likely to be luck. The meter shows how much.",
       expert: "The lab recomputes the Deflated Sharpe Ratio from your own trials: the expected maximum Sharpe of N unskilled trials rises with N and with the dispersion of the trial Sharpes.",
@@ -158,16 +192,16 @@ export const chapters = {
   lab: {
     title: "Strategy lab",
     intro: {
-      simple: "Change the rule and the whole history reruns instantly in your browser — the same calculation as the research code, checked to match it exactly.",
-      expert: "A TypeScript port of the Python engine runs client-side; a parity test requires agreement to 1e-9 for every daily NAV, rebalance and metric.",
+      simple: "Change the rule, switch off the trend filter, pick a different trading day or a fixed mix, and the whole history reruns instantly in your browser. It is the same calculation as the research code, checked to match it exactly.",
+      expert: "A TypeScript port of the Python engine runs client-side, including rebalance-day offsets, the unfiltered and fixed-mix alternatives; a parity test requires agreement to 1e-9 for every daily NAV, rebalance and metric.",
     } satisfies Copy,
   },
 
   current: {
     title: "Where the model stands now",
     text: {
-      simple: "At the latest data point the rule holds mostly the short, safe fund: {{latest.target_weights.SHY|pct0}} short, {{latest.target_weights.IEF|pct0}} medium, {{latest.target_weights.TLT|pct0}} long. This is a description of a historical model, not advice.",
-      expert: "Latest target weights (data through {{meta.end_date|date}}): SHY {{latest.target_weights.SHY|pct1}}, IEF {{latest.target_weights.IEF|pct1}}, TLT {{latest.target_weights.TLT|pct1}}. Not investment advice.",
+      simple: "At its last monthly check ({{latest.signal_date|date}}) the rule held mostly the short, safe fund: {{latest.target_weights.SHY|pct0}} short, {{latest.target_weights.IEF|pct0}} medium, {{latest.target_weights.TLT|pct0}} long. This is a description of a historical model, not advice.",
+      expert: "Latest month-end signal {{latest.signal_date|date}} (data through {{meta.end_date|date}}; the incomplete month is not treated as a rebalance): SHY {{latest.target_weights.SHY|pct1}}, IEF {{latest.target_weights.IEF|pct1}}, TLT {{latest.target_weights.TLT|pct1}}. Not investment advice.",
     } satisfies Copy,
   },
 };
@@ -212,6 +246,12 @@ export const research = {
     { cite: "Bailey, Borwein, López de Prado & Zhu (2017). The Probability of Backtest Overfitting. Journal of Computational Finance.",
       finding: "Combinatorially symmetric cross-validation estimates how often the in-sample winner underperforms out of sample.",
       relation: "Applied here across the six configurations.", stance: "method" },
+    { cite: "Hoffstein, Faber & Braun (2020). Rebalance Timing Luck: The (Dumb) Luck of Smart Beta. SSRN working paper.",
+      finding: "Strategies that rebalance on a fixed calendar day can show large performance differences purely from which day is chosen.",
+      relation: "Applied here by re-running the rule on every possible trading day of the month.", stance: "method" },
+    { cite: "Politis & Romano (1994). The Stationary Bootstrap. Journal of the American Statistical Association 89(428), 1303–1313.",
+      finding: "Resampling random-length blocks of a time series keeps its short-term dependence when estimating uncertainty.",
+      relation: "Used for the confidence intervals in the comparison with simpler alternatives.", stance: "method" },
     { cite: "Bailey & López de Prado (2012). The Sharpe Ratio Efficient Frontier. Journal of Risk.",
       finding: "Introduces the Probabilistic Sharpe Ratio, accounting for track length, skewness and kurtosis.",
       relation: "Used for the confidence that the true Sharpe exceeds zero.", stance: "method" },
@@ -239,6 +279,10 @@ export const glossary: { term: string; simple: string; expert: string }[] = [
   { term: "Risk-free rate", simple: "What you could earn with almost no risk, like a Treasury bill.", expert: "3-month T-bill (FRED DTB3), converted to a bond-equivalent yield." },
   { term: "Real return", simple: "Growth after accounting for rising prices (inflation).", expert: "Nominal growth deflated by CPI-U." },
   { term: "Benchmark", simple: "What you compare against — here, the whole U.S. bond market (AGG).", expert: "Passive buy-and-hold AGG, no costs." },
+  { term: "Information ratio", simple: "How steadily one approach beat another, not just by how much.", expert: "Annualised mean of the return difference divided by its standard deviation (tracking error)." },
+  { term: "Confidence interval", simple: "A range that likely contains the true answer. If it includes zero, the difference could be luck.", expert: "Here a 95 percent percentile interval from a stationary block bootstrap." },
+  { term: "Bootstrap", simple: "Reshuffling history many times to see how much a result could vary by chance.", expert: "Resampling blocks of daily returns with replacement (Politis & Romano, 1994)." },
+  { term: "Timing luck", simple: "Results that depend on which day of the month you happen to trade.", expert: "Dispersion of outcomes across rebalance-day offsets (Hoffstein, Faber & Braun, 2020)." },
   { term: "Holdout", simple: "A later period kept aside to check the rule without changing it.", expert: "2020-onward evaluation with parameters fixed in advance." },
   { term: "Overfitting", simple: "Tuning a rule until it fits the past by luck — and then it fails in the future.", expert: "Selection bias from multiple testing on the same history." },
   { term: "Deflated Sharpe Ratio", simple: "A Sharpe ratio corrected for how many versions of the rule were tried.", expert: "PSR against the expected maximum Sharpe of N unskilled trials (Bailey & López de Prado, 2014)." },
@@ -278,5 +322,13 @@ export const claims: { id: string; text: string; check: string }[] = [
   { id: "trailed-most-years", text: "It trailed the bond market in most calendar years.", check: "beat_agg_years < years_count / 2" },
   { id: "holdout-beat", text: "In the holdout it grew faster than the bond market.", check: "holdout.holdout.strategy.cagr > holdout.holdout.benchmark.cagr" },
   { id: "not-significant", text: "Evidence is suggestive, not conclusive (below 0.95).", check: "rb.tbill_excess.dsr_six_trials < 0.95 and rb.tbill_excess.psr_vs_zero < 0.95" },
+  { id: "beats-shy", text: "The rule ended ahead of holding only short bonds.", check: "alt_extra_vs_shy > 0 and alt.series.strategy.cagr > alt.series.shy.cagr" },
+  { id: "shy-safer", text: "Short bonds alone had a smaller worst fall and lost less in 2022.", check: "alt.series.shy.max_drawdown > alt.series.strategy.max_drawdown and alt.series.shy.episodes.2022 > alt.series.strategy.episodes.2022" },
+  { id: "beats-static", text: "The rule beat the hindsight fixed mix on growth and worst fall.", check: "alt.series.strategy.final_value_of_10000 > alt.series.static_mix.final_value_of_10000 and alt.series.strategy.max_drawdown > alt.series.static_mix.max_drawdown" },
+  { id: "filter-protects", text: "Without the filter: growth almost unchanged, deeper worst fall and 2022 loss.", check: "-0.002 < alt.series.strategy.cagr - alt.series.inverse_vol.cagr < 0.002 and alt.series.inverse_vol.max_drawdown < alt.series.strategy.max_drawdown and alt.series.inverse_vol.episodes.2022 < alt.series.strategy.episodes.2022" },
+  { id: "volmatched", text: "Vol-matched AGG/cash grew slightly more but fell further.", check: "alt.series.agg_vol_matched.final_value_of_10000 > alt.series.strategy.final_value_of_10000 and alt.series.agg_vol_matched.cagr - alt.series.strategy.cagr < 0.005 and alt.series.agg_vol_matched.max_drawdown < alt.series.strategy.max_drawdown" },
+  { id: "volmatched-same-risk", text: "The vol-matched mix has the rule's volatility.", check: "0.98 < alt.series.agg_vol_matched.annualized_volatility / alt.series.strategy.annualized_volatility < 1.02" },
+  { id: "ci-include-zero", text: "Every 95-percent interval for the CAGR difference includes zero.", check: "alt.versus.shy.bootstrap.cagr_difference_ci95.0 < 0 < alt.versus.shy.bootstrap.cagr_difference_ci95.1 and alt.versus.static_mix.bootstrap.cagr_difference_ci95.0 < 0 < alt.versus.static_mix.bootstrap.cagr_difference_ci95.1 and alt.versus.inverse_vol.bootstrap.cagr_difference_ci95.0 < 0 < alt.versus.inverse_vol.bootstrap.cagr_difference_ci95.1 and alt.versus.equal_weight.bootstrap.cagr_difference_ci95.0 < 0 < alt.versus.equal_weight.bootstrap.cagr_difference_ci95.1 and alt.versus.agg_vol_matched.bootstrap.cagr_difference_ci95.0 < 0 < alt.versus.agg_vol_matched.bootstrap.cagr_difference_ci95.1 and alt.versus.agg.bootstrap.cagr_difference_ci95.0 < 0 < alt.versus.agg.bootstrap.cagr_difference_ci95.1" },
+  { id: "timing-middle", text: "The last trading day landed in the middle of all possible days.", check: "timing.spread.final_value_of_10000.count / 4 <= timing.spread.final_value_of_10000.baseline_rank_from_best <= 3 * timing.spread.final_value_of_10000.count / 4" },
   { id: "now-mostly-short", text: "The rule currently holds mostly the short fund.", check: "latest.target_weights.SHY > 0.5" },
 ];

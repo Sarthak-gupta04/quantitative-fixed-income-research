@@ -15,15 +15,21 @@ import numpy as np
 import pandas as pd
 import pytest
 
+from analytics.alternatives import constant_targets, monthly_rule_returns
 from analytics.backtest import run_backtest
-from analytics.config import PROJECT_ROOT, PUBLIC_DATA_DIR, SENSITIVITY_PARAMETER_GRID, StrategyParameters
+from analytics.config import PROJECT_ROOT, PUBLIC_DATA_DIR, SENSITIVITY_PARAMETER_GRID, TICKERS, StrategyParameters
+from analytics.signals import compute_eligibility, compute_weights, get_rebalance_dates
 from analytics.metrics import annualized_return, annualized_volatility, max_drawdown, sharpe_ratio
 from analytics.robustness import deflated_sharpe, expected_max_sharpe, moments, probabilistic_sharpe
 
 TOL = 1e-9
 EXTRA = [StrategyParameters(momentum_window=120, volatility_window=60),
-         StrategyParameters(momentum_window=20, volatility_window=10, transaction_cost_rate=10 / 10_000)]
+         StrategyParameters(momentum_window=20, volatility_window=10, transaction_cost_rate=10 / 10_000),
+         StrategyParameters(rebalance_offset=3),
+         StrategyParameters(momentum_window=40, rebalance_offset=18)]
 CONFIGS = [*SENSITIVITY_PARAMETER_GRID, *EXTRA]
+# Lab-only modes compared with analytics.alternatives (same mechanics, baseline windows).
+ALT_MODES = ["shy", "equal_weight", "static_mix", "inverse_vol"]
 
 
 def node_supports_types() -> bool:
@@ -49,11 +55,31 @@ def prices_returns(engine_data):
     return prices, prices.pct_change(fill_method=None).iloc[1:]
 
 
+def alt_static_weights(prices_returns):
+    run = run_backtest(*prices_returns)
+    average = run.evaluation_weights[TICKERS].mean()
+    return (average / average.sum()).tolist()
+
+
+def alt_config(mode, static_weights):
+    base = {"momentumWindow": 60, "volatilityWindow": 20, "transactionCostBps": 2.0}
+    if mode == "shy":
+        return {**base, "fixedWeights": [1, 0, 0]}
+    if mode == "equal_weight":
+        return {**base, "fixedWeights": [1 / 3, 1 / 3, 1 - 2 / 3]}
+    if mode == "static_mix":
+        return {**base, "fixedWeights": static_weights}
+    return {**base, "trendFilter": False}
+
+
 @pytest.fixture(scope="module")
-def node_output(tmp_path_factory):
+def node_output(tmp_path_factory, prices_returns):
     folder = tmp_path_factory.mktemp("parity")
     configs = [{"momentumWindow": p.momentum_window, "volatilityWindow": p.volatility_window,
-                "transactionCostBps": p.transaction_cost_rate * 10_000} for p in CONFIGS]
+                "transactionCostBps": p.transaction_cost_rate * 10_000, "rebalanceOffset": p.rebalance_offset}
+               for p in CONFIGS]
+    static_weights = alt_static_weights(prices_returns)
+    configs += [alt_config(mode, static_weights) for mode in ALT_MODES]
     (folder / "configs.json").write_text(json.dumps(configs))
     subprocess.run(["node", "--experimental-strip-types", "--no-warnings", str(PROJECT_ROOT / "scripts" / "engine-parity.mjs"),
                     str(folder / "configs.json"), str(folder / "out.json")], check=True)
@@ -95,6 +121,31 @@ def test_typescript_engine_matches_python(index, prices_returns, node_output):
     assert m["maxDrawdown"] == pytest.approx(max_drawdown(py.net_nav), abs=TOL)
     assert m["rebalances"] == len(audit)
     assert ts["benchmarkMetrics"]["cagr"] == pytest.approx(annualized_return(py.benchmark_nav), abs=TOL)
+
+
+@pytest.mark.parametrize("mode", ALT_MODES)
+def test_typescript_alternative_modes_match_python(mode, prices_returns, node_output):
+    prices, returns = prices_returns
+    run = run_backtest(prices, returns)
+    if mode == "inverse_vol":
+        eligibility = compute_eligibility(run.momentum)
+        eligibility[:] = run.momentum[TICKERS].notna().to_numpy()
+        targets = compute_weights(eligibility, run.realized_volatility)
+    else:
+        weights = dict(zip(TICKERS, alt_config(mode, alt_static_weights(prices_returns))["fixedWeights"]))
+        targets = constant_targets(run, weights)
+    expected = monthly_rule_returns(run, returns, targets, 2.0 / 10_000)
+    ts = node_output["results"][len(CONFIGS) + ALT_MODES.index(mode)]
+    assert ts["firstInvestableDate"] == run.first_investable_date.date().isoformat()
+    np.testing.assert_allclose(ts["netReturns"], expected.to_numpy(), rtol=0, atol=TOL)
+    np.testing.assert_allclose(ts["nav"][1:], (1 + expected).cumprod().to_numpy(), rtol=0, atol=TOL)
+
+
+def test_typescript_rebalance_calendar_matches_python(node_output):
+    dates = pd.DatetimeIndex(node_output["calendar"]["dates"])
+    for offset, indices in node_output["calendar"]["indices"].items():
+        expected = get_rebalance_dates(dates, offset=int(offset))
+        assert [dates[i] for i in indices] == list(expected)
 
 
 def test_baseline_tbill_sharpe_matches_site_metrics(node_output):

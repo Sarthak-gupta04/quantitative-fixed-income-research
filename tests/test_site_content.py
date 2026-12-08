@@ -39,7 +39,10 @@ def strings(node):
 def lookup(context, path):
     value = context
     for key in path.split("."):
-        value = len(value) if key == "length" and isinstance(value, list) else value[key]
+        if isinstance(value, list):
+            value = len(value) if key == "length" else value[int(key)]
+        else:
+            value = value[key]
     return value
 
 

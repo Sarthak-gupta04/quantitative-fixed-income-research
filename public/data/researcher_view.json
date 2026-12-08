@@ -1,30 +1,30 @@
 {
-  "analysis_timestamp_utc": "2026-12-07T13:50:18.974209+00:00",
+  "analysis_timestamp_utc": "2026-12-08T05:40:09.854705+00:00",
   "methodology": {
     "scope": "Factual summary of the latest saved signal, effective allocation, and realised risk measurements.",
     "not_investment_advice": true,
     "no_forecast": true
   },
   "latest_signal": {
-    "signal_date": "2026-12-04",
+    "signal_date": "2026-11-30",
     "momentum": {
-      "SHY": 0.0038804091097599,
-      "IEF": 0.0035490375196602,
-      "TLT": 0.0048831923813057
+      "SHY": 0.0038882433055704,
+      "IEF": -0.0002302526643231,
+      "TLT": 0.0013734149915005
     },
     "realized_volatility": {
-      "SHY": 0.0267666771934398,
-      "IEF": 0.0779678292278397,
-      "TLT": 0.1351334283603497
+      "SHY": 0.0214368403476173,
+      "IEF": 0.0674401237156965,
+      "TLT": 0.1185295184209239
     },
     "target_weights": {
-      "SHY": 0.6487692697586267,
-      "IEF": 0.2227251648357068,
-      "TLT": 0.1285055654056663
+      "SHY": 0.846842908994533,
+      "IEF": 0.0,
+      "TLT": 0.153157091005467
     },
     "eligibility": {
       "SHY": true,
-      "IEF": true,
+      "IEF": false,
       "TLT": true
     },
     "is_fully_defensive": false
@@ -32,29 +32,29 @@
   "latest_effective_allocation": {
     "date": "2026-12-04",
     "weights": {
-      "SHY": 0.8468429097572173,
+      "SHY": 0.846842908994533,
       "IEF": 0.0,
-      "TLT": 0.1531570902427827
+      "TLT": 0.153157091005467
     }
   },
   "latest_observable_rebalance": {
     "signal_date": "2026-11-30",
     "effective_date": "2026-12-01",
     "weights": {
-      "SHY": 0.8468429097572173,
+      "SHY": 0.846842908994533,
       "IEF": 0.0,
-      "TLT": 0.1531570902427827
+      "TLT": 0.153157091005467
     },
-    "trading_notional": 0.3063141804855654,
-    "one_way_turnover": 0.1531570902427827,
-    "transaction_cost": 6.126283609711309e-05
+    "trading_notional": 0.3063141820109341,
+    "one_way_turnover": 0.153157091005467,
+    "transaction_cost": 6.126283640218682e-05
   },
   "recent_realized_risk": {
     "date": "2026-12-04",
-    "strategy_rolling_volatility": 0.033855912873854,
-    "benchmark_rolling_volatility": 0.0610636678513292,
-    "strategy_drawdown": -0.0148921143653074,
-    "benchmark_drawdown": -0.0337494935574125
+    "strategy_rolling_volatility": 0.0338559132249684,
+    "benchmark_rolling_volatility": 0.0610636678067515,
+    "strategy_drawdown": -0.0148920014113039,
+    "benchmark_drawdown": -0.0337493444879193
   },
-  "summary": "As of the latest target signal (2026-12-04), IEF and TLT were not both excluded under the documented momentum rule. The latest available effective allocation is dated 2026-12-04. This describes calculated historical inputs and portfolio state only; it is not an investment recommendation or forecast."
+  "summary": "As of the latest target signal (2026-11-30), IEF and TLT were not both excluded under the documented momentum rule. The latest available effective allocation is dated 2026-12-04. This describes calculated historical inputs and portfolio state only; it is not an investment recommendation or forecast."
 }

@@ -1,3 +1,8 @@
+> **Historical document.** This describes the earlier interactive frontend.
+> The site is being redesigned (see `docs/PHASE2_DATA_LAYER.md`); several
+> components named here were removed as unused in the Phase 2 cleanup. Kept for
+> reference only.
+
 # Interactive frontend handoff
 
 Implemented on `codex/interactive-research` in an isolated worktree based on

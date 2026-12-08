@@ -11,6 +11,8 @@ export interface ContentSources {
   holdout: { periods: Record<string, unknown> };
   researcherView: { latest_signal: Record<string, unknown> };
   sensitivity: Record<string, unknown>;
+  alternatives: { series: Record<string, { final_value_of_10000: number }>; versus: Record<string, unknown> };
+  timing: Record<string, unknown>;
   rebalanceCount: number;
   startDollars: number;
 }
@@ -33,6 +35,9 @@ export function buildContext(src: ContentSources): ContentContext {
     sens: src.sensitivity,
     rebalances: src.rebalanceCount,
     start_dollars: src.startDollars,
+    alt: src.alternatives,
+    timing: src.timing,
+    alt_extra_vs_shy: src.alternatives.series.strategy.final_value_of_10000 - src.alternatives.series.shy.final_value_of_10000,
     beat_agg_years: full.filter(y => y.strategy > y.agg).length,
     years_count: full.length,
   };

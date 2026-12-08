@@ -42,7 +42,7 @@ Answer (honest): The strategy underperforms the AGG benchmark in absolute return
 
 - **Source:** Yahoo Finance via `yfinance` (Python)
 - **Price field:** Adjusted Close (`Adj Close`) — total-return proxy (dividends reinvested, splits adjusted)
-- **Raw price history:** 2003-10-01 → latest available date
+- **Raw price history:** 2003-10-01 → 2026-12-04 (pinned; read from the committed snapshot in `data/external/yahoo/`, or re-downloaded with `--live`)
 - **Frequency:** Daily
 
 ### Evaluation Window and Warm-up
@@ -147,7 +147,8 @@ snapshot and will update when the pipeline is re-run.
 4. Sharpe ratio uses Rf = 0% (documented assumption)
 5. Transaction cost estimate (2 bps per traded-notional unit) is approximate
 6. Period includes a long Treasury bull market (2003–2021) and 2022 rate shock
-7. No inflation adjustment (nominal returns only)
+7. Baseline figures are nominal; inflation-adjusted figures are in `public/data/site/metrics.json`
+8. Against short bonds only (SHY) and other simple alternatives, no difference is statistically conclusive (`public/data/site/alternatives.json`)
 8. Data source quality (Yahoo Finance may contain errors)
 
 ---
@@ -218,10 +219,12 @@ was checked.
 
 ```bash
 python -m analytics.fetch_site_data   # external sources -> data/external/ (manifest + hashes)
-python run_pipeline.py                # baseline (pinned to 2026-12-04 in analytics/config.py)
+python run_pipeline.py                # baseline from the committed price snapshot (pinned to 2026-12-04); --live re-downloads
 python -m analytics.research_outputs  # supplemental research outputs
 python -m analytics.site_data         # growth, metrics, crises, curve, funds, game, engine
 python -m analytics.robustness        # PSR, Deflated Sharpe, PBO
+python -m analytics.alternatives      # the rule vs simpler alternatives, with bootstrap intervals
+python -m analytics.timing_luck       # the rule on every rebalance day of the month
 pytest -q                             # engine parity and content tests need Node.js >= 22.6
 ```
 
@@ -241,9 +244,10 @@ pip install yfinance pandas numpy pytest
 npm install  # (in project root)
 ```
 
-### Step 1: Download data
+### Step 1: Load raw prices
 ```bash
-python analytics/download_data.py
+python analytics/download_data.py          # committed snapshot (reproducible)
+python analytics/download_data.py --live   # fresh yfinance download (adjusted closes drift slightly)
 ```
 
 ### Step 2: Clean data

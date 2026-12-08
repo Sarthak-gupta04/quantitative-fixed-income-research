@@ -465,7 +465,7 @@ def run_backtest(
         rvol,
         min_realized_volatility=parameters.min_realized_volatility,
     )
-    rebalance_dates = get_rebalance_dates(prices.index)
+    rebalance_dates = get_rebalance_dates(prices.index, offset=parameters.rebalance_offset)
     active_weights = build_active_weights(
         target_weights,
         rebalance_dates,

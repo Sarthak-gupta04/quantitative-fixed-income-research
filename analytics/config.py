@@ -90,6 +90,9 @@ class StrategyParameters:
     transaction_cost_rate: float = TRANSACTION_COST_RATE
     signal_to_weight_lag: int = SIGNAL_TO_WEIGHT_LAG
     min_realized_volatility: float = MIN_REALIZED_VOLATILITY
+    # 0 = last trading day of the month (published rule); k = (k+1)-th last.
+    # Non-zero values exist only for the rebalance-day ("timing luck") study.
+    rebalance_offset: int = 0
 
 
 DEFAULT_STRATEGY_PARAMETERS = StrategyParameters()

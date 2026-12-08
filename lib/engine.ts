@@ -19,6 +19,12 @@ export interface EngineParams {
   momentumWindow: number;
   volatilityWindow: number;
   transactionCostBps: number;
+  /** 0 = last trading day of the month (published rule); k = (k+1)-th last trading day. */
+  rebalanceOffset?: number;
+  /** false = never step aside from falling funds (inverse-volatility only). Default true. */
+  trendFilter?: boolean;
+  /** Hold this fixed SHY/IEF/TLT mix instead of the rule (rebalanced monthly, same costs). */
+  fixedWeights?: [number, number, number];
 }
 
 export interface Rebalance {
@@ -74,9 +80,48 @@ function sampleStd(values: number[]): number {
 }
 
 export function validateParams(p: EngineParams): void {
+  const offset = p.rebalanceOffset ?? 0;
+  const fixed = p.fixedWeights;
+  const fixedOk = fixed === undefined || (fixed.length === 3 && fixed.every(v => Number.isFinite(v) && v >= 0)
+    && Math.abs(fixed[0] + fixed[1] + fixed[2] - 1) <= 1e-9);
   const ok = Number.isInteger(p.momentumWindow) && p.momentumWindow >= 2 && Number.isInteger(p.volatilityWindow)
-    && p.volatilityWindow >= 2 && Number.isFinite(p.transactionCostBps) && p.transactionCostBps >= 0;
+    && p.volatilityWindow >= 2 && Number.isFinite(p.transactionCostBps) && p.transactionCostBps >= 0
+    && Number.isInteger(offset) && offset >= 0 && fixedOk;
   if (!ok) throw new Error("Invalid engine parameters");
+}
+
+/** Last weekday (Mon–Fri) of the month containing an ISO date, as an ISO date. */
+export function lastWeekdayOfMonth(isoDate: string): string {
+  const year = Number(isoDate.slice(0, 4));
+  const month = Number(isoDate.slice(5, 7));
+  const day = new Date(Date.UTC(year, month, 0)); // day 0 of next month = last day of this month
+  while (day.getUTCDay() === 0 || day.getUTCDay() === 6) day.setUTCDate(day.getUTCDate() - 1);
+  return day.toISOString().slice(0, 10);
+}
+
+/**
+ * Mirrors analytics.signals.get_rebalance_dates: one index per complete month, the
+ * (offset+1)-th last trading day. A final month the data has not finished is skipped;
+ * a partial first month is skipped only when it is too short for the offset.
+ */
+export function rebalanceIndices(dates: string[], offset = 0): number[] {
+  const groups: number[][] = [];
+  for (let t = 0; t < dates.length; t++) {
+    if (t === 0 || dates[t].slice(0, 7) !== dates[t - 1].slice(0, 7)) groups.push([]);
+    groups[groups.length - 1].push(t);
+  }
+  const lastDate = dates[dates.length - 1];
+  const finalComplete = lastDate >= lastWeekdayOfMonth(lastDate);
+  const out: number[] = [];
+  groups.forEach((days, g) => {
+    if (g === groups.length - 1 && !finalComplete) return;
+    if (offset >= days.length) {
+      if (g === 0) return;
+      throw new Error(`Rebalance offset ${offset} needs ${offset + 1} trading days; ${dates[days[0]].slice(0, 7)} has ${days.length}`);
+    }
+    out.push(days[days.length - 1 - offset]);
+  });
+  return out;
 }
 
 export function runBacktest(data: EngineData, params: EngineParams): EngineResult {
@@ -97,8 +142,9 @@ export function runBacktest(data: EngineData, params: EngineParams): EngineResul
   const momentum = P.map(p => p.map((v, t) => (t >= L ? v / p[t - L] - 1 : NaN)));
   const vol = r.map(series => series.map((_, t) => (t >= W ? sampleStd(series.slice(t - W + 1, t + 1)) * Math.sqrt(ann) : NaN)));
 
-  const targetAt = (t: number): number[] => {
-    const eligible = ASSETS.map((_, i) => (i === DEFENSIVE ? !Number.isNaN(momentum[i][t]) : momentum[i][t] > 0));
+  const filter = params.trendFilter ?? true;
+  const ruleTarget = (t: number): number[] => {
+    const eligible = ASSETS.map((_, i) => (i === DEFENSIVE || !filter ? !Number.isNaN(momentum[i][t]) : momentum[i][t] > 0));
     const weights = [0, 0, 0];
     if (!eligible.some(Boolean)) return weights;
     const valid = ASSETS.map((_, i) => i).filter(i => eligible[i] && !Number.isNaN(vol[i][t]) && vol[i][t] > MIN_REALIZED_VOLATILITY);
@@ -108,10 +154,14 @@ export function runBacktest(data: EngineData, params: EngineParams): EngineResul
     for (const i of valid) weights[i] = 1 / vol[i][t] / total;
     return weights;
   };
+  // A fixed mix is scheduled on exactly the dates where the rule itself has a valid target.
+  const fixed = params.fixedWeights;
+  const targetAt = (t: number): number[] => {
+    const rule = ruleTarget(t);
+    return fixed && isFullyInvested(rule) ? [...fixed] : rule;
+  };
 
-  // Rebalance dates: last price date of each calendar month.
-  const rebalanceIdx: number[] = [];
-  for (let t = 0; t < n; t++) if (t === n - 1 || dates[t + 1].slice(0, 7) !== dates[t].slice(0, 7)) rebalanceIdx.push(t);
+  const rebalanceIdx = rebalanceIndices(dates, params.rebalanceOffset ?? 0);
 
   // Active weights on the returns index, held until the next rebalance, then lagged one trading day.
   const scheduled: (number[] | null)[] = new Array(n).fill(null);
@@ -168,7 +218,7 @@ export function runBacktest(data: EngineData, params: EngineParams): EngineResul
     const triple = (f: (i: number) => number) => [f(0), f(1), f(2)] as [number, number, number];
     rebalances.push({
       signalDate: dates[t], effectiveDate: dates[effective], weights: triple(i => scheduled[t]![i]),
-      eligible: [!Number.isNaN(momentum[0][t]), momentum[1][t] > 0, momentum[2][t] > 0],
+      eligible: [!Number.isNaN(momentum[0][t]), filter ? momentum[1][t] > 0 : !Number.isNaN(momentum[1][t]), filter ? momentum[2][t] > 0 : !Number.isNaN(momentum[2][t])],
       momentum: triple(i => momentum[i][t]), volatility: triple(i => vol[i][t]), tradingNotional: notional[effective],
     });
   }

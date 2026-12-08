@@ -1,5 +1,5 @@
 {
-  "analysis_timestamp_utc": "2026-12-07T13:50:19.085348+00:00",
+  "analysis_timestamp_utc": "2026-12-08T05:40:09.968972+00:00",
   "workflow_reproducibility_note": "The code, parameter settings, saved raw-data hashes, and output workflow are recorded to support reproducible analysis. Yahoo Finance data can be revised or served differently over time, so a fresh download is not guaranteed to reproduce this snapshot byte-for-byte.",
   "data_source": {
     "provider": "Yahoo Finance",
@@ -17,17 +17,17 @@
       "AGG": "iShares Core U.S. Agg Bond"
     },
     "price_field_per_ticker": {
-      "SHY": "Adj Close",
-      "IEF": "Adj Close",
-      "TLT": "Adj Close",
-      "AGG": "Adj Close"
+      "SHY": "Adj Close (snapshot)",
+      "IEF": "Adj Close (snapshot)",
+      "TLT": "Adj Close (snapshot)",
+      "AGG": "Adj Close (snapshot)"
     },
-    "download_timestamp_utc": "2026-12-07T13:49:37.711195+00:00",
+    "download_timestamp_utc": "2026-12-08T05:39:25.746288+00:00",
     "data_start": "2003-10-01",
     "data_end": "2026-12-04",
     "download_notes": "Prices are adjusted-close where 'Adj Close' is available from yfinance. This is a total-return proxy (dividends reinvested, splits adjusted). Source: Yahoo Finance via yfinance. Not suitable as live investment data. Educational use only.",
     "raw_file_sha256": {
-      "prices_raw.csv": "21d6733fe146c7486d7f5b9bd4fe79de46486649b4a5d793c59eb7f4594fe691"
+      "prices_raw.csv": "75ceb5d2dbcca438ce143782b56349c503ad56e248f51bfae5805f9bf5bf1ff3"
     }
   },
   "strategy_parameters": {
@@ -43,7 +43,7 @@
   },
   "runtime": {
     "python": "3.13.18",
-    "platform": "Linux-6.18.44-fc-v1300-x86_64-with-glibc2.39",
+    "platform": "Linux-6.18.44-fc-v1362-x86_64-with-glibc2.39",
     "packages": {
       "numpy": "2.5.3",
       "pandas": "3.0.5",

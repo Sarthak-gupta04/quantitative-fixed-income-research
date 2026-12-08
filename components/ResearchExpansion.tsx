@@ -50,19 +50,6 @@ export function CurveSection({ data }: { data: DashboardData["yieldCurve"] }) {
   </div></section>;
 }
 
-export function DecisionSection({ data }: { data: DashboardData["signalDiagnostics"] }) {
-  const [selected, setSelected] = useState(Math.max(0, data.records.length - 1));
-  const item = data.records[selected];
-  return <section className="section" id="decision"><div className="shell">
-    <Intro n="06" eyebrow="Decision trace" title="Why did the model move?" copy="Each visible change follows a dated signal, eligibility and inverse-volatility calculation. This trace reports only conditions present in the saved decision record." />
-    <div className="research-controls"><label className="date-select">Select a rebalance<select value={selected} onChange={event => setSelected(Number(event.target.value))}>{data.records.map((record, index) => <option value={index} key={record.signal_date}>{fmtDate(record.signal_date)} → {fmtDate(record.effective_date)}</option>)}</select></label><span className="research-caption">{data.records.length} material changes / {data.total_observable_rebalances} observable rebalances</span></div>
-    {item && <><div className="decision-path"><div><span className="mini-label">Previous state</span><strong>{item.previous_signal_date ? fmtDate(item.previous_signal_date) : "Initial"}</strong></div><span aria-hidden="true">→</span><div><span className="mini-label">Signal observed</span><strong>{fmtDate(item.signal_date)}</strong></div><span aria-hidden="true">→</span><div><span className="mini-label">Weights effective</span><strong>{fmtDate(item.effective_date)}</strong></div></div>
-    <div className="research-scroll"><table className="research-table"><thead><tr><th>Asset</th><th>Momentum</th><th>Eligible</th><th>Realized vol.</th><th>Previous</th><th>New target</th><th>Change</th></tr></thead><tbody>{assets.map(asset => <tr key={asset}><th scope="row">{asset}</th><td>{fmtPctSigned(item.momentum[asset])}</td><td>{item.eligibility[asset] ? "Yes" : "No"}</td><td>{fmtPct(item.realized_volatility[asset])}</td><td>{fmtPct(item.previous_allocation[asset])}</td><td>{fmtPct(item.new_allocation[asset])}</td><td>{fmtPctSigned(item.weight_change[asset])}</td></tr>)}</tbody></table></div>
-    <p className="decision-explanation">{item.explanations.join(" ")}</p><div className="research-footfacts"><span>Gross traded notional <strong>{fmtPct(item.trading_notional)}</strong></span><span>Transaction cost <strong>{(item.transaction_cost * 10_000).toFixed(3)} bps of NAV</strong></span></div></>}
-    <p className="research-caption">{data.methodology.note}</p>
-  </div></section>;
-}
-
 export function HoldoutSection({ data }: { data: DashboardData["holdout"] }) {
   const entries = (["full", "development", "holdout"] as const).map(key => ({ key, ...data.periods[key] }));
   const rows: Array<[string, keyof DashboardData["holdout"]["periods"]["full"]["strategy"], "pct" | "num"]> = [

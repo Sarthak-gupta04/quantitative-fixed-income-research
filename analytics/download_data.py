@@ -6,7 +6,14 @@ Yahoo Finance via yfinance, performs pre-download validation, and saves
 raw price series to data/raw/.
 
 Usage:
-    python analytics/download_data.py
+    python analytics/download_data.py          # committed snapshot (default)
+    python analytics/download_data.py --live   # fresh yfinance download
+
+By default the adjusted closes come from the committed, hash-recorded Yahoo
+snapshot in data/external/yahoo/ (see data/external/manifest.json), so the
+published figures reproduce exactly.  A live download is also supported, but
+Yahoo recomputes adjusted closes on every request and they drift in about the
+sixth significant figure, so live reruns are not bit-for-bit reproducible.
 
 Outputs:
     data/raw/prices_raw.csv   — raw adjusted-price DataFrame (wide format)
@@ -264,11 +271,40 @@ def download_prices(
     return price_df, actual_field_used
 
 
+SNAPSHOT_DIR = DATA_RAW_DIR.parent / "external" / "yahoo"
+
+
+def load_snapshot_prices(
+    tickers: list[str] = ALL_TICKERS,
+    start: str = DESIRED_START,
+    end: str | None = DESIRED_END,
+) -> tuple[pd.DataFrame, dict[str, str]]:
+    """Adjusted closes from the committed Yahoo snapshot (end is exclusive)."""
+    columns = {}
+    for ticker in tickers:
+        path = SNAPSHOT_DIR / f"{ticker}.csv"
+        if not path.exists():
+            raise FileNotFoundError(
+                f"Snapshot missing: {path}. Run `python -m analytics.fetch_site_data` "
+                "or use --live."
+            )
+        frame = pd.read_csv(path, index_col="date", parse_dates=True)
+        series = frame["Adj Close"].rename(ticker)
+        series = series[series.index >= pd.Timestamp(start)]
+        if end is not None:
+            series = series[series.index < pd.Timestamp(end)]
+        _validate_single_series(series, ticker)
+        columns[ticker] = series
+    price_df = pd.DataFrame(columns).dropna(how="all")
+    log.info("Loaded snapshot prices %s -> %s (%d rows)", price_df.index[0].date(), price_df.index[-1].date(), len(price_df))
+    return price_df, {ticker: "Adj Close (snapshot)" for ticker in tickers}
+
+
 # ---------------------------------------------------------------------------
 # Save
 # ---------------------------------------------------------------------------
 
-def save_raw(price_df: pd.DataFrame, field_used: dict[str, str]) -> None:
+def save_raw(price_df: pd.DataFrame, field_used: dict[str, str], source: str = "yfinance") -> None:
     """Persist raw prices and download metadata."""
     DATA_RAW_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -286,6 +322,7 @@ def save_raw(price_df: pd.DataFrame, field_used: dict[str, str]) -> None:
         "end_date": str(price_df.index[-1].date()),
         "total_rows": len(price_df),
         "nan_counts": price_df.isna().sum().to_dict(),
+        "source": source,
         "yfinance_auto_adjust": False,
         "notes": (
             "Prices are adjusted-close where 'Adj Close' is available from yfinance. "
@@ -305,8 +342,12 @@ def save_raw(price_df: pd.DataFrame, field_used: dict[str, str]) -> None:
 # ---------------------------------------------------------------------------
 
 if __name__ == "__main__":
-    price_df, field_used = download_prices()
-    save_raw(price_df, field_used)
+    if "--live" in sys.argv[1:]:
+        price_df, field_used = download_prices()
+        save_raw(price_df, field_used, source="yfinance (live)")
+    else:
+        price_df, field_used = load_snapshot_prices()
+        save_raw(price_df, field_used, source="data/external/yahoo snapshot")
     print("\n✓ Data download complete.")
     print(f"  Rows      : {len(price_df)}")
     print(f"  Columns   : {list(price_df.columns)}")

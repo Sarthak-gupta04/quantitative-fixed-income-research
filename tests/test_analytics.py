@@ -486,6 +486,27 @@ class TestLookAheadBias:
                 assert next_trading[0].month != d.month or next_trading[0].year != d.year, \
                     f"Rebalance date {d.date()} is not the last trading day of its month"
 
+    def test_incomplete_final_month_is_not_a_rebalance(self):
+        """A snapshot ending mid-month must not report a month-end signal."""
+        dates = pd.bdate_range("2026-10-01", "2026-12-04")
+        rebal = get_rebalance_dates(dates)
+        assert list(rebal) == [pd.Timestamp("2026-10-30"), pd.Timestamp("2026-11-30")]
+        complete = pd.bdate_range("2026-10-01", "2026-11-30")
+        assert get_rebalance_dates(complete)[-1] == pd.Timestamp("2026-11-30")
+
+    def test_rebalance_offset_selects_earlier_day(self):
+        dates = pd.bdate_range("2010-01-01", "2010-06-30")
+        base = get_rebalance_dates(dates)
+        shifted = get_rebalance_dates(dates, offset=2)
+        assert len(base) == len(shifted)
+        for b, s in zip(base, shifted):
+            month_days = dates[(dates.year == b.year) & (dates.month == b.month)]
+            assert s == month_days[-3]
+        with pytest.raises(ValueError):
+            get_rebalance_dates(dates, offset=-1)
+        with pytest.raises(ValueError):
+            get_rebalance_dates(dates, offset=30)
+
     def test_active_weights_lagged(self):
         """Active weights should be shifted by 1 day relative to signal weights."""
         prices = make_price_df(300)
