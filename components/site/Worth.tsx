@@ -70,7 +70,7 @@ function RiskMap({ series, selected, onSelect }: { series: AltSeries[]; selected
               onClick={() => onSelect(s.key)} onKeyDown={e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onSelect(s.key); } }}
               onPointerEnter={() => setHover(s.key)} onPointerLeave={() => setHover(null)} onFocus={() => setHover(s.key)} onBlur={() => setHover(null)}>
               <circle cx={x(s.mdd)} cy={y(s.cagr)} r={16} fill="transparent" />
-              <circle cx={x(s.mdd)} cy={y(s.cagr)} r={s.key === "strategy" ? 8 : 6} fill={s.hindsight ? "var(--surface-1)" : altColor(s.key)} stroke={altColor(s.key)} strokeWidth={s.hindsight ? 2.5 : 2} className="dotmark" />
+              <circle cx={x(s.mdd)} cy={y(s.cagr)} r={s.key === "strategy" ? 8 : 6} fill={s.hindsight ? "var(--surface-0)" : altColor(s.key)} stroke={altColor(s.key)} strokeWidth={s.hindsight ? 2.5 : 2} className="dotmark" />
               <text x={lab.x} y={lab.y} textAnchor={lab.anchor} className={`dot-label${s.key === "strategy" ? " strong" : ""}`}>{s.label}</text>
             </g>
           );
@@ -132,7 +132,7 @@ export function Worth({ data }: { data: SiteData }) {
         <LegendKey items={[{ label: `The rule · ${usd(rule.final)}`, color: COLOR.strategy }, { label: `${alt.label} · ${usd(alt.final)}`, color: altColor(alt.key) }]} />
         <div className="chart" style={{ height: 300 }}>
           <ResponsiveContainer>
-            <LineChart data={rows} margin={{ top: 8, right: 12, left: 4, bottom: 0 }}>
+            <LineChart data={rows} margin={{ top: 8, right: 24, left: 4, bottom: 0 }}>
               <CartesianGrid stroke="var(--grid)" vertical={false} />
               <XAxis dataKey="date" tick={AXIS} tickLine={false} axisLine={false} minTickGap={60} tickFormatter={d => String(d).slice(0, 4)} />
               <YAxis tick={AXIS} tickLine={false} axisLine={false} width={56} domain={["auto", "auto"]} tickFormatter={usdK} />

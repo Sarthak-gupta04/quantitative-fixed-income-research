@@ -174,7 +174,7 @@ export function Lab({ data }: { data: SiteData }) {
               <LegendKey items={[{ label: "Your version", color: "var(--series-7)" }, { label: "Published rule", color: COLOR.strategy }, { label: "Bond market", color: COLOR.agg }]} />
               <div className="chart" style={{ height: 300 }}>
                 <ResponsiveContainer>
-                  <LineChart data={chartRows} margin={{ top: 8, right: 12, left: 4, bottom: 0 }}>
+                  <LineChart data={chartRows} margin={{ top: 8, right: 24, left: 4, bottom: 0 }}>
                     <CartesianGrid stroke="var(--grid)" vertical={false} />
                     <XAxis dataKey="date" tick={AXIS} tickLine={false} axisLine={false} minTickGap={60} tickFormatter={d => String(d).slice(0, 4)} />
                     <YAxis tick={AXIS} tickLine={false} axisLine={false} width={56} domain={["auto", "auto"]} tickFormatter={usdK} />

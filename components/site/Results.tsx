@@ -3,20 +3,10 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis, ReferenceLine } from "recharts";
 import type { SiteData, SeriesKey, Asset } from "@/lib/site-data";
-import { Chapter, COLOR, DataTable, FUND_NAME, INK, LegendKey, SERIES_NAME, TipBody, Txt, longDate, monthYear, pct, spct, usd, usdK, useMode } from "./ui";
+import { Chapter, COLOR, DataTable, FUND_NAME, INK, LegendKey, SERIES_NAME, TipBody, Txt, longDate, monthYear, pct, spct, usd, usdK, useMode, usePrefersReducedMotion } from "./ui";
 
 const AXIS = { fontSize: 12, fill: "var(--text-secondary)" };
 const GRID = "var(--grid)";
-
-function usePrefersReducedMotion() {
-  const [reduced, setReduced] = useState(false);
-  useEffect(() => {
-    const q = window.matchMedia("(prefers-reduced-motion: reduce)");
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setReduced(q.matches);
-  }, []);
-  return reduced;
-}
 
 // ---------------------------------------------------------------------------
 // The $10,000 race
@@ -103,7 +93,7 @@ export function Race({ data }: { data: SiteData }) {
         <LegendKey items={keys.map(k => ({ label: k === "inflation" ? "Inflation (what $10,000 needed to keep its buying power)" : SERIES_NAME[k], color: COLOR[k], dashed: k === "inflation" }))} />
         <div className="chart" style={{ height: 380 }}>
           <ResponsiveContainer>
-            <LineChart data={visible} margin={{ top: 8, right: 12, left: 4, bottom: 0 }}>
+            <LineChart data={visible} margin={{ top: 8, right: 24, left: 4, bottom: 0 }}>
               <CartesianGrid stroke={GRID} vertical={false} />
               <XAxis dataKey="t" type="number" domain={[0, n - 1]} tick={AXIS} tickLine={false} axisLine={false}
                 ticks={rows.filter(r => r.date.slice(5, 7) === "01" && Number(r.date.slice(0, 4)) % 4 === 0).map(r => r.t)}
@@ -147,13 +137,20 @@ export function Crises({ data }: { data: SiteData }) {
   const { crises } = data.copy.chapters;
   const mode = useMode();
   const [active, setActive] = useState(data.episodes.length - 1);
+  const tabs = useRef<HTMLDivElement>(null);
+  // Keep the selected episode visible in the sideways-scrolling tab strip (phones).
+  useEffect(() => {
+    const list = tabs.current;
+    const tab = list?.querySelector<HTMLElement>('[aria-selected="true"]');
+    if (list && tab && list.scrollWidth > list.clientWidth) list.scrollTo({ left: Math.max(0, tab.offsetLeft - list.offsetLeft - 16), behavior: "auto" });
+  }, [active]);
   const ep = data.episodes[active];
   const copy = crises.episodes.find(e => e.id === ep.id)!;
   const path = ep.path.map(p => ({ ...p, ...Object.fromEntries(CRISIS_KEYS.map(k => [k, p[k] * 10000])) }));
   const maxAbs = Math.max(...CRISIS_KEYS.map(k => Math.abs(ep.returns[k])), 0.05);
   return (
     <Chapter id="crises" n="04" title={crises.title}>
-      <div className="tabs" role="tablist" aria-label="Episodes">
+      <div className="tabs" role="tablist" aria-label="Episodes" ref={tabs}>
         {data.episodes.map((e, i) => (
           <button key={e.id} role="tab" id={`tab-${e.id}`} aria-selected={i === active} aria-controls="crisis-panel" type="button" onClick={() => setActive(i)} className={i === active ? "active" : undefined}>
             <span className="tab-kind">{e.kind}</span>{e.title}

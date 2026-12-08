@@ -67,7 +67,7 @@ export function GlossaryButton({ data }: { data: SiteData }) {
   const dialog = useRef<HTMLDialogElement>(null);
   return (
     <>
-      <button type="button" className="glossary-fab" onClick={() => dialog.current?.showModal()} aria-haspopup="dialog">? What does that mean</button>
+      <button type="button" className="glossary-fab" onClick={() => dialog.current?.showModal()} aria-haspopup="dialog"><span className="q" aria-hidden="true">?</span>Glossary</button>
       <dialog ref={dialog} className="glossary-dialog" aria-labelledby="glossary-title" onClick={e => { if (e.target === dialog.current) dialog.current?.close(); }}>
         <div className="dialog-head"><h2 id="glossary-title">Glossary</h2><button type="button" className="chip" onClick={() => dialog.current?.close()}>Close</button></div>
         <GlossaryList data={data} />

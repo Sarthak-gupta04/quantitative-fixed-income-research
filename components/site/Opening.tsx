@@ -1,54 +1,93 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { SiteData, Asset } from "@/lib/site-data";
-import { Chapter, COLOR, FUND_NAME, INK, ModeToggle, Txt, pct, spct, useMode, type Copy } from "./ui";
+import { CHAPTER_LABEL, Chapter, COLOR, FUND_NAME, INK, ModeToggle, ThemeToggle, Txt, longDate, monthYear, pct, spct, useMode, type Copy } from "./ui";
+import { HeroChart } from "./HeroChart";
 
 const ASSETS: Asset[] = ["SHY", "IEF", "TLT"];
 
-export const NAV = [
-  { id: "bonds", label: "Bonds" },
-  { id: "rule", label: "The rule" },
-  { id: "race", label: "Results" },
-  { id: "crises", label: "Crises" },
-  { id: "worth", label: "Worth it?" },
-  { id: "evidence", label: "Luck?" },
-  { id: "game", label: "Play" },
-  { id: "curve", label: "Yield curve" },
-  { id: "lab", label: "Lab" },
-];
+export const NAV = ["bonds", "rule", "race", "crises", "worth", "evidence", "game", "curve", "lab"].map(id => ({ id, label: CHAPTER_LABEL[id] }));
 
+/** Masthead: brand, chapter links with the current one marked, reading progress, detail level and theme. */
 export function TopBar() {
+  const bar = useRef<HTMLSpanElement>(null);
+  const [active, setActive] = useState<{ id: string; label: string } | null>(null);
+
+  useEffect(() => {
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      if (bar.current) bar.current.style.transform = `scaleX(${max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0})`;
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+
+    // The chapter crossing the middle of the screen is the one being read.
+    const sections = Array.from(document.querySelectorAll<HTMLElement>("main section[id]"));
+    const observer = new IntersectionObserver(entries => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        const el = e.target as HTMLElement;
+        setActive(el.dataset.chapter ? { id: el.id, label: `${el.dataset.chapter} · ${el.dataset.label}` } : null);
+      }
+    }, { rootMargin: "-45% 0px -54% 0px" });
+    sections.forEach(el => observer.observe(el));
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+      observer.disconnect();
+    };
+  }, []);
+
   return (
     <header className="topbar">
       <div className="wrap topbar-inner">
-        <a className="brand" href="#top">Bond rule, tested</a>
+        <a className="brand" href="#top">Bond rule, <em>tested</em></a>
         <nav aria-label="Chapters" className="topnav">
-          {NAV.map(item => <a key={item.id} href={`#${item.id}`}>{item.label}</a>)}
+          {NAV.map(item => <a key={item.id} href={`#${item.id}`} aria-current={active?.id === item.id ? "true" : undefined}>{item.label}</a>)}
         </nav>
+        <span className="now-reading" aria-hidden="true">{active?.label ?? ""}</span>
         <ModeToggle />
+        <ThemeToggle />
       </div>
+      <span className="progress" aria-hidden="true"><span ref={bar} /></span>
     </header>
   );
 }
 
 export function Hero({ data }: { data: SiteData }) {
-  const { hero } = data.copy;
+  const { hero, person } = data.copy;
+  const { dates } = data.alternatives;
   return (
     <section className="hero" id="top">
       <div className="wrap">
-        <p className="eyebrow">{hero.eyebrow}</p>
+        <p className="kicker hero-kicker"><span>{hero.eyebrow}</span><span>U.S. Treasuries, {data.meta.start.slice(0, 4)}–{data.meta.end.slice(0, 4)}</span></p>
         <Txt as="h1" c={hero.headline} className="hero-title" />
-        <Txt c={hero.sub} className="hero-sub" />
+        <div className="hero-deck">
+          <Txt c={hero.sub} className="hero-sub" />
+          <p className="byline">By <strong>{person.name}</strong><span>{person.degree}, {person.university}</span><span>Data through {longDate(data.meta.end)}</span></p>
+        </div>
+        <figure className="hero-figure">
+          <figcaption className="figure-head">
+            <strong>What $10,000 became</strong>
+            <span>Invested at the end of {dates[0].slice(0, 4)}, shown monthly to {monthYear(dates[dates.length - 1])}, after trading costs. Point at the chart, or focus it and use the arrow keys, to read any month.</span>
+          </figcaption>
+          <HeroChart data={data} />
+        </figure>
         <ul className="proof">
           {hero.proof.map(p => (
             <li key={p.label}><span className="stat-label">{p.label}</span><strong>{p.value}</strong><span className="stat-note">{p.context}</span></li>
           ))}
         </ul>
         <div className="hero-actions">
-          <a className="button primary" href="#bonds">Start the 5-minute story</a>
-          <a className="button" href="#lab">Skip to the lab</a>
-          <a className="button ghost" href="#game">Play “Beat the model”</a>
+          <a className="button primary" href="#bonds">Start reading <span aria-hidden="true">↓</span></a>
+          <a className="text-link" href="#lab">Skip to the lab <span aria-hidden="true">→</span></a>
+          <a className="text-link" href="#game">Play “Beat the model” <span aria-hidden="true">→</span></a>
         </div>
       </div>
     </section>

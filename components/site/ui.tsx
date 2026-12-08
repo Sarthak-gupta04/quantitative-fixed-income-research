@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 
 export type Copy = { simple: string; expert: string };
 export type Mode = "simple" | "expert";
@@ -25,10 +25,61 @@ export function ModeToggle() {
   const { mode, setMode } = useContext(ModeContext);
   return (
     <div className="mode-toggle" role="group" aria-label="Level of detail">
-      <button type="button" aria-pressed={mode === "simple"} onClick={() => setMode("simple")}>Plain English</button>
+      <button type="button" aria-pressed={mode === "simple"} onClick={() => setMode("simple")}>Plain<span className="long"> English</span></button>
       <button type="button" aria-pressed={mode === "expert"} onClick={() => setMode("expert")}>Expert</button>
     </div>
   );
+}
+
+/** Light/dark switch. With no saved choice the page follows the system; the icon is chosen in CSS so the server render never mismatches. */
+export function ThemeToggle() {
+  const toggle = () => {
+    const root = document.documentElement;
+    const current = root.getAttribute("data-theme") ?? (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    const next = current === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { window.localStorage.setItem("qfi-theme", next); } catch { /* storage unavailable */ }
+  };
+  return (
+    <button type="button" className="theme-toggle" onClick={toggle} aria-label="Switch between light and dark theme" title="Light / dark">
+      <svg className="icon-moon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" /></svg>
+      <svg className="icon-sun" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" strokeWidth="1.6" /><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>
+    </button>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Hooks
+// ---------------------------------------------------------------------------
+export function usePrefersReducedMotion() {
+  const [reduced, setReduced] = useState(false);
+  useEffect(() => {
+    const q = window.matchMedia("(prefers-reduced-motion: reduce)");
+    // Read after hydration; the server cannot know the setting.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setReduced(q.matches);
+    const on = () => setReduced(q.matches);
+    q.addEventListener("change", on);
+    return () => q.removeEventListener("change", on);
+  }, []);
+  return reduced;
+}
+
+/** Measured size of an element, so SVG charts draw at real pixel size (crisp text on phones). Null until measured. */
+export function useSize<T extends HTMLElement>() {
+  const ref = useRef<T>(null);
+  const [size, setSize] = useState<{ width: number; height: number } | null>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const observer = new ResizeObserver(entries => {
+      const r = entries[0].contentRect;
+      setSize(prev => (prev && prev.width === Math.round(r.width) && prev.height === Math.round(r.height) ? prev : { width: Math.round(r.width), height: Math.round(r.height) }));
+    });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+  return [ref, size] as const;
 }
 
 /** Renders the plain or expert version of a piece of copy. */
@@ -44,7 +95,7 @@ const MINUS = "−";
 export const pct = (v: number, d = 1) => `${v < 0 ? MINUS : ""}${Math.abs(v * 100).toFixed(d)}%`;
 export const spct = (v: number, d = 1) => `${v > 0 ? "+" : v < 0 ? MINUS : ""}${Math.abs(v * 100).toFixed(d)}%`;
 export const usd = (v: number) => `${v < 0 ? MINUS : ""}$${Math.round(Math.abs(v)).toLocaleString("en-US")}`;
-export const usdK = (v: number) => (Math.abs(v) >= 1000 ? `$${(v / 1000).toFixed(v >= 100_000 ? 0 : 1)}k` : usd(v));
+export const usdK = (v: number) => (Math.abs(v) >= 1000 ? `$${(v / 1000).toFixed(v >= 100_000 || Math.round(v) % 1000 === 0 ? 0 : 1)}k` : usd(v));
 export const num = (v: number, d = 2) => `${v < 0 ? MINUS : ""}${Math.abs(v).toFixed(d)}`;
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 export const monthYear = (iso: string) => `${MONTHS[Number(iso.slice(5, 7)) - 1]} ${iso.slice(0, 4)}`;
@@ -65,8 +116,8 @@ export const COLOR = {
   TLT: "var(--fund-long)",
 } as const;
 
-/** Text colour that stays readable on each fund fill. */
-export const INK = { SHY: "#0e2a4f", IEF: "#ffffff", TLT: "#ffffff" } as const;
+/** Text colour that stays readable on each fund fill (theme-aware). */
+export const INK = { SHY: "var(--fund-short-ink)", IEF: "var(--fund-mid-ink)", TLT: "var(--fund-long-ink)" } as const;
 
 export const SERIES_NAME = { strategy: "The rule", agg: "Bond market (AGG)", spy: "Stocks (S&P 500)", cash: "Cash (T-bills)", inflation: "Inflation" } as const;
 export const FUND_NAME = { SHY: "Short", IEF: "Medium", TLT: "Long" } as const;
@@ -74,12 +125,18 @@ export const FUND_NAME = { SHY: "Short", IEF: "Medium", TLT: "Long" } as const;
 // ---------------------------------------------------------------------------
 // Layout pieces
 // ---------------------------------------------------------------------------
-export function Chapter({ id, n, title, children, tone }: { id: string; n?: string; title: string; children: ReactNode; tone?: "dark" }) {
+/** Short section names, used for the chapter kicker, the masthead and the "now reading" label. */
+export const CHAPTER_LABEL: Record<string, string> = {
+  bonds: "Bonds in brief", rule: "The rule", race: "Results", crises: "Crises", worth: "Worth it?", honesty: "Limits",
+  evidence: "Luck or skill?", game: "Play", curve: "Yield curve", lab: "Lab", now: "Today", research: "Research", sources: "Sources",
+};
+
+export function Chapter({ id, n, title, children }: { id: string; n?: string; title: string; children: ReactNode }) {
   return (
-    <section id={id} className={`chapter${tone === "dark" ? " chapter-dark" : ""}`} aria-labelledby={`${id}-title`}>
+    <section id={id} className="chapter" aria-labelledby={`${id}-title`} data-chapter={n} data-label={CHAPTER_LABEL[id] ?? title}>
       <div className="wrap">
         <header className="chapter-head">
-          {n && <span className="chapter-n">{n}</span>}
+          <p className="kicker">{n && <span className="chapter-n">{n}</span>}<span>{CHAPTER_LABEL[id] ?? ""}</span></p>
           <h2 id={`${id}-title`}>{title}</h2>
         </header>
         {children}
