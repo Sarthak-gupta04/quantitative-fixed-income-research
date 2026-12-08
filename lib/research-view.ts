@@ -1,6 +1,6 @@
 // Presentation-only selection helpers. Never recompute research results here.
 export const ASSETS = ["SHY", "IEF", "TLT"] as const;
-export const ASSET_COLORS = { SHY: "#768da4", IEF: "#45a6b5", TLT: "#1768e5" };
+export const ASSET_COLORS = { SHY: "#86acd9", IEF: "#3d73b8", TLT: "#163d70" };
 export type Asset = (typeof ASSETS)[number];
 
 export function isObservationDate(value: string): boolean {

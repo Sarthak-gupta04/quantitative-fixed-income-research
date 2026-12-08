@@ -44,7 +44,8 @@ export function ChapterNav() {
   }, [open]);
   return <header className="topbar">
     <nav className="nav shell" aria-label="Research chapters">
-      <a className="brand" href="#overview"><span className="qfi-mark" aria-hidden="true">↗</span> QFI<span className="brand-divider"> / RESEARCH</span></a>
+      <a className="back-link" href="/" aria-label="Back to the story">←<span className="back-word">&nbsp;Story</span></a>
+      <a className="brand" href="#overview">Bond rule, <em>tested</em><span className="brand-divider">Full research</span></a>
       <div className="chapter-links">{chapters.map(chapter => <a key={chapter.id} href={`#${chapter.id}`} aria-current={chapter.sections.some(([id]) => id === active) ? "location" : undefined}>{chapter.title}</a>)}</div>
       <button className="text-button contents-button" type="button" aria-expanded={open} aria-controls="research-contents" onClick={() => setOpen(!open)}>Contents {open ? "−" : "+"}</button>
       <button className="text-button share-button" type="button" onClick={share}>Share view ↗</button>
@@ -67,9 +68,9 @@ export function HeroVisual() {
   return <aside className="hero-visual" aria-label="Latest saved Treasury curve and target allocation">
     <div className="visual-top"><span className="mini-label">The rate landscape</span><span className="snapshot-pill">Historical snapshot</span></div>
     <div className="curve-figure"><svg viewBox="0 0 380 280" role="img" aria-label={`Treasury par yields on ${fmtDate(point.date)}: 2Y ${values[0]}%, 5Y ${values[1]}%, 10Y ${values[2]}%`}>
-      {[60, 110, 160, 210].map(y => <path key={y} d={`M30 ${y} H350`} stroke="#cad8e6" strokeDasharray="3 6" />)}
-      <path className="hero-curve-line" d={coords.map(([x, y], i) => `${i ? "L" : "M"}${x} ${y}`).join(" ")} fill="none" stroke="#1768e5" strokeWidth="3" />
-      {coords.map(([x, y], i) => <g key={i}><circle cx={x} cy={y} r="5" fill="#1768e5" /><text x={x} y={y - 18} textAnchor="middle" fill="#15315a" fontSize="14">{values[i]?.toFixed(2) ?? "—"}%</text><text x={x} y="267" textAnchor="middle" fill="#61728a" fontSize="12">{["2Y", "5Y", "10Y"][i]}</text></g>)}
+      {[60, 110, 160, 210].map(y => <path key={y} d={`M30 ${y} H350`} stroke="#dcd4c6" strokeDasharray="3 6" />)}
+      <path className="hero-curve-line" d={coords.map(([x, y], i) => `${i ? "L" : "M"}${x} ${y}`).join(" ")} fill="none" stroke="#1d5fb0" strokeWidth="3" />
+      {coords.map(([x, y], i) => <g key={i}><circle cx={x} cy={y} r="5" fill="#1d5fb0" /><text x={x} y={y - 18} textAnchor="middle" fill="#1a1814" fontSize="14">{values[i]?.toFixed(2) ?? "—"}%</text><text x={x} y="267" textAnchor="middle" fill="#716a5d" fontSize="12">{["2Y", "5Y", "10Y"][i]}</text></g>)}
     </svg></div>
     <div className="visual-caption"><strong>U.S. Treasury par yields</strong><span>{fmtDate(point.date)} · 3 published maturities</span></div>
     <div className="hero-allocation"><span className="mini-label">Latest saved model target</span><div className="allocation-ribbon" aria-hidden="true">{ASSETS.map(a => <i key={a} style={{ width: `${(data.researcherView.latest_signal.target_weights[a] ?? 0) * 100}%`, background: ASSET_COLORS[a] }} />)}</div><div className="asset-legend">{ASSETS.map(a => <span key={a}><i style={{ background: ASSET_COLORS[a] }} />{a} <b>{fmtPct(data.researcherView.latest_signal.target_weights[a], 0)}</b></span>)}</div></div>

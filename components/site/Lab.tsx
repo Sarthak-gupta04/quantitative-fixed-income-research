@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { CartesianGrid, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import type { SiteData } from "@/lib/site-data";
 import { deflatedSharpe, expectedMaxSharpe, probabilisticSharpe, returnMoments, runBacktest, type EngineData, type EngineParams, type EngineResult } from "@/lib/engine";
-import { Chapter, COLOR, FUND_NAME, LegendKey, Segmented, TipBody, Txt, monthYear, num, pct, spct, usd, usdK, useMode } from "./ui";
+import { AnimatedNumber, Chapter, COLOR, FUND_NAME, LegendKey, Segmented, TipBody, Txt, monthYear, num, pct, spct, usd, usdK, useMode, yearTicks } from "./ui";
 
 const AXIS = { fontSize: 12, fill: "var(--text-secondary)" };
 type Kind = "rule" | "fixed";
@@ -118,20 +118,29 @@ export function Lab({ data }: { data: SiteData }) {
 
   const set = <K extends keyof Settings>(k: K, v: Settings[K]) => setS(prev => ({ ...prev, [k]: v }));
   const isBaseline = keyOf(s) === keyOf(BASELINE);
-  const rows = result && baseline ? [
-    { label: "$10,000 became", mine: usd(result.nav[result.nav.length - 1] * 10000), base: usd(baseline.nav[baseline.nav.length - 1] * 10000) },
-    { label: "Growth per year", mine: pct(result.metrics.cagr, 2), base: pct(baseline.metrics.cagr, 2) },
-    { label: "Ups and downs (volatility)", mine: pct(result.metrics.annualizedVolatility, 2), base: pct(baseline.metrics.annualizedVolatility, 2) },
-    { label: "Worst fall", mine: pct(result.metrics.maxDrawdown, 1), base: pct(baseline.metrics.maxDrawdown, 1) },
-    { label: "2022", mine: fmtMaybe(windowReturn(result, "2021-12-31", "2022-12-30")), base: fmtMaybe(windowReturn(baseline, "2021-12-31", "2022-12-30")) },
-    { label: "Reward for risk vs cash", mine: num(result.metrics.sharpeTbill), base: num(baseline.metrics.sharpeTbill) },
+  // Each row: your value, the published rule's, how to show it, and which direction is better.
+  type Row = { label: string; mine: number | null; base: number | null; fmt: (v: number) => string; better?: "higher" | "lower"; text?: [string, string] };
+  const rows: Row[] = result && baseline ? [
+    { label: "$10,000 became", mine: result.nav[result.nav.length - 1] * 10000, base: baseline.nav[baseline.nav.length - 1] * 10000, fmt: usd, better: "higher" },
+    { label: "Growth per year", mine: result.metrics.cagr, base: baseline.metrics.cagr, fmt: v => pct(v, 2), better: "higher" },
+    { label: "Ups and downs (volatility)", mine: result.metrics.annualizedVolatility, base: baseline.metrics.annualizedVolatility, fmt: v => pct(v, 2), better: "lower" },
+    { label: "Worst fall", mine: result.metrics.maxDrawdown, base: baseline.metrics.maxDrawdown, fmt: v => pct(v, 1), better: "higher" },
+    { label: "2022", mine: windowReturn(result, "2021-12-31", "2022-12-30"), base: windowReturn(baseline, "2021-12-31", "2022-12-30"), fmt: v => spct(v, 1), better: "higher" },
+    { label: "Reward for risk vs cash", mine: result.metrics.sharpeTbill, base: baseline.metrics.sharpeTbill, fmt: v => num(v), better: "higher" },
     ...(mode === "expert" ? [
-      { label: "Sharpe at 0% risk-free", mine: num(result.metrics.sharpe), base: num(baseline.metrics.sharpe) },
-      { label: "One-way turnover / yr", mine: pct(result.metrics.oneWayTurnoverPerYear, 0), base: pct(baseline.metrics.oneWayTurnoverPerYear, 0) },
-      { label: "Cost drag / yr", mine: pct(result.metrics.costDragPerYear, 3), base: pct(baseline.metrics.costDragPerYear, 3) },
-      { label: "First invested", mine: result.firstInvestableDate, base: baseline.firstInvestableDate },
+      { label: "Sharpe at 0% risk-free", mine: result.metrics.sharpe, base: baseline.metrics.sharpe, fmt: (v: number) => num(v), better: "higher" as const },
+      { label: "One-way turnover / yr", mine: result.metrics.oneWayTurnoverPerYear, base: baseline.metrics.oneWayTurnoverPerYear, fmt: (v: number) => pct(v, 0) },
+      { label: "Cost drag / yr", mine: result.metrics.costDragPerYear, base: baseline.metrics.costDragPerYear, fmt: (v: number) => pct(v, 3), better: "lower" as const },
+      { label: "First invested", mine: null, base: null, fmt: String, text: [result.firstInvestableDate, baseline.firstInvestableDate] as [string, string] },
     ] : []),
   ] : [];
+  const verdict = (r: Row) => {
+    if (r.mine == null || r.base == null || !r.better || isBaseline) return null;
+    const d = r.mine - r.base;
+    if (Math.abs(d) < Math.max(1e-9, Math.abs(r.base) * 0.005)) return null;
+    return (d > 0) === (r.better === "higher") ? "better" : "worse";
+  };
+  const ticks = baseline ? yearTicks(chartRows.map(r => r.date), 4) : [];
 
   return (
     <Chapter id="lab" n="10" title={lab.title}>
@@ -176,7 +185,7 @@ export function Lab({ data }: { data: SiteData }) {
                 <ResponsiveContainer>
                   <LineChart data={chartRows} margin={{ top: 8, right: 24, left: 4, bottom: 0 }}>
                     <CartesianGrid stroke="var(--grid)" vertical={false} />
-                    <XAxis dataKey="date" tick={AXIS} tickLine={false} axisLine={false} minTickGap={60} tickFormatter={d => String(d).slice(0, 4)} />
+                    <XAxis dataKey="date" tick={AXIS} tickLine={false} axisLine={false} ticks={ticks} interval={0} tickFormatter={d => String(d).slice(0, 4)} />
                     <YAxis tick={AXIS} tickLine={false} axisLine={false} width={56} domain={["auto", "auto"]} tickFormatter={usdK} />
                     <ReferenceLine y={10000} stroke="var(--text-tertiary)" strokeDasharray="2 4" />
                     <Tooltip isAnimationActive={false} content={({ active, payload, label }) => {
@@ -195,8 +204,21 @@ export function Lab({ data }: { data: SiteData }) {
               {result.firstInvestableDate !== baseline.firstInvestableDate && <p className="fine">Your version starts on {result.firstInvestableDate}: longer look-backs need more history before the first decision.</p>}
               <div className="table-scroll flat"><table className="compare">
                 <thead><tr><th scope="col" /><th scope="col">Your version</th><th scope="col">Published rule</th></tr></thead>
-                <tbody>{rows.map(r => <tr key={r.label}><th scope="row">{r.label}</th><td className="strong">{r.mine}</td><td>{r.base}</td></tr>)}</tbody>
+                <tbody>{rows.map(r => {
+                  const v = verdict(r);
+                  return (
+                    <tr key={r.label}>
+                      <th scope="row">{r.label}</th>
+                      <td className="strong">
+                        {v && <span className={`delta ${v}`} title={v === "better" ? "Better than the published rule" : "Worse than the published rule"}>{v === "better" ? "▲" : "▼"}<span className="sr-only"> {v}</span></span>}
+                        {r.text ? r.text[0] : r.mine == null ? "—" : <AnimatedNumber value={r.mine} format={r.fmt} />}
+                      </td>
+                      <td>{r.text ? r.text[1] : r.base == null ? "—" : r.fmt(r.base)}</td>
+                    </tr>
+                  );
+                })}</tbody>
               </table></div>
+              {!isBaseline && <p className="fine">▲ better / ▼ worse than the published rule. A better backtest is not proof: the meter below counts how many versions you tried.</p>}
             </>
           )}
         </div>
@@ -210,12 +232,17 @@ export function Lab({ data }: { data: SiteData }) {
           <Txt c={evidence.meter} className="fine" />
           <div className="meter-grid">
             <div>
-              <span className="stat-label">Versions you have tried</span><strong className="big">{meter.N}</strong>
+              <span className="stat-label">Versions you have tried</span><strong className="big"><AnimatedNumber value={meter.N} format={v => String(Math.round(v))} /></strong>
               <span className="fine">Best so far: {meter.best.label} ({mode === "expert" ? `T-bill Sharpe ${num(meter.best.sharpeTbill)}` : `reward-for-risk ${num(meter.best.sharpeTbill)}`})</span>
             </div>
             <div className="meter-bars">
               <MeterBar label={mode === "expert" ? "PSR of the best (ignoring the search)" : "Chance the best one truly beats cash, if it were your only try"} value={meter.single} />
               <MeterBar label={mode === "expert" ? `Deflated Sharpe, ${meter.N} trials` : `Same chance, after allowing for your ${meter.N} ${meter.N === 1 ? "try" : "tries"}`} value={meter.deflated} />
+              <p className={`meter-verdict ${meter.deflated >= 0.95 ? "pass" : "fail"}`}>
+                {meter.deflated >= 0.95
+                  ? `Clears the 95% bar even after allowing for your ${meter.N} ${meter.N === 1 ? "try" : "tries"}.`
+                  : meter.N === 1 ? "Below the 95% bar on a single try. Try other settings and watch what searching does to the odds." : `Below the 95% bar: after ${meter.N} tries, luck alone could explain the best result.`}
+              </p>
               {mode === "expert" && <p className="fine">Expected best Sharpe from {meter.N} unskilled trials: {num(meter.hurdle)} (annualised). Variance of your trial Sharpes drives the penalty. Measured from each version’s own start date, so the published rule’s PSR differs slightly from the fixed common window used above.</p>}
             </div>
           </div>

@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import type { SiteData } from "@/lib/site-data";
-import { Chapter, DataTable, Stat, Txt, longDate, num, pct, spct, usd, useMode } from "./ui";
+import { Chapter, CountUp, DataTable, Stat, Txt, longDate, num, pct, spct, usd, useInView, useMode, useMotion } from "./ui";
 
 // ---------------------------------------------------------------------------
 // What it did not do — honest limits, with the year-by-year record
@@ -14,20 +14,22 @@ export function Honesty({ data }: { data: SiteData }) {
   const max = Math.max(...years.map(y => Math.abs(y.strategy - y.agg)));
   const [hover, setHover] = useState<number | null>(null);
   const shown = years.find(y => y.year === hover);
+  const motion = useMotion();
+  const [bars, seen] = useInView<HTMLDivElement>(0.4);
   return (
     <Chapter id="honesty" n="06" title={honesty.title}>
       <div className="split">
         <ul className="limits">{honesty.points.map((p, i) => <li key={i}><Txt c={p} /></li>)}</ul>
         <div className="panel">
           <h3 className="panel-title">Year by year: did the rule beat the bond market?</h3>
-          <div className="year-bars" role="list" aria-label="Rule minus bond market return, each calendar year">
-            {years.map(y => {
+          <div className={`year-bars${seen || !motion ? " in" : ""}`} ref={bars} role="list" aria-label="Rule minus bond market return, each calendar year">
+            {years.map((y, i) => {
               const d = y.strategy - y.agg;
               const h = (Math.abs(d) / max) * 50;
               return (
                 <button type="button" role="listitem" key={y.year} className="year-col" aria-label={`${y.year}: rule ${spct(y.strategy)}, bond market ${spct(y.agg)}`}
                   onPointerEnter={() => setHover(y.year)} onPointerLeave={() => setHover(null)} onFocus={() => setHover(y.year)} onBlur={() => setHover(null)}>
-                  <span className={`year-bar ${d >= 0 ? "pos" : "neg"}`} style={{ height: `${h}%`, top: d >= 0 ? `${50 - h}%` : "50%" }} />
+                  <span className={`year-bar ${d >= 0 ? "pos" : "neg"}`} style={{ height: `${h}%`, top: d >= 0 ? `${50 - h}%` : "50%", "--i": i } as CSSProperties} />
                   <span className="year-label">{String(y.year).slice(2)}</span>
                 </button>
               );
@@ -53,14 +55,17 @@ export function Honesty({ data }: { data: SiteData }) {
 // Is it real, or luck?
 // ---------------------------------------------------------------------------
 function Gauge({ value, label, note }: { value: number; label: string; note: string }) {
+  const motion = useMotion();
+  const [ref, seen] = useInView<HTMLDivElement>(0.6);
   return (
-    <div className="gauge">
+    <div className="gauge" ref={ref}>
       <span className="stat-label">{label}</span>
       <div className="gauge-track" role="meter" aria-valuemin={0} aria-valuemax={1} aria-valuenow={value} aria-label={label}>
-        <span className="gauge-fill" style={{ width: `${value * 100}%` }} />
+        <span className="gauge-fill slow" style={{ width: `${(seen || !motion ? value : 0) * 100}%` }} />
         <span className="gauge-mark" style={{ left: "95%" }} title="0.95: the usual bar for “proven”" />
+        <span className="gauge-mark-label" style={{ left: "95%" }} aria-hidden="true">95%</span>
       </div>
-      <div className="gauge-foot"><strong>{pct(value, 0)}</strong><span>{note}</span></div>
+      <div className="gauge-foot"><strong><CountUp text={pct(value, 0)} duration={1400} /></strong><span>{note}</span></div>
     </div>
   );
 }
@@ -76,6 +81,8 @@ export function Evidence({ data }: { data: SiteData }) {
   const [hover, setHover] = useState<number | null>(null);
   const shown = hover == null ? null : t.variants[hover];
   const r = data.robustness;
+  const motion = useMotion();
+  const [strip, stripSeen] = useInView<HTMLDivElement>(0.5);
   return (
     <Chapter id="evidence" n="07" title={evidence.title}>
       <div className="cols-2">
@@ -98,15 +105,15 @@ export function Evidence({ data }: { data: SiteData }) {
       <div className="panel">
         <h3 className="panel-title">Did I pick a lucky trading day?</h3>
         <Txt c={evidence.timing} />
-        <div className="strip" role="list" aria-label="Final value of $10,000 for each possible trading day">
+        <div className={`strip${stripSeen || !motion ? " in" : ""}`} ref={strip} role="list" aria-label="Final value of $10,000 for each possible trading day">
           <span className="strip-axis" aria-hidden="true" />
           {t.variants.map((v, i) => (
-            <button key={v.offset} type="button" role="listitem" className={`strip-dot${v.offset === 0 ? " chosen" : ""}`} style={{ left: x(v.final) }}
+            <button key={v.offset} type="button" role="listitem" className={`strip-dot${v.offset === 0 ? " chosen" : ""}`} style={{ left: x(v.final), "--i": v.offset === 0 ? t.variants.length + 2 : i } as CSSProperties}
               aria-label={`${v.label}: ${usd(v.final)}`} onPointerEnter={() => setHover(i)} onPointerLeave={() => setHover(null)} onFocus={() => setHover(i)} onBlur={() => setHover(null)} />
           ))}
           <span className="strip-blend" style={{ left: x(t.blended.final) }} aria-hidden="true" />
-          <span className="strip-tick lo" aria-hidden="true">{usd(lo)}</span>
-          <span className="strip-tick hi" aria-hidden="true">{usd(hi)}</span>
+          <span className="strip-tick lo" style={{ left: x(Math.min(...finals)) }} aria-hidden="true">{usd(Math.min(...finals))}</span>
+          <span className="strip-tick hi" style={{ left: x(Math.max(...finals)) }} aria-hidden="true">{usd(Math.max(...finals))}</span>
         </div>
         <p className="fine" aria-live="polite">
           {shown ? `${shown.label}: ${usd(shown.final)}, ${pct(shown.cagr, 2)} a year, worst fall ${pct(shown.mdd, 1)}, 2022 ${spct(shown.r2022, 1)}.`

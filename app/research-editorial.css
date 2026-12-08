@@ -1,0 +1,52 @@
+/* Editorial layer for the full research dashboard.
+   Loaded after globals.css and research-experience.css so the dashboard shares the
+   story page's type (Newsreader headings, IBM Plex Sans text, IBM Plex Mono figures)
+   and its warm paper surfaces. Colours in the two older sheets were remapped to the
+   same palette; this file only sets what they cannot: type families and the header. */
+
+:root {
+  color-scheme: light;
+  --serif: var(--font-serif), "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+}
+
+body { font-family: var(--font-ui), -apple-system, "Segoe UI", system-ui, sans-serif; line-height: 1.5; }
+::selection { background: #d6e2f2; }
+
+h1, h2, h3 { font-family: var(--serif); font-weight: 400; text-wrap: balance; }
+.hero h1 span { font-style: italic; }
+
+/* Headline figures read as type, like the story page's stat values. */
+.hero-stat .number, .signal-number, .metric strong, .regime-returns strong, .research-stat strong,
+.shock-result > div:first-child > strong, .failure-hero strong, .asset-code {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* Header: same masthead as the story, plus a way back. */
+.topbar .brand { display: inline-block; white-space: nowrap; font: 500 19px/1 var(--serif); letter-spacing: -.01em; color: var(--ink); }
+.topbar .brand em { font-style: italic; }
+.topbar .brand-divider {
+  margin-left: 12px; padding-left: 12px; border-left: 1px solid var(--line);
+  font: 500 11px/1 var(--font-ui), sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #716a5d;
+}
+.back-link {
+  display: inline-flex; align-items: center; min-height: 36px; padding: 0 12px;
+  border: 1px solid var(--line); border-radius: 999px;
+  font-size: 12px; text-decoration: none; color: var(--ink); white-space: nowrap;
+}
+.back-link:hover, .back-link:focus-visible { border-color: var(--ink); }
+
+@media (max-width: 800px) {
+  .topbar .brand { font-size: 16px; }
+  .topbar .nav { gap: 10px; }
+  .back-link { padding: 0 10px; }
+  .mobile-nav { min-width: 0; flex: 0 1 auto; }
+  .mobile-nav select { max-width: 100%; min-width: 0; width: 132px; }
+}
+@media (max-width: 420px) {
+  .back-link .back-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+
+/* Readers who chose Expert on the story page get the dashboard still, as there. */
+html[data-mode="expert"] .reveal-ready { opacity: 1; transform: none; transition: none; }

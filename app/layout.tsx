@@ -20,15 +20,16 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION },
 };
 
-// Applies a saved light/dark choice before the first paint. With no saved choice the page follows the system setting.
-const THEME_SCRIPT = `(function(){try{var t=localStorage.getItem("qfi-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}})()`;
+// Before the first paint: the saved light/dark choice (none = follow the system), and the reading
+// level from ?mode=expert|plain or the saved choice (default Plain English).
+const HEAD_SCRIPT = `(function(){var d=document.documentElement,m="simple";try{var t=localStorage.getItem("qfi-theme");if(t==="light"||t==="dark")d.setAttribute("data-theme",t)}catch(e){}try{var q=new URLSearchParams(location.search).get("mode");if(q==="expert"||q==="plain"||q==="simple"){m=q==="expert"?"expert":"simple";localStorage.setItem("qfi-mode",m)}else if(localStorage.getItem("qfi-mode")==="expert"){m="expert"}}catch(e){}d.setAttribute("data-mode",m)})()`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning
       className={`${serif.variable} ${ui.variable} ${data.variable} ${geist.variable} ${mono.variable}`}>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: HEAD_SCRIPT }} />
       </head>
       <body>{children}</body>
     </html>

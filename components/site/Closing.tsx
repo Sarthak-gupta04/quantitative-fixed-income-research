@@ -2,18 +2,20 @@
 
 import { useRef, useState } from "react";
 import type { SiteData, Asset } from "@/lib/site-data";
-import { Chapter, COLOR, FUND_NAME, INK, Segmented, Txt, longDate, pct, useMode } from "./ui";
+import { Chapter, COLOR, FUND_NAME, INK, Segmented, Txt, longDate, pct, useInView, useMode, useMotion } from "./ui";
 
 const ASSETS: Asset[] = ["SHY", "IEF", "TLT"];
 
 export function Now({ data }: { data: SiteData }) {
   const { current } = data.copy.chapters;
   const L = data.latest;
+  const motion = useMotion();
+  const [bar, seen] = useInView<HTMLDivElement>(0.6);
   return (
     <Chapter id="now" n="11" title={current.title}>
       <div className="panel now">
         <Txt c={current.text} />
-        <div className="alloc-bar large" aria-label="Latest allocation">
+        <div className={`alloc-bar large${seen || !motion ? " in" : ""}`} ref={bar} aria-label="Latest allocation">
           {ASSETS.map(a => L.weights[a] > 0.001 && <span key={a} style={{ flexGrow: L.weights[a], background: COLOR[a], color: INK[a] }}>{L.weights[a] > 0.08 ? `${FUND_NAME[a]} ${pct(L.weights[a], 0)}` : ""}</span>)}
         </div>
         <p className="fine">Next decision: the last trading day of the month after {longDate(L.date)}. Data through {longDate(data.meta.end)}.</p>

@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { SiteData } from "@/lib/site-data";
-import { TipBody, monthYear, spct, usd, usePrefersReducedMotion, useSize } from "./ui";
+import { TipBody, monthYear, spct, usd, useMotion, useSize } from "./ui";
 
 const KEYS = ["strategy", "agg", "shy"] as const;
 type Key = (typeof KEYS)[number];
@@ -26,7 +26,8 @@ function spread(items: { key: Key; y: number }[], gap: number, lo: number, hi: n
 
 /**
  * The lead graphic: $10,000 in the rule, the bond market and short bonds since the end of 2003.
- * Draws itself once on load (static under reduced motion), then works as a crosshair chart.
+ * Draws itself the first time it is seen in Plain English (static in Expert or under reduced motion),
+ * then works as a crosshair chart.
  */
 export function HeroChart({ data }: { data: SiteData }) {
   const { dates, series } = data.alternatives;
@@ -37,7 +38,7 @@ export function HeroChart({ data }: { data: SiteData }) {
   const i22b = dates.reduce((last, d, i) => (d.startsWith("2022") ? i : last), i22a);
 
   const [box, size] = useSize<HTMLDivElement>();
-  const reduced = usePrefersReducedMotion();
+  const motion = useMotion();
   const [progress, setProgress] = useState(0);
   const [hover, setHover] = useState<number | null>(null);
   const started = useRef(false);
@@ -54,14 +55,17 @@ export function HeroChart({ data }: { data: SiteData }) {
   }, [box]);
 
   useEffect(() => {
-    if (!size || !seen || started.current) return;
-    started.current = true;
-    if (reduced || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      // Static chart for reduced motion.
+    if (!size || !seen) return;
+    if (!motion) {
+      // Expert mode and reduced motion: the finished chart, at once (also ends a draw in progress).
+      if (frame.current) cancelAnimationFrame(frame.current);
+      started.current = true;
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setProgress(1);
       return;
     }
+    if (started.current) return;
+    started.current = true;
     let start: number | null = null;
     const tick = (now: number) => {
       start ??= now + 150;
@@ -70,7 +74,7 @@ export function HeroChart({ data }: { data: SiteData }) {
       if (t < 1) frame.current = requestAnimationFrame(tick);
     };
     frame.current = requestAnimationFrame(tick);
-  }, [size, seen, reduced]);
+  }, [size, seen, motion]);
   useEffect(() => () => { if (frame.current) cancelAnimationFrame(frame.current); }, []);
 
   const finish = () => { if (frame.current) cancelAnimationFrame(frame.current); setProgress(1); };

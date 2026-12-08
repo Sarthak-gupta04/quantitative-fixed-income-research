@@ -1,32 +1,60 @@
 "use client";
 
-import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 
 export type Copy = { simple: string; expert: string };
 export type Mode = "simple" | "expert";
 
-const ModeContext = createContext<{ mode: Mode; setMode: (m: Mode) => void }>({ mode: "simple", setMode: () => {} });
+// ---------------------------------------------------------------------------
+// Reading level. Two ways to read the same page:
+//   Plain English: everyday words, and charts that draw, count and demo themselves.
+//   Expert: exact figures, methods and tests, open tables, and no motion at all.
+// The level lives on <html data-mode>, set before the first paint by the head
+// script (from ?mode= or the saved choice), so CSS-switched copy never flashes.
+// ---------------------------------------------------------------------------
+const MODE_EVENT = "qfi-mode";
+const readMode = (): Mode => (document.documentElement.dataset.mode === "expert" ? "expert" : "simple");
+const subscribeMode = (onChange: () => void) => {
+  window.addEventListener(MODE_EVENT, onChange);
+  return () => window.removeEventListener(MODE_EVENT, onChange);
+};
+let flashTimer = 0;
 
-export function ModeProvider({ children }: { children: ReactNode }) {
-  const [mode, setModeState] = useState<Mode>("simple");
-  useEffect(() => {
-    const saved = window.localStorage.getItem("qfi-mode");
-    // Restoring a saved preference after hydration; the server always renders "simple".
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    if (saved === "expert" || saved === "simple") setModeState(saved);
-  }, []);
-  const setMode = (m: Mode) => { setModeState(m); window.localStorage.setItem("qfi-mode", m); };
-  return <ModeContext.Provider value={{ mode, setMode }}>{children}</ModeContext.Provider>;
+/** The block being read: the element under the reading line, lifted to a figure or section that will not itself swap out. */
+function readingAnchor() {
+  const hit = document.elementFromPoint(window.innerWidth / 2, Math.min(160, window.innerHeight / 3));
+  return hit?.closest<HTMLElement>(".panel, .card, .chapter-head, .guess, .hero-figure, .proof, .steps, .limits, .findings, section") ?? null;
 }
 
-export const useMode = () => useContext(ModeContext).mode;
+export function setMode(next: Mode) {
+  const root = document.documentElement;
+  if (readMode() === next) return;
+  // Text above the reader changes length (and tables open in Expert); keep what is being read in place.
+  const anchor = readingAnchor();
+  const before = anchor?.getBoundingClientRect().top ?? 0;
+  root.dataset.mode = next;
+  try { window.localStorage.setItem("qfi-mode", next); } catch { /* storage unavailable */ }
+  // Mark the passages that changed for a moment, so the reader sees what the switch did.
+  root.setAttribute("data-flash", "");
+  window.clearTimeout(flashTimer);
+  flashTimer = window.setTimeout(() => root.removeAttribute("data-flash"), 2200);
+  window.dispatchEvent(new Event(MODE_EVENT));
+  if (anchor) {
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      const delta = anchor.getBoundingClientRect().top - before;
+      if (Math.abs(delta) > 1) window.scrollBy({ top: delta, behavior: "instant" });
+    }));
+  }
+}
+
+export const useMode = (): Mode => useSyncExternalStore(subscribeMode, readMode, () => "simple");
 
 export function ModeToggle() {
-  const { mode, setMode } = useContext(ModeContext);
+  const mode = useMode();
   return (
-    <div className="mode-toggle" role="group" aria-label="Level of detail">
-      <button type="button" aria-pressed={mode === "simple"} onClick={() => setMode("simple")}>Plain<span className="long"> English</span></button>
-      <button type="button" aria-pressed={mode === "expert"} onClick={() => setMode("expert")}>Expert</button>
+    <div className="mode-toggle" role="group" aria-label="Reading level">
+      <button type="button" aria-pressed={mode === "simple"} onClick={() => setMode("simple")} title="Everyday words, with charts that move">Plain<span className="long"> English</span></button>
+      <button type="button" aria-pressed={mode === "expert"} onClick={() => setMode("expert")} title="Exact figures, methods and tests, without animation">Expert</button>
     </div>
   );
 }
@@ -51,18 +79,147 @@ export function ThemeToggle() {
 // ---------------------------------------------------------------------------
 // Hooks
 // ---------------------------------------------------------------------------
-export function usePrefersReducedMotion() {
-  const [reduced, setReduced] = useState(false);
+const REDUCED = "(prefers-reduced-motion: reduce)";
+const subscribeReduced = (onChange: () => void) => {
+  const q = window.matchMedia(REDUCED);
+  q.addEventListener("change", onChange);
+  return () => q.removeEventListener("change", onChange);
+};
+export const usePrefersReducedMotion = () => useSyncExternalStore(subscribeReduced, () => window.matchMedia(REDUCED).matches, () => false);
+
+/** What fades up into place as it scrolls into view in Plain English. Nothing nests inside another target. */
+const REVEAL = ".chapter-head, .chapter .lede, .chapter .panel, .chapter .card, .findings > li, .limits > li, .paper, .steps:not(.interactive) > li";
+
+/**
+ * Page-level motion for Plain English: chapter rules draw in and figures fade up as they arrive.
+ * What is already on screen stays put, so nothing blinks on load; Expert mode shows everything at once.
+ */
+export function MotionLayer() {
+  const motion = useMotion();
   useEffect(() => {
-    const q = window.matchMedia("(prefers-reduced-motion: reduce)");
-    // Read after hydration; the server cannot know the setting.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setReduced(q.matches);
-    const on = () => setReduced(q.matches);
-    q.addEventListener("change", on);
-    return () => q.removeEventListener("change", on);
-  }, []);
-  return reduced;
+    const root = document.documentElement;
+    if (!motion) { root.classList.remove("reveal-on"); return; }
+    const targets = Array.from(document.querySelectorAll<HTMLElement>(REVEAL));
+    const fold = window.innerHeight * 0.92;
+    targets.forEach(el => {
+      el.setAttribute("data-reveal", "");
+      if (el.getBoundingClientRect().top < fold) el.classList.add("is-in");
+    });
+    root.classList.add("reveal-on");
+    const observer = new IntersectionObserver(entries => {
+      let k = 0;
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        const el = e.target as HTMLElement;
+        el.style.setProperty("--reveal-delay", `${Math.min(k++, 4) * 90}ms`);
+        el.classList.add("is-in");
+        observer.unobserve(el);
+      }
+    }, { rootMargin: "0px 0px -6% 0px", threshold: 0.06 });
+    targets.filter(el => !el.classList.contains("is-in")).forEach(el => observer.observe(el));
+    return () => observer.disconnect();
+  }, [motion]);
+  return null;
+}
+
+/** True when the page should animate: Plain English, and the reader has not asked for reduced motion. */
+export function useMotion() {
+  const mode = useMode();
+  const reduced = usePrefersReducedMotion();
+  return mode === "simple" && !reduced;
+}
+
+/** One-shot visibility: true from the first time the element is at least `threshold` on screen. */
+export function useInView<T extends Element>(threshold = 0.35) {
+  const ref = useRef<T>(null);
+  const [seen, setSeen] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || seen) return;
+    const observer = new IntersectionObserver(entries => {
+      if (entries.some(e => e.isIntersecting)) { setSeen(true); observer.disconnect(); }
+    }, { threshold });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [threshold, seen]);
+  return [ref, seen] as const;
+}
+
+/** 0 → 1 over `duration` ms once `run` turns true (ease-out). Jumps to 1 when motion is off. */
+export function useTween(run: boolean, motion: boolean, duration = 1100, delay = 0) {
+  // Starts at the end state, so the server render and no-JS readers see final values.
+  const [t, setT] = useState(1);
+  useEffect(() => {
+    if (!motion) {
+      // Expert mode and reduced motion show the end state at once.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setT(1);
+      return;
+    }
+    if (!run) { setT(0); return; }
+    let raf = 0;
+    let start: number | null = null;
+    const tick = (now: number) => {
+      start ??= now + delay;
+      const p = Math.min(1, Math.max(0, (now - start) / duration));
+      setT(1 - (1 - p) ** 3);
+      if (p < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [run, motion, duration, delay]);
+  return t;
+}
+
+/**
+ * A number that counts up from zero when it scrolls into view (Plain English only).
+ * Takes the formatted text ("−2.9%", "$29,512", "0.42") and animates its first number,
+ * keeping the prefix, suffix and decimals. Screen readers get the final text.
+ */
+export function CountUp({ text, duration = 1300 }: { text: string; duration?: number }) {
+  const motion = useMotion();
+  const [ref, seen] = useInView<HTMLSpanElement>(0.5);
+  const t = useTween(seen, motion, duration);
+  const m = text.match(/(\d[\d,]*)(\.\d+)?/);
+  if (!m || t >= 1) return <span ref={ref}>{text}</span>;
+  const target = Number((m[1] + (m[2] ?? "")).replace(/,/g, ""));
+  const decimals = m[2] ? m[2].length - 1 : 0;
+  const now = (target * t).toLocaleString("en-US", { minimumFractionDigits: decimals, maximumFractionDigits: decimals, useGrouping: m[1].includes(",") });
+  return (
+    <span ref={ref}>
+      <span aria-hidden="true">{text.slice(0, m.index) + now + text.slice((m.index ?? 0) + m[0].length)}</span>
+      <span className="sr-only">{text}</span>
+    </span>
+  );
+}
+
+/** A number that glides to each new value (Plain English); in Expert it simply changes. */
+export function AnimatedNumber({ value, format, start, duration = 650 }: { value: number; format: (v: number) => string; start?: number; duration?: number }) {
+  const motion = useMotion();
+  const from = useRef(start ?? value);
+  const [shown, setShown] = useState(start ?? value);
+  useEffect(() => {
+    if (!motion) {
+      from.current = value;
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setShown(value);
+      return;
+    }
+    const a = from.current;
+    let raf = 0;
+    let t0: number | null = null;
+    const tick = (now: number) => {
+      t0 ??= now;
+      const p = Math.min(1, (now - t0) / duration);
+      const v = a + (value - a) * (1 - (1 - p) ** 3);
+      from.current = v;
+      setShown(v);
+      if (p < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [value, motion, duration]);
+  return <>{format(shown)}</>;
 }
 
 /** Measured size of an element, so SVG charts draw at real pixel size (crisp text on phones). Null until measured. */
@@ -82,10 +239,13 @@ export function useSize<T extends HTMLElement>() {
   return [ref, size] as const;
 }
 
-/** Renders the plain or expert version of a piece of copy. */
+/**
+ * Renders both versions of a piece of copy; CSS shows the one for the current reading level.
+ * Because the level is on <html> before the first paint, an expert link never flashes plain text.
+ */
 export function Txt({ c, as: Tag = "p", className }: { c: Copy; as?: "p" | "span" | "h1" | "h2" | "h3" | "li"; className?: string }) {
-  const mode = useMode();
-  return <Tag className={className}>{c[mode]}</Tag>;
+  if (c.simple === c.expert) return <Tag className={className}>{c.simple}</Tag>;
+  return <Tag className={className}><span className="v-simple">{c.simple}</span><span className="v-expert">{c.expert}</span></Tag>;
 }
 
 // ---------------------------------------------------------------------------
@@ -100,6 +260,23 @@ export const num = (v: number, d = 2) => `${v < 0 ? MINUS : ""}${Math.abs(v).toF
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 export const monthYear = (iso: string) => `${MONTHS[Number(iso.slice(5, 7)) - 1]} ${iso.slice(0, 4)}`;
 export const longDate = (iso: string) => `${Number(iso.slice(8, 10))} ${MONTHS[Number(iso.slice(5, 7)) - 1]} ${iso.slice(0, 4)}`;
+
+/** Round axis ticks: a 1, 2, 2.5 or 5 step giving about `count` intervals that cover [lo, hi]. */
+export function niceTicks(lo: number, hi: number, count = 5) {
+  const raw = (hi - lo) / count || 1;
+  const mag = 10 ** Math.floor(Math.log10(raw));
+  const step = [1, 2, 2.5, 5, 10].map(k => k * mag).find(v => v >= raw * 0.999)!;
+  const start = Math.floor(lo / step) * step;
+  const end = Math.ceil(hi / step) * step;
+  const ticks: number[] = [];
+  for (let v = start; v <= end + step / 2; v += step) ticks.push(Math.round(v * 1e6) / 1e6);
+  return { ticks, domain: [start, end] as [number, number] };
+}
+
+/** For a dated series: the first date of every `step`-th calendar year, for evenly spaced year ticks. */
+export function yearTicks(dates: string[], step: number) {
+  return dates.filter((d, i) => i > 0 && d.slice(0, 4) !== dates[i - 1].slice(0, 4) && Number(d.slice(0, 4)) % step === 0);
+}
 
 // ---------------------------------------------------------------------------
 // Colour roles. Categorical slots in fixed order (validated default palette);
@@ -149,7 +326,7 @@ export function Stat({ label, value, note, tone }: { label: string; value: strin
   return (
     <div className="stat">
       <span className="stat-label">{label}</span>
-      <strong className={`stat-value${tone ? ` tone-${tone}` : ""}`}>{value}</strong>
+      <strong className={`stat-value${tone ? ` tone-${tone}` : ""}`}><CountUp text={value} /></strong>
       {note && <span className="stat-note">{note}</span>}
     </div>
   );
@@ -170,8 +347,10 @@ export function LegendKey({ items }: { items: { label: string; color: string; da
 
 /** A "show as table" disclosure, so every chart value is reachable without hovering. */
 export function DataTable({ caption, head, rows }: { caption: string; head: string[]; rows: (string | number)[][] }) {
+  // Expert readers get the numbers open; plain readers can open them on demand.
+  const expert = useMode() === "expert";
   return (
-    <details className="data-table">
+    <details className="data-table" open={expert}>
       <summary>Show the numbers</summary>
       <div className="table-scroll">
         <table>

@@ -63,19 +63,64 @@ underlined, and sliders have a hairline track with an ink thumb.
 chapter in light (1280 px), dark (1280 px) and mobile (390 px). None of the screenshot runs
 logged console errors or overflowed horizontally.
 
+## Batch 2 — two reading levels, motion, signature moments, /research restyle
+
+**Two reading levels, two temperaments.** The Plain English / Expert switch now does more
+than swap words.
+
+- *Plain English* is for everyone, so it moves. Charts draw themselves, figures count up,
+  and the main graphics play once when they scroll into view. The reader can take over at
+  any time.
+- *Expert* is for people who already know the field, so it stays still. There is no
+  animation and figures appear at their final values. Data tables open by default, and the
+  copy gives exact dates, yields and method notes.
+- Both versions of every passage are in the HTML. The `data-mode` attribute on `<html>`
+  picks one, and a head script sets it before first paint from `?mode=expert|plain` or the
+  saved choice. An Expert link therefore never flashes Plain text.
+- Switching keeps the reader's place on the page and briefly highlights the passages that
+  changed.
+- The hero invites finance readers to switch. In Expert mode it offers a copyable
+  `?mode=expert` link and links to /research, the brief, and the code and tests.
+- Motion also respects the reader's `prefers-reduced-motion` setting.
+
+**Signature moments (Plain English).**
+
+- *Seesaw.* It tilts to 2022's rise in rates by itself, and the bars follow.
+- *Rule steps.* The steps play through on their own.
+- *2022 guess.* Two 100-square waffles show the result: the lost squares fall away, and the
+  reader's guess is outlined.
+- *Race.* Ranked bars reorder as the lines race. Crisis bands appear as the race passes
+  them, labelled with the year they belong to.
+- *Crises.* Bars grow from zero and lines draw. The tab strip fades at its edges.
+- *Risk map.* Dots pop in and the rule pulses. On phones the map is drawn at full width.
+- *Evidence.* The year bars, the gauge and the strip of 19 possible rebalance days all animate in.
+- *Yield curve.* It plays through history once. Inverted curves turn red, and chips jump to
+  each inversion and to zero rates.
+- *Game.* It opens with round previews, keeps a running tally, and ends with gain/loss bars
+  measured from $10,000.
+- *Lab.* Each metric shows ▲ better / ▼ worse against the baseline. The overfitting meter
+  states whether the best result clears the 95% bar.
+
+**Chart polish.** Ticks are even: years on the time axes, and 1/2/2.5/5 steps on the crisis
+y axes. The strip's axis shows its actual min and max. The yield curve is measured, not
+scaled, so its labels stay readable on phones.
+
+**/research restyled.** The full dashboard now shares the story page's paper, ink and blue,
+and its fonts: Newsreader headings, IBM Plex Sans text, IBM Plex Mono figures. The old cool
+greys and navy became warm neutrals of the same lightness. Strategy, AGG and fund colours
+match the story page. The header has the same masthead and a "← Story" link. Expert readers
+get it without the scroll reveal.
+
+**Checks.** `tsc`, `next build`, the 137 Python tests, and a Playwright walkthrough of Plain
+mode (animations caught mid-flight and at rest), Expert mode (no reveal classes, tables
+open), phones (390 px) and /research. No console errors and no horizontal overflow.
+
 ## Still to do
 
-- **Batch 2, chart polish.**
-  - Even year ticks on the Recharts charts.
-  - Rounder y ticks on the crisis charts.
-  - A larger risk map on phones.
-  - A fade at the edge of the crisis tab strip.
-  - Signature moments for the seesaw, race and curve.
-  - Game and lab finish.
-  - Use of the empty right side of the 2022 guess band.
 - **Batch 3, release.**
   - Accessibility pass.
   - Performance pass.
   - New share image (`app/opengraph-image.tsx`).
+  - Dark mode for /research.
   - Final QA.
 - **About.** Empty until LinkedIn is added.
