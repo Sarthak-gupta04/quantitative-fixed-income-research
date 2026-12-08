@@ -210,6 +210,14 @@ Treasury source: [U.S. Treasury daily rates](https://home.treasury.gov/resource-
 
 ---
 
+## Website
+
+- `/` — the interactive story site (`app/(site)/`, `components/site/`): plain-English
+  and expert modes, the $10,000 race, crisis chapters, alternatives, timing luck,
+  "Beat the model", animated yield curve and an in-browser strategy lab. See
+  `docs/PHASE3_INTERACTIVE_SITE.md`.
+- `/research` — the full research dashboard with every saved table and diagnostic.
+
 ## Website data layer (redesign, phase 2)
 
 The redesigned site reads `public/data/site/*.json`, built on top of the

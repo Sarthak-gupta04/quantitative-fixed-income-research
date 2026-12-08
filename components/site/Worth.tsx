@@ -1,0 +1,167 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import { CartesianGrid, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import type { SiteData, AltSeries } from "@/lib/site-data";
+import { Chapter, COLOR, DataTable, LegendKey, TipBody, Txt, longDate, monthYear, num, pct, spct, usd, usdK, useMode } from "./ui";
+
+const AXIS = { fontSize: 12, fill: "var(--text-secondary)" };
+const POINT_TO_ALT: Record<string, string | null> = { shy: "shy", "shy-cost": "shy", static: "static_mix", filter: "inverse_vol", "agg-risk": "agg_vol_matched", uncertain: null };
+const altColor = (key: string) => (key === "strategy" ? COLOR.strategy : key === "agg" ? COLOR.agg : "var(--compare)");
+
+type Box = { x0: number; x1: number; y0: number; y1: number };
+const overlaps = (a: Box, b: Box) => a.x0 < b.x1 && b.x0 < a.x1 && a.y0 < b.y1 && b.y0 < a.y1;
+
+/** Greedy direct-label placement: try positions around each dot, keep the first that collides with nothing. */
+function placeLabels(series: AltSeries[], x: (v: number) => number, y: (v: number) => number, width: number, bottom: number) {
+  const dots: Box[] = series.map(s => ({ x0: x(s.mdd) - 9, x1: x(s.mdd) + 9, y0: y(s.cagr) - 9, y1: y(s.cagr) + 9 }));
+  const placed: Box[] = [];
+  const out = new Map<string, { x: number; y: number; anchor: "start" | "end" | "middle" }>();
+  const ordered = [...series].sort((a, b) => (a.key === "strategy" ? -1 : b.key === "strategy" ? 1 : 0));
+  for (const s of ordered) {
+    const cx = x(s.mdd), cy = y(s.cagr);
+    const w = s.label.length * (s.key === "strategy" ? 7.2 : 6.6), h = 14;
+    const candidates: { x: number; y: number; anchor: "start" | "end" | "middle" }[] = [
+      { x: cx + 12, y: cy + 4, anchor: "start" }, { x: cx - 12, y: cy + 4, anchor: "end" },
+      { x: cx, y: cy - 13, anchor: "middle" }, { x: cx, y: cy + 22, anchor: "middle" },
+      { x: cx + 10, y: cy - 10, anchor: "start" }, { x: cx + 10, y: cy + 19, anchor: "start" },
+      { x: cx - 10, y: cy - 10, anchor: "end" }, { x: cx - 10, y: cy + 19, anchor: "end" },
+      { x: cx, y: cy - 28, anchor: "middle" }, { x: cx, y: cy + 37, anchor: "middle" },
+    ];
+    const boxOf = (c: (typeof candidates)[number]): Box => {
+      const x0 = c.anchor === "start" ? c.x : c.anchor === "end" ? c.x - w : c.x - w / 2;
+      return { x0, x1: x0 + w, y0: c.y - h + 3, y1: c.y + 3 };
+    };
+    const fits = (b: Box) => b.x0 >= 0 && b.x1 <= width && b.y0 >= 0 && b.y1 <= bottom
+      && !placed.some(p => overlaps(p, b)) && !dots.some((d, i) => series[i].key !== s.key && overlaps(d, b));
+    const choice = candidates.find(c => fits(boxOf(c))) ?? candidates[0];
+    placed.push(boxOf(choice));
+    out.set(s.key, choice);
+  }
+  return out;
+}
+
+/** Risk/return map: worst fall (x) vs yearly growth (y). One dot per approach, labelled directly. */
+function RiskMap({ series, selected, onSelect }: { series: AltSeries[]; selected: string; onSelect: (k: string) => void }) {
+  const W = 560, H = 320, P = { l: 56, r: 24, t: 16, b: 44 };
+  const xMin = Math.floor(Math.min(...series.map(s => s.mdd)) * 20) / 20 - 0.02; // most negative
+  const yLo = Math.floor(Math.min(...series.map(s => s.cagr)) * 200) / 200 - 0.0025;
+  const yHi = Math.ceil(Math.max(...series.map(s => s.cagr)) * 200) / 200 + 0.0025;
+  const x = (v: number) => P.l + ((v - xMin) / (0 - xMin)) * (W - P.l - P.r);
+  const y = (v: number) => H - P.b - ((v - yLo) / (yHi - yLo)) * (H - P.t - P.b);
+  const xTicks = Array.from({ length: Math.round(-xMin / 0.05) + 1 }, (_, i) => -i * 0.05).filter(v => v >= xMin);
+  const yTicks = Array.from({ length: Math.round((yHi - yLo) / 0.005) + 1 }, (_, i) => yLo + i * 0.005);
+  const [hover, setHover] = useState<string | null>(null);
+  const shown = series.find(s => s.key === (hover ?? selected));
+  const labels = placeLabels(series, x, y, W, H - P.b);
+  return (
+    <figure className="riskmap">
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Yearly growth against worst fall for each approach">
+        {yTicks.map(t => <g key={t}><line x1={P.l} x2={W - P.r} y1={y(t)} y2={y(t)} className="gridline" /><text x={P.l - 8} y={y(t) + 4} textAnchor="end" className="axis-text">{pct(t, 1)}</text></g>)}
+        {xTicks.map(t => <text key={t} x={x(t)} y={H - P.b + 18} textAnchor="middle" className="axis-text">{pct(t, 0)}</text>)}
+        <text x={(W + P.l) / 2} y={H - 6} textAnchor="middle" className="axis-title">Worst fall from a peak (further left = deeper)</text>
+        <text x={14} y={(H - P.b) / 2} textAnchor="middle" className="axis-title" transform={`rotate(-90 14 ${(H - P.b) / 2})`}>Growth per year</text>
+        {series.map(s => {
+          const active = s.key === selected || s.key === hover;
+          const lab = labels.get(s.key)!;
+          return (
+            <g key={s.key} className={`riskdot${active ? " active" : ""}`} tabIndex={0} role="button" aria-pressed={s.key === selected}
+              aria-label={`${s.label}: ${pct(s.cagr, 2)} a year, worst fall ${pct(s.mdd, 1)}${s.hindsight ? ", uses hindsight" : ""}`}
+              onClick={() => onSelect(s.key)} onKeyDown={e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onSelect(s.key); } }}
+              onPointerEnter={() => setHover(s.key)} onPointerLeave={() => setHover(null)} onFocus={() => setHover(s.key)} onBlur={() => setHover(null)}>
+              <circle cx={x(s.mdd)} cy={y(s.cagr)} r={16} fill="transparent" />
+              <circle cx={x(s.mdd)} cy={y(s.cagr)} r={s.key === "strategy" ? 8 : 6} fill={s.hindsight ? "var(--surface-1)" : altColor(s.key)} stroke={altColor(s.key)} strokeWidth={s.hindsight ? 2.5 : 2} className="dotmark" />
+              <text x={lab.x} y={lab.y} textAnchor={lab.anchor} className={`dot-label${s.key === "strategy" ? " strong" : ""}`}>{s.label}</text>
+            </g>
+          );
+        })}
+      </svg>
+      <figcaption className="fine">{shown ? `${shown.label}: ${pct(shown.cagr, 2)} a year, worst fall ${pct(shown.mdd, 1)}, 2022 ${spct(shown.r2022, 1)}.` : ""} Hollow dots use hindsight. Click a dot to compare it with the rule below.</figcaption>
+    </figure>
+  );
+}
+
+/** Difference in yearly growth (rule minus alternative) with its 95 percent bootstrap range. */
+function GapPlot({ data, selected, onSelect }: { data: SiteData; selected: string; onSelect: (k: string) => void }) {
+  const mode = useMode();
+  const label = (k: string) => data.alternatives.series.find(s => s.key === k)!.label;
+  const lim = Math.ceil(Math.max(...data.alternatives.versus.flatMap(v => v.ci.map(Math.abs))) * 200) / 200;
+  const pos = (v: number) => `${((v + lim) / (2 * lim)) * 100}%`;
+  return (
+    <div className="gap-plot" role="list" aria-label="How much faster the rule grew than each alternative, with the range that luck could explain">
+      <div className="gap-axis" aria-hidden="true"><span>Alternative ahead</span><span>Rule ahead</span></div>
+      {data.alternatives.versus.map(v => (
+        <button key={v.key} type="button" role="listitem" className={`gap-row${v.key === selected ? " active" : ""}`} onClick={() => onSelect(v.key)}
+          aria-label={`Versus ${label(v.key)}: ${spct(v.diff, 2)} a year; plausible range ${spct(v.ci[0], 2)} to ${spct(v.ci[1], 2)}`}>
+          <span className="gap-name">{label(v.key)}</span>
+          <span className="gap-track">
+            <span className="gap-zero" style={{ left: pos(0) }} />
+            <span className="gap-range" style={{ left: pos(v.ci[0]), width: `calc(${pos(v.ci[1])} - ${pos(v.ci[0])})` }} />
+            <span className="gap-point" style={{ left: pos(v.diff) }} />
+          </span>
+          <span className="gap-value"><strong>{spct(v.diff, 2)}</strong>{mode === "expert" ? <small>P(IR&gt;0) {num(v.pAbove)}</small> : <small>ahead {pct(v.ahead3y, 0)} of 3-yr spells</small>}</span>
+        </button>
+      ))}
+      <p className="fine">{mode === "expert" ? "Point: CAGR difference. Bar: 95 percent stationary block-bootstrap interval. Every bar crosses zero." : "Dot: how much faster the rule grew each year. Bar: the range that luck alone could explain. Every bar crosses zero, so no gap is proven."}</p>
+    </div>
+  );
+}
+
+export function Worth({ data }: { data: SiteData }) {
+  const { alternatives: copy } = data.copy.chapters;
+  const [selected, setSelected] = useState("shy");
+  const series = data.alternatives.series;
+  const rule = series.find(s => s.key === "strategy")!;
+  const alt = series.find(s => s.key === selected) ?? series[1];
+  const rows = useMemo(() => data.alternatives.dates.map((date, i) => ({ date, rule: rule.growth[i], alt: alt.growth[i] })), [data.alternatives.dates, rule, alt]);
+  return (
+    <Chapter id="worth" n="05" title={copy.title}>
+      <Txt c={copy.intro} className="lede" />
+      <div className="split wide-left">
+        <div className="panel"><h3 className="panel-title">Growth against worst fall</h3><RiskMap series={series} selected={selected} onSelect={k => k !== "strategy" && setSelected(k)} /></div>
+        <div className="panel"><h3 className="panel-title">Was the difference luck?</h3><GapPlot data={data} selected={selected} onSelect={setSelected} /></div>
+      </div>
+      <div className="panel">
+        <div className="panel-row">
+          <h3 className="panel-title">The rule against: {alt.label}{alt.hindsight && <span className="badge">hindsight</span>}</h3>
+          <select aria-label="Choose an alternative" value={selected} onChange={e => setSelected(e.target.value)}>
+            {series.filter(s => s.key !== "strategy").map(s => <option key={s.key} value={s.key}>{s.label}</option>)}
+          </select>
+        </div>
+        <p className="fine">{alt.plain}</p>
+        <LegendKey items={[{ label: `The rule · ${usd(rule.final)}`, color: COLOR.strategy }, { label: `${alt.label} · ${usd(alt.final)}`, color: altColor(alt.key) }]} />
+        <div className="chart" style={{ height: 300 }}>
+          <ResponsiveContainer>
+            <LineChart data={rows} margin={{ top: 8, right: 12, left: 4, bottom: 0 }}>
+              <CartesianGrid stroke="var(--grid)" vertical={false} />
+              <XAxis dataKey="date" tick={AXIS} tickLine={false} axisLine={false} minTickGap={60} tickFormatter={d => String(d).slice(0, 4)} />
+              <YAxis tick={AXIS} tickLine={false} axisLine={false} width={56} domain={["auto", "auto"]} tickFormatter={usdK} />
+              <ReferenceLine y={10000} stroke="var(--text-tertiary)" strokeDasharray="2 4" />
+              <Tooltip isAnimationActive={false} content={({ active, payload, label }) => {
+                if (!active || !payload?.length) return null;
+                const row = rows.find(r => r.date === label)!;
+                return <TipBody title={monthYear(String(label))} rows={[{ name: "The rule", value: usd(row.rule), color: COLOR.strategy }, { name: alt.label, value: usd(row.alt), color: altColor(alt.key) }]} />;
+              }} />
+              <Line dataKey="alt" stroke={altColor(alt.key)} strokeWidth={2} dot={false} isAnimationActive={false} />
+              <Line dataKey="rule" stroke={COLOR.strategy} strokeWidth={2.75} dot={false} isAnimationActive={false} />
+            </LineChart>
+          </ResponsiveContainer>
+        </div>
+      </div>
+      <ol className="findings">
+        {copy.points.map(p => {
+          const target = POINT_TO_ALT[p.id];
+          return (
+            <li key={p.id} className={target && target === selected ? "active" : undefined}>
+              <Txt c={p} />
+              {target && <button type="button" className="chip" onClick={() => setSelected(target)}>Show on chart</button>}
+            </li>
+          );
+        })}
+      </ol>
+      <DataTable caption={`Every approach, ${longDate(data.alternatives.dates[0])} to ${longDate(data.alternatives.dates[data.alternatives.dates.length - 1])}`}
+        head={["Approach", "$10,000 became", "Per year", "Ups and downs", "Worst fall", "2022", "Uses hindsight"]}
+        rows={series.map(s => [s.label, usd(s.final), pct(s.cagr, 2), pct(s.vol, 2), pct(s.mdd, 1), spct(s.r2022, 1), s.hindsight ? "Yes" : "No"])} />
+    </Chapter>
+  );
+}
