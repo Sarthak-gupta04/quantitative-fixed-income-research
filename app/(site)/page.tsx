@@ -1,6 +1,6 @@
 import { Suspense, type ReactNode } from "react";
 import { loadSiteData } from "@/lib/site-data";
-import { MotionLayer } from "@/components/site/ui";
+import { ModeProvider, MotionLayer } from "@/components/site/ui";
 import { Bonds, GuessFirst, Hero, Rule, TopBar } from "@/components/site/Opening";
 import { Crises, Race } from "@/components/site/Results";
 import { Worth } from "@/components/site/Worth";
@@ -19,6 +19,7 @@ const Part = ({ children }: { children: ReactNode }) => <Suspense fallback={null
 export default async function Page() {
   const data = await loadSiteData();
   return (
+    <ModeProvider mode="simple">
     <div className="site">
       <MotionLayer />
       <a className="skip" href="#bonds">Skip to the story</a>
@@ -44,5 +45,6 @@ export default async function Page() {
       <Footer data={data} />
       <GlossaryButton data={data} />
     </div>
+    </ModeProvider>
   );
 }

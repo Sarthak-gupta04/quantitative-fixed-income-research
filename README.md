@@ -212,11 +212,17 @@ Treasury source: [U.S. Treasury daily rates](https://home.treasury.gov/resource-
 
 ## Website
 
-- `/` — the interactive story site (`app/(site)/`, `components/site/`): plain-English
-  and expert modes, the $10,000 race, crisis chapters, alternatives, timing luck,
-  "Beat the model", animated yield curve and an in-browser strategy lab. See
-  `docs/PHASE3_INTERACTIVE_SITE.md`.
-- `/research` — the full research dashboard with every saved table and diagnostic.
+- `/` — the story (`app/(site)/page.tsx`, `components/site/`), in plain English and
+  animated: the $10,000 race, crisis chapters, alternatives, the 1962 test,
+  "Beat the model", the yield curve and an in-browser strategy lab. Each chapter
+  ends with a "Go deeper" link to its section of the technical report.
+- `/technical` — the technical report (`app/(site)/technical/page.tsx`): the same
+  chapters at the expert level, still, with tables open, in the order of a paper.
+- `/technical/appendix` — the original research dashboard with every saved table
+  and diagnostic (formerly `/research`, which now redirects here).
+- `/research-brief` — a printable three-page brief.
+
+See `docs/PHASE3_INTERACTIVE_SITE.md` and `docs/PHASE6_TWO_PAGES.md`.
 
 ## Website data layer (redesign, phase 2)
 

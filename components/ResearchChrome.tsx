@@ -46,8 +46,8 @@ export function ChapterNav() {
   }, [open]);
   return <header className="topbar">
     <nav className="nav shell" aria-label="Research chapters">
-      <a className="back-link" href="/" aria-label="Back to the story">←<span className="back-word">&nbsp;Story</span></a>
-      <a className="brand" href="#overview">Bond rule, <em>tested</em><span className="brand-divider">Full research</span></a>
+      <a className="back-link" href="/technical" aria-label="Back to the technical report">←<span className="back-word">&nbsp;Report</span></a>
+      <a className="brand" href="#overview">Bond rule, <em>tested</em><span className="brand-divider">Appendix</span></a>
       <div className="chapter-links">{chapters.map(chapter => <a key={chapter.id} href={`#${chapter.id}`} aria-current={chapter.sections.some(([id]) => id === active) ? "location" : undefined}>{chapter.title}</a>)}</div>
       <button className="text-button contents-button" type="button" aria-expanded={open} aria-controls="research-contents" onClick={() => setOpen(!open)}>Contents {open ? "−" : "+"}</button>
       <button className="text-button share-button" type="button" onClick={share}>Share view ↗</button>

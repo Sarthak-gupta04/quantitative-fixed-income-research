@@ -2,15 +2,21 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import type { SiteData, Asset } from "@/lib/site-data";
-import { AnimatedNumber, CHAPTER_LABEL, Chapter, COLOR, CountUp, FUND_NAME, INK, ModeToggle, ThemeToggle, Txt, longDate, monthYear, pct, setMode, spct, useInView, useMode, useMotion, usd, type Copy } from "./ui";
+import { AnimatedNumber, CHAPTER_LABEL, Chapter, COLOR, CountUp, FUND_NAME, INK, ThemeToggle, Txt, longDate, monthYear, pct, spct, useInView, useMode, useMotion, usd, type Copy } from "./ui";
 import { HeroChart } from "./HeroChart";
 
 const ASSETS: Asset[] = ["SHY", "IEF", "TLT"];
 
-export const NAV = ["bonds", "rule", "race", "crises", "worth", "evidence", "history", "game", "curve", "lab"].map(id => ({ id, label: CHAPTER_LABEL[id] }));
+const navOf = (ids: string[]) => ids.map(id => ({ id, label: CHAPTER_LABEL[id] }));
+export const NAV = navOf(["bonds", "rule", "race", "crises", "worth", "evidence", "history", "game", "curve", "lab"]);
+export const TECHNICAL_NAV = navOf(["rule", "race", "crises", "worth", "evidence", "history", "honesty", "lab"]);
 
-/** Masthead: brand, chapter links with the current one marked, reading progress, detail level and theme. */
-export function TopBar() {
+/**
+ * Masthead: brand, chapter links with the current one marked, reading progress, a link to the
+ * other page (story ↔ technical report) and the theme.
+ */
+export function TopBar({ technical = false }: { technical?: boolean }) {
+  const nav = technical ? TECHNICAL_NAV : NAV;
   const bar = useRef<HTMLSpanElement>(null);
   const [active, setActive] = useState<{ id: string; label: string } | null>(null);
 
@@ -47,12 +53,14 @@ export function TopBar() {
   return (
     <header className="topbar">
       <div className="wrap topbar-inner">
-        <a className="brand" href="#top">Bond rule, <em>tested</em></a>
-        <nav aria-label="Chapters" className="topnav">
-          {NAV.map(item => <a key={item.id} href={`#${item.id}`} aria-current={active?.id === item.id ? "true" : undefined}>{item.label}</a>)}
+        <a className="brand" href="#top">Bond rule, <em>tested</em>{technical && <span className="brand-sub">Technical report</span>}</a>
+        <nav aria-label={technical ? "Sections" : "Chapters"} className="topnav">
+          {nav.map(item => <a key={item.id} href={`#${item.id}`} aria-current={active?.id === item.id ? "true" : undefined}>{item.label}</a>)}
         </nav>
         <span className="now-reading" aria-hidden="true">{active?.label ?? ""}</span>
-        <ModeToggle />
+        {technical
+          ? <a className="page-switch" href="/"><span aria-hidden="true">←</span> The story</a>
+          : <a className="page-switch" href="/technical">Technical report <span aria-hidden="true">→</span></a>}
         <ThemeToggle />
       </div>
       <span className="progress" aria-hidden="true"><span ref={bar} /></span>
@@ -60,34 +68,13 @@ export function TopBar() {
   );
 }
 
-/**
- * Says which reading level is on and how to change it. Both versions are in the page and CSS shows
- * one, so an expert link never shows the plain invitation first.
- */
-function LevelNote({ repository }: { repository: string }) {
-  const [copied, setCopied] = useState<string | null>(null);
-  const copyLink = async () => {
-    const url = `${window.location.origin}${window.location.pathname}?mode=expert`;
-    try { await navigator.clipboard.writeText(url); setCopied("Link copied"); }
-    catch { setCopied(url); } // No clipboard access: show the link to copy by hand.
-  };
+/** Under the story's opening: where readers who work in finance find the full detail. */
+function TechnicalNote() {
   return (
-    <>
-      <p className="level-note only-plain">
-        <span className="level-tag">Plain English</span>
-        Written for everyone. <strong>Work in finance?</strong> <button type="button" className="link-button" onClick={() => setMode("expert")}>Switch to Expert</button> for the rule as formulas, exact figures and the statistical tests, without animation.
-      </p>
-      <p className="level-note only-expert">
-        <span className="level-tag">Expert</span>
-        Exact figures, the rule as formulas, statistical tests and open tables; no animation.{" "}
-        <button type="button" className="link-button" onClick={copyLink}>Copy a link to this view</button>
-        {copied && <span className="copied" role="status"> {copied}</span>}
-        <span className="sep" aria-hidden="true">·</span><a href="/research">Research dashboard</a>
-        <span className="sep" aria-hidden="true">·</span><a href="/research-brief" target="_blank" rel="noopener noreferrer">Brief&nbsp;↗</a>
-        <span className="sep" aria-hidden="true">·</span><a href={repository} target="_blank" rel="noopener noreferrer">Code and tests&nbsp;↗</a>
-        <span className="sep" aria-hidden="true">·</span><button type="button" className="link-button" onClick={() => setMode("simple")}>Back to Plain English</button>
-      </p>
-    </>
+    <p className="level-note">
+      <span className="level-tag">Plain English</span>
+      Written for everyone. <strong>Work in finance?</strong> <a href="/technical">Read the technical report</a> for the rule as formulas, exact figures and the statistical tests.
+    </p>
   );
 }
 
@@ -102,7 +89,7 @@ export function Hero({ data }: { data: SiteData }) {
         <div className="hero-deck">
           <div>
             <Txt c={hero.sub} className="hero-sub" />
-            <LevelNote repository={person.repository} />
+            <TechnicalNote />
           </div>
           <p className="byline">By <strong>{person.name}</strong><span>{person.degree}, {person.university}</span><span>Data through {longDate(data.meta.end)}</span></p>
         </div>
