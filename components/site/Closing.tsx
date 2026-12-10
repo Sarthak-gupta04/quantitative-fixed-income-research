@@ -98,7 +98,7 @@ export function Sources({ data }: { data: SiteData }) {
           <h3 className="panel-title">How it was checked</h3>
           <p className="fine">Every number on this page is read from the saved research output; every sentence that depends on the data is re-checked by an automated test whenever the data changes. The lab’s browser engine is tested to match the research code to nine decimal places. A look-ahead audit confirms that no decision uses information from after its date.</p>
           <div className="chip-row">
-            <a className="button small" href="/research">Full research dashboard</a>
+            <a className="button small" href="/technical/appendix">Appendix: research dashboard</a>
             <a className="button small" href="/research-brief" target="_blank" rel="noopener noreferrer">Printable research brief ↗</a>
             <a className="button small" href={data.copy.person.repository} target="_blank" rel="noopener noreferrer">Source code ↗</a>
           </div>

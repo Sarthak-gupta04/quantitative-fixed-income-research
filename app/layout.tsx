@@ -5,7 +5,7 @@ import { Geist, Geist_Mono, IBM_Plex_Mono, IBM_Plex_Sans, Newsreader } from "nex
 const serif = Newsreader({ subsets: ["latin"], variable: "--font-serif", axes: ["opsz"], style: ["normal", "italic"], display: "swap" });
 const ui = IBM_Plex_Sans({ subsets: ["latin"], variable: "--font-ui", display: "swap" });
 const data = IBM_Plex_Mono({ subsets: ["latin"], variable: "--font-data", weight: ["400", "500"], display: "swap", preload: false });
-// Full research dashboard (/research) keeps its original faces; not preloaded on the story page.
+// Research dashboard (/technical/appendix) keeps its original faces; not preloaded on the story page.
 const geist = Geist({ subsets: ["latin"], variable: "--font-sans", preload: false });
 const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono", preload: false });
 
@@ -21,8 +21,8 @@ export const metadata: Metadata = {
 };
 
 // Before the first paint: the saved light/dark choice (none = follow the system), and the reading
-// level from ?mode=expert|plain or the saved choice (default Plain English).
-const HEAD_SCRIPT = `(function(){var d=document.documentElement,m="simple";try{var t=localStorage.getItem("qfi-theme");if(t==="light"||t==="dark")d.setAttribute("data-theme",t)}catch(e){}try{var q=new URLSearchParams(location.search).get("mode");if(q==="expert"||q==="plain"||q==="simple"){m=q==="expert"?"expert":"simple";localStorage.setItem("qfi-mode",m)}else if(localStorage.getItem("qfi-mode")==="expert"){m="expert"}}catch(e){}d.setAttribute("data-mode",m)})()`;
+// level, which is set by the page: the technical report is Expert, everything else Plain English.
+const HEAD_SCRIPT = `(function(){var d=document.documentElement;try{var t=localStorage.getItem("qfi-theme");if(t==="light"||t==="dark")d.setAttribute("data-theme",t)}catch(e){}d.setAttribute("data-mode",location.pathname.replace(/\\/$/,"")==="/technical"?"expert":"simple")})()`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
