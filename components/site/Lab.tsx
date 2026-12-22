@@ -1,12 +1,10 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { CartesianGrid, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import type { SiteData } from "@/lib/site-data";
 import { deflatedSharpe, expectedMaxSharpe, probabilisticSharpe, returnMoments, runBacktest, type EngineData, type EngineParams, type EngineResult } from "@/lib/engine";
-import { AnimatedNumber, Chapter, COLOR, FUND_NAME, LegendKey, Segmented, TipBody, Txt, monthYear, num, pct, spct, usd, usdK, useMode, yearTicks } from "./ui";
+import { AnimatedNumber, Chapter, COLOR, Figure, FUND_NAME, LegendKey, Segmented, TipBody, Txt, monthYear, num, pct, spct, usd, usdK, useMode, yearTicks } from "./ui";
 
-const AXIS = { fontSize: 12, fill: "var(--text-secondary)" };
 type Kind = "rule" | "fixed";
 interface Settings { kind: Kind; momentum: number; volatility: number; cost: number; offset: number; filter: boolean; mix: [number, number, number] }
 const BASELINE: Settings = { kind: "rule", momentum: 60, volatility: 20, cost: 2, offset: 0, filter: true, mix: [60, 25, 15] };
@@ -182,24 +180,23 @@ export function Lab({ data }: { data: SiteData }) {
             <>
               <LegendKey items={[{ label: "Your version", color: "var(--series-7)" }, { label: "Published rule", color: COLOR.strategy }, { label: "Bond market", color: COLOR.agg }]} />
               <div className="chart" style={{ height: 300 }}>
-                <ResponsiveContainer>
-                  <LineChart data={chartRows} margin={{ top: 8, right: 24, left: 4, bottom: 0 }}>
-                    <CartesianGrid stroke="var(--grid)" vertical={false} />
-                    <XAxis dataKey="date" tick={AXIS} tickLine={false} axisLine={false} ticks={ticks} interval={0} tickFormatter={d => String(d).slice(0, 4)} />
-                    <YAxis tick={AXIS} tickLine={false} axisLine={false} width={56} domain={["auto", "auto"]} tickFormatter={usdK} />
-                    <ReferenceLine y={10000} stroke="var(--text-tertiary)" strokeDasharray="2 4" />
-                    <Tooltip isAnimationActive={false} content={({ active, payload, label }) => {
-                      if (!active || !payload?.length) return null;
-                      const row = chartRows.find(r => r.date === label)!;
-                      return <TipBody title={monthYear(String(label))} rows={[
-                        ...(row.mine != null ? [{ name: "Your version", value: usd(row.mine), color: "var(--series-7)" }] : []),
-                        { name: "Published rule", value: usd(row.base), color: COLOR.strategy }, { name: "Bond market", value: usd(row.agg), color: COLOR.agg }]} />;
-                    }} />
-                    <Line dataKey="agg" stroke={COLOR.agg} strokeWidth={1.75} dot={false} isAnimationActive={false} />
-                    <Line dataKey="base" stroke={COLOR.strategy} strokeWidth={2} dot={false} isAnimationActive={false} />
-                    <Line dataKey="mine" stroke="var(--series-7)" strokeWidth={2.5} dot={false} isAnimationActive={false} connectNulls={false} />
-                  </LineChart>
-                </ResponsiveContainer>
+                <Figure spec={{
+                  data: chartRows, margin: { top: 8, right: 24, left: 4, bottom: 0 },
+                  rules: [{ id: "base", y: 10000, stroke: "var(--text-tertiary)", dash: "2 4" }],
+                  x: { key: "date", ticks, format: d => String(d).slice(0, 4) },
+                  y: { domain: ["auto", "auto"], format: usdK, width: 56 },
+                  tip: label => {
+                    const row = chartRows.find(r => r.date === label)!;
+                    return <TipBody title={monthYear(String(label))} rows={[
+                      ...(row.mine != null ? [{ name: "Your version", value: usd(row.mine), color: "var(--series-7)" }] : []),
+                      { name: "Published rule", value: usd(row.base), color: COLOR.strategy }, { name: "Bond market", value: usd(row.agg), color: COLOR.agg }]} />;
+                  },
+                  lines: [
+                    { key: "agg", color: COLOR.agg, width: 1.75 },
+                    { key: "base", color: COLOR.strategy, width: 2 },
+                    { key: "mine", color: "var(--series-7)", width: 2.5, connectNulls: false },
+                  ],
+                }} />
               </div>
               {result.firstInvestableDate !== baseline.firstInvestableDate && <p className="fine">Your version starts on {result.firstInvestableDate}: longer look-backs need more history before the first decision.</p>}
               <div className="table-scroll flat"><table className="compare">
@@ -254,8 +251,6 @@ export function Lab({ data }: { data: SiteData }) {
     </Chapter>
   );
 }
-
-const fmtMaybe = (v: number | null) => (v == null ? "—" : spct(v, 1));
 
 function MeterBar({ label, value }: { label: string; value: number }) {
   return (

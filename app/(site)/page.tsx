@@ -1,4 +1,4 @@
-import { Suspense, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { loadSiteData } from "@/lib/site-data";
 import { ModeProvider, MotionLayer } from "@/components/site/ui";
 import { Bonds, GuessFirst, Hero, Rule, TopBar } from "@/components/site/Opening";
@@ -9,12 +9,13 @@ import { History } from "@/components/site/History";
 import { Game } from "@/components/site/Game";
 import { Curve } from "@/components/site/Curve";
 import { Lab } from "@/components/site/Lab";
-import { Footer, GlossaryButton, Now, Research, Sources } from "@/components/site/Closing";
+import { Footer, Now, Sources } from "@/components/site/Closing";
+import { Defer } from "@/components/site/Defer";
 
-// Each chapter is its own Suspense boundary. Nothing here suspends, so the server still sends
-// the whole page, but the browser can hydrate it chapter by chapter and stay responsive
-// between them instead of in one long task.
-const Part = ({ children }: { children: ReactNode }) => <Suspense fallback={null}>{children}</Suspense>;
+// Each chapter is sent as finished HTML and made interactive only as the reader nears it (Defer).
+// No Suspense boundary around it: React would send large boundaries out of order and move them
+// into place with scripts, which costs the phone an extra full layout while the page loads.
+const Part = ({ id, children }: { id: string; children: ReactNode }) => <Defer id={`story-${id}`}>{children}</Defer>;
 
 export default async function Page() {
   const data = await loadSiteData();
@@ -23,27 +24,25 @@ export default async function Page() {
     <div className="site">
       <MotionLayer />
       <a className="skip" href="#bonds">Skip to the story</a>
-      <TopBar />
+      <TopBar glossary={data.copy.glossary} />
       <main>
         <Hero data={data} />
-        <Part><Bonds data={data} /></Part>
-        <Part><Rule data={data} /></Part>
-        <Part><GuessFirst data={data} /></Part>
-        <Part><Race data={data} /></Part>
-        <Part><Crises data={data} /></Part>
-        <Part><Worth data={data} /></Part>
-        <Part><Honesty data={data} /></Part>
-        <Part><Evidence data={data} /></Part>
-        <Part><History data={data} /></Part>
-        <Part><Game data={data} /></Part>
-        <Part><Curve data={data} /></Part>
-        <Part><Lab data={data} /></Part>
-        <Part><Now data={data} /></Part>
-        <Part><Research data={data} /></Part>
-        <Part><Sources data={data} /></Part>
+        <Part id="bonds"><Bonds data={data} /></Part>
+        <Part id="rule"><Rule data={data} /></Part>
+        <Part id="guessfirst"><GuessFirst data={data} /></Part>
+        <Part id="race"><Race data={data} /></Part>
+        <Part id="crises"><Crises data={data} /></Part>
+        <Part id="worth"><Worth data={data} /></Part>
+        <Part id="honesty"><Honesty data={data} /></Part>
+        <Part id="evidence"><Evidence data={data} /></Part>
+        <Part id="history"><History data={data} /></Part>
+        <Part id="game"><Game data={data} /></Part>
+        <Part id="curve"><Curve data={data} /></Part>
+        <Part id="lab"><Lab data={data} /></Part>
+        <Part id="now"><Now data={data} /></Part>
+        <Part id="sources"><Sources data={data} /></Part>
       </main>
       <Footer data={data} />
-      <GlossaryButton data={data} />
     </div>
     </ModeProvider>
   );

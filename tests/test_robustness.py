@@ -76,11 +76,24 @@ def test_pbo_rejects_odd_blocks():
 def test_published_robustness_file_is_consistent():
     data = json.loads((PUBLIC_DATA_DIR / "site" / "robustness.json").read_text())
     sensitivity = json.loads((PUBLIC_DATA_DIR / "sensitivity.json").read_text())
-    assert data["meta"]["window"]["start_date"] == sensitivity["methodology"]["common_evaluation_start_date"]
+    metrics = json.loads((PUBLIC_DATA_DIR / "site" / "metrics.json").read_text())
+    settings = json.loads((PUBLIC_DATA_DIR / "site" / "settings_map.json").read_text())
+    # One window everywhere: the published rule's own.
+    assert data["meta"]["window"]["start_date"] == sensitivity["methodology"]["common_evaluation_start_date"] == "2004-01-02"
+    assert settings["panels"]["real"]["start"] == "2004-01-02"
     zero = data["zero_risk_free"]
     saved = {r["configuration_id"]: r["metrics"]["sharpe_ratio"] for r in sensitivity["results"]}
-    for config, value in zero["sharpe_by_configuration_annualised"].items():
-        assert value == pytest.approx(saved[config], abs=1e-6)
+    for config, value in saved.items():
+        assert zero["sharpe_by_configuration_annualised"][config] == pytest.approx(value, abs=1e-6)
+    # Every setting of the 35-cell map counts as a trial, and the baseline Sharpe is the headline Sharpe.
+    tb = data["tbill_excess"]
+    assert tb["trials"] == len(settings["panels"]["real"]["cells"]) == 35
+    assert set(data["meta"]["pre_publication_shortlist"]) <= set(data["meta"]["configurations"])
+    assert tb["baseline_sharpe_annualised"] == pytest.approx(metrics["series"]["strategy"]["sharpe_tbill"], abs=1e-9)
+    cells = {f"mom_{c['momentum']}_vol_{c['volatility']}": c["sharpe_tbill"] for c in settings["panels"]["real"]["cells"]}
+    for config, value in tb["sharpe_by_configuration_annualised"].items():
+        assert value == pytest.approx(cells[config], abs=1e-4)
+    assert next(d for d in tb["dsr_by_trials"] if d["trials"] == tb["trials"])["dsr"] == pytest.approx(tb["dsr"])
     for block in (data["tbill_excess"], zero):
         assert 0 <= block["pbo"]["pbo"] <= 1
         dsr = [d["dsr"] for d in block["dsr_by_trials"]]

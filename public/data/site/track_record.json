@@ -1,0 +1,74 @@
+{
+ "meta": {
+  "repository_created": "2026-09-27",
+  "first_live_signal": "2026-09-30",
+  "updated_at_utc": "2026-12-22T06:06:34+00:00",
+  "data_through": "2026-12-04",
+  "labels": {
+   "rule": "The rule",
+   "shy": "Short bonds (SHY)",
+   "agg": "Bond market (AGG)",
+   "cash": "Cash (T-bills)"
+  },
+  "revision_tolerance": 0.0005,
+  "note": "Append-only. Each complete month since the rule was published is added once and never rewritten. Returns are total returns; the rule is net of its 2 bp trading cost."
+ },
+ "months": [
+  {
+   "month": "2026-10",
+   "signal_date": "2026-09-30",
+   "weights": {
+    "SHY": 1.0,
+    "IEF": 0.0,
+    "TLT": 0.0
+   },
+   "first_day": "2026-10-01",
+   "last_day": "2026-10-30",
+   "trading_days": 22,
+   "rule": 0.00915274,
+   "shy": 0.00915274,
+   "agg": 0.02286478,
+   "cash": 0.00334775,
+   "recorded_at_utc": "2026-12-22T06:06:34+00:00"
+  },
+  {
+   "month": "2026-11",
+   "signal_date": "2026-10-30",
+   "weights": {
+    "SHY": 1.0,
+    "IEF": 0.0,
+    "TLT": 0.0
+   },
+   "first_day": "2026-11-02",
+   "last_day": "2026-11-30",
+   "trading_days": 20,
+   "rule": 0.00103135,
+   "shy": 0.00103135,
+   "agg": 0.00189547,
+   "cash": 0.00350156,
+   "recorded_at_utc": "2026-12-22T06:06:34+00:00"
+  }
+ ],
+ "since_launch": {
+  "rule": 0.010193529678399038,
+  "shy": 0.010193529678399038,
+  "agg": 0.02480358950454642,
+  "cash": 0.006861032347490026
+ },
+ "month_to_date": {
+  "month": "2026-12",
+  "signal_date": "2026-11-30",
+  "weights": {
+   "SHY": 0.846843,
+   "IEF": 0.0,
+   "TLT": 0.153157
+  },
+  "first_day": "2026-12-01",
+  "last_day": "2026-12-04",
+  "trading_days": 4,
+  "rule": -0.00493993,
+  "shy": -0.00355698,
+  "agg": -0.00644486,
+  "cash": 0.00046382
+ }
+}

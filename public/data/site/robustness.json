@@ -1,11 +1,49 @@
 {
  "meta": {
-  "generated_at_utc": "2026-12-08T05:41:00.565325+00:00",
+  "generated_at_utc": "2026-12-22T05:50:26.582500+00:00",
   "window": {
-   "start_date": "2004-03-01",
+   "start_date": "2004-01-02",
    "end_date": "2026-12-04"
   },
   "configurations": [
+   "mom_20_vol_10",
+   "mom_20_vol_20",
+   "mom_20_vol_40",
+   "mom_20_vol_60",
+   "mom_20_vol_120",
+   "mom_40_vol_10",
+   "mom_40_vol_20",
+   "mom_40_vol_40",
+   "mom_40_vol_60",
+   "mom_40_vol_120",
+   "mom_60_vol_10",
+   "mom_60_vol_20",
+   "mom_60_vol_40",
+   "mom_60_vol_60",
+   "mom_60_vol_120",
+   "mom_90_vol_10",
+   "mom_90_vol_20",
+   "mom_90_vol_40",
+   "mom_90_vol_60",
+   "mom_90_vol_120",
+   "mom_120_vol_10",
+   "mom_120_vol_20",
+   "mom_120_vol_40",
+   "mom_120_vol_60",
+   "mom_120_vol_120",
+   "mom_180_vol_10",
+   "mom_180_vol_20",
+   "mom_180_vol_40",
+   "mom_180_vol_60",
+   "mom_180_vol_120",
+   "mom_250_vol_10",
+   "mom_250_vol_20",
+   "mom_250_vol_40",
+   "mom_250_vol_60",
+   "mom_250_vol_120"
+  ],
+  "baseline_configuration_id": "mom_60_vol_20",
+  "pre_publication_shortlist": [
    "mom_40_vol_20",
    "mom_40_vol_40",
    "mom_60_vol_20",
@@ -13,8 +51,7 @@
    "mom_90_vol_20",
    "mom_90_vol_40"
   ],
-  "baseline_configuration_id": "mom_60_vol_20",
-  "trials_assumption": "The six pre-specified configurations are treated as the number of trials. If more variants were explored informally, the true penalty is larger; dsr_by_trials shows how the result changes with the trial count.",
+  "trials_assumption": "All 35 look-back \u00d7 volatility settings run for the settings map count as trials. They include the six configurations examined before publication. dsr_by_trials shows how the result changes with the trial count.",
   "references": [
    "Bailey & L\u00f3pez de Prado (2012), The Sharpe Ratio Efficient Frontier \u2014 probabilistic Sharpe ratio.",
    "Bailey & L\u00f3pez de Prado (2014), The Deflated Sharpe Ratio, Journal of Portfolio Management.",
@@ -24,143 +61,215 @@
  },
  "tbill_excess": {
   "convention": "Daily returns in excess of 3-month T-bills (DTB3)",
-  "observations": 5729,
-  "baseline_sharpe_annualised": 0.1718328995597024,
+  "observations": 5768,
+  "baseline_sharpe_annualised": 0.1920541559813838,
   "sharpe_by_configuration_annualised": {
-   "mom_40_vol_20": 0.1193993525786102,
-   "mom_40_vol_40": 0.13746492572989447,
-   "mom_60_vol_20": 0.1718328995597024,
-   "mom_60_vol_40": 0.19385433628838022,
-   "mom_90_vol_20": 0.1023519491388034,
-   "mom_90_vol_40": 0.11717207935440095
+   "mom_20_vol_10": 0.0013447323835608775,
+   "mom_20_vol_20": 0.022590652610105733,
+   "mom_20_vol_40": 0.027540599065196,
+   "mom_20_vol_60": 0.025257451098845116,
+   "mom_20_vol_120": 0.015513839409829762,
+   "mom_40_vol_10": 0.12352722663393409,
+   "mom_40_vol_20": 0.14030968164556348,
+   "mom_40_vol_40": 0.15867262809451232,
+   "mom_40_vol_60": 0.1596725925485621,
+   "mom_40_vol_120": 0.15093427658493536,
+   "mom_60_vol_10": 0.16227719235474464,
+   "mom_60_vol_20": 0.1920541559813838,
+   "mom_60_vol_40": 0.21435605582580278,
+   "mom_60_vol_60": 0.21872806082464993,
+   "mom_60_vol_120": 0.21803433879627312,
+   "mom_90_vol_10": 0.09111294989037129,
+   "mom_90_vol_20": 0.12318004017372448,
+   "mom_90_vol_40": 0.13831741609730144,
+   "mom_90_vol_60": 0.1443466057721706,
+   "mom_90_vol_120": 0.14242080566967358,
+   "mom_120_vol_10": 0.100471818195935,
+   "mom_120_vol_20": 0.12492620955009501,
+   "mom_120_vol_40": 0.14983436747728687,
+   "mom_120_vol_60": 0.15420004294965678,
+   "mom_120_vol_120": 0.15572541912549362,
+   "mom_180_vol_10": 0.1396438723334402,
+   "mom_180_vol_20": 0.16460671883064829,
+   "mom_180_vol_40": 0.194352941557973,
+   "mom_180_vol_60": 0.1955046161586379,
+   "mom_180_vol_120": 0.1892541416114615,
+   "mom_250_vol_10": 0.10569420125110213,
+   "mom_250_vol_20": 0.13365448223085605,
+   "mom_250_vol_40": 0.16373105856599227,
+   "mom_250_vol_60": 0.16902600162807863,
+   "mom_250_vol_120": 0.16481826719874812
   },
-  "variance_of_trial_sharpes_daily": 4.9858793827586586e-06,
-  "skewness": 0.22760827364961556,
-  "kurtosis": 10.107833152380056,
-  "psr_vs_zero": 0.7939303124725994,
-  "dsr_six_trials": 0.7258056287892327,
-  "expected_max_sharpe_six_trials_annualised": 0.04608520646444585,
+  "variance_of_trial_sharpes_daily": 1.3231575239396919e-05,
+  "skewness": 0.22509638212833388,
+  "kurtosis": 9.987847820745616,
+  "psr_vs_zero": 0.8211755105195975,
+  "trials": 35,
+  "dsr": 0.6289404617441708,
+  "expected_max_sharpe_annualised": 0.12335291711748386,
   "dsr_by_trials": [
    {
     "trials": 1,
     "expected_max_sharpe_annualised": 0.0,
-    "dsr": 0.7939303124725994
+    "dsr": 0.8211755105195975
    },
    {
     "trials": 2,
-    "expected_max_sharpe_annualised": 0.01842341427643541,
-    "dsr": 0.7679774208792822
+    "expected_max_sharpe_annualised": 0.030012696003099262,
+    "dsr": 0.7811569952537495
    },
    {
     "trials": 6,
-    "expected_max_sharpe_annualised": 0.04608520646444585,
-    "dsr": 0.7258056287892327
+    "expected_max_sharpe_annualised": 0.07507518807882395,
+    "dsr": 0.7123548559279089
    },
    {
     "trials": 10,
-    "expected_max_sharpe_annualised": 0.05581371532565377,
-    "dsr": 0.7101227937676361
+    "expected_max_sharpe_annualised": 0.09092343285223427,
+    "dsr": 0.6859387986964566
    },
    {
-    "trials": 20,
-    "expected_max_sharpe_annualised": 0.06737310234220795,
-    "dsr": 0.6909595786522731
+    "trials": 35,
+    "expected_max_sharpe_annualised": 0.12335291711748386,
+    "dsr": 0.6289404617441708
    },
    {
     "trials": 50,
-    "expected_max_sharpe_annualised": 0.08068656795989453,
-    "dsr": 0.668229240317637
+    "expected_max_sharpe_annualised": 0.13144259795596708,
+    "dsr": 0.6142075705921165
    },
    {
     "trials": 100,
-    "expected_max_sharpe_annualised": 0.08970056004932819,
-    "dsr": 0.6524732095825141
+    "expected_max_sharpe_annualised": 0.1461268579034049,
+    "dsr": 0.5870532743037954
    },
    {
     "trials": 250,
-    "expected_max_sharpe_annualised": 0.1005852098132793,
-    "dsr": 0.6330925756384952
+    "expected_max_sharpe_annualised": 0.16385851608380578,
+    "dsr": 0.5537116938747085
    },
    {
     "trials": 1000,
-    "expected_max_sharpe_annualised": 0.11538207894556271,
-    "dsr": 0.606201345320244
+    "expected_max_sharpe_annualised": 0.1879633822286705,
+    "dsr": 0.5078159721920884
    }
   ],
   "pbo": {
-   "pbo": 0.3979020979020979,
+   "pbo": 0.4331002331002331,
+   "splits": 12870,
+   "blocks": 16,
+   "median_logit": 0.4519851237430575
+  },
+  "pbo_pre_publication_shortlist": {
+   "pbo": 0.4063714063714064,
    "splits": 12870,
    "blocks": 16,
    "median_logit": 0.28768207245178085
   }
  },
  "zero_risk_free": {
-  "convention": "Daily returns with a 0% risk-free rate (baseline convention)",
-  "observations": 5729,
-  "baseline_sharpe_annualised": 0.880585735590371,
+  "convention": "Daily returns with a 0% risk-free rate (reference only)",
+  "observations": 5768,
+  "baseline_sharpe_annualised": 0.8958288108342373,
   "sharpe_by_configuration_annualised": {
-   "mom_40_vol_20": 0.8327319083849483,
-   "mom_40_vol_40": 0.8520238121379048,
-   "mom_60_vol_20": 0.880585735590371,
-   "mom_60_vol_40": 0.9044426243951035,
-   "mom_90_vol_20": 0.7955234311282574,
-   "mom_90_vol_40": 0.811143437112088
+   "mom_20_vol_10": 0.7153516852761893,
+   "mom_20_vol_20": 0.7384049918735963,
+   "mom_20_vol_40": 0.7469604855033636,
+   "mom_20_vol_60": 0.7443708916385623,
+   "mom_20_vol_120": 0.7340355012125905,
+   "mom_40_vol_10": 0.8267172511518429,
+   "mom_40_vol_20": 0.8485603860849652,
+   "mom_40_vol_40": 0.8682551828588431,
+   "mom_40_vol_60": 0.8694797897340332,
+   "mom_40_vol_120": 0.8598096272181923,
+   "mom_60_vol_10": 0.8643935131708439,
+   "mom_60_vol_20": 0.8958288108342373,
+   "mom_60_vol_40": 0.9200560672535973,
+   "mom_60_vol_60": 0.9223308532990745,
+   "mom_60_vol_120": 0.9190276681089582,
+   "mom_90_vol_10": 0.7791708751726323,
+   "mom_90_vol_20": 0.8116982582169803,
+   "mom_90_vol_40": 0.8277400340756267,
+   "mom_90_vol_60": 0.8332493529879187,
+   "mom_90_vol_120": 0.827083219137236,
+   "mom_120_vol_10": 0.7946042101081527,
+   "mom_120_vol_20": 0.8209332641890225,
+   "mom_120_vol_40": 0.8458676330829537,
+   "mom_120_vol_60": 0.8483238898413545,
+   "mom_120_vol_120": 0.8455633848617005,
+   "mom_180_vol_10": 0.8223332081254241,
+   "mom_180_vol_20": 0.84612278413298,
+   "mom_180_vol_40": 0.8776560312077648,
+   "mom_180_vol_60": 0.8768064652007571,
+   "mom_180_vol_120": 0.8632734848493221,
+   "mom_250_vol_10": 0.7863669259180864,
+   "mom_250_vol_20": 0.8118856753685474,
+   "mom_250_vol_40": 0.844100454784595,
+   "mom_250_vol_60": 0.8479774728018555,
+   "mom_250_vol_120": 0.8385803403172652
   },
-  "variance_of_trial_sharpes_daily": 6.814977864486331e-06,
-  "skewness": 0.25215819502449194,
-  "kurtosis": 10.187816875053105,
-  "psr_vs_zero": 0.9999873941151443,
-  "dsr_six_trials": 0.9999617528035103,
-  "expected_max_sharpe_six_trials_annualised": 0.05387941582018744,
+  "variance_of_trial_sharpes_daily": 1.0852632364087586e-05,
+  "skewness": 0.24857025657151308,
+  "kurtosis": 10.066723499592742,
+  "psr_vs_zero": 0.9999914657657782,
+  "trials": 35,
+  "dsr": 0.9999163562639959,
+  "expected_max_sharpe_annualised": 0.11171492408709272,
   "dsr_by_trials": [
    {
     "trials": 1,
     "expected_max_sharpe_annualised": 0.0,
-    "dsr": 0.9999873941151443
+    "dsr": 0.9999914657657782
    },
    {
     "trials": 2,
-    "expected_max_sharpe_annualised": 0.02153929372961478,
-    "dsr": 0.9999802039581807
+    "expected_max_sharpe_annualised": 0.027181084436307953,
+    "dsr": 0.9999847481427929
    },
    {
     "trials": 6,
-    "expected_max_sharpe_annualised": 0.05387941582018744,
-    "dsr": 0.9999617528035103
+    "expected_max_sharpe_annualised": 0.067992059961274,
+    "dsr": 0.9999646284326953
    },
    {
     "trials": 10,
-    "expected_max_sharpe_annualised": 0.06525326904677083,
-    "dsr": 0.999952044711976
+    "expected_max_sharpe_annualised": 0.08234506841172638,
+    "dsr": 0.9999528630197994
    },
    {
-    "trials": 20,
-    "expected_max_sharpe_annualised": 0.0787676496359495,
-    "dsr": 0.9999374869377742
+    "trials": 35,
+    "expected_max_sharpe_annualised": 0.11171492408709272,
+    "dsr": 0.9999163562639959
    },
    {
     "trials": 50,
-    "expected_max_sharpe_annualised": 0.09433276922755876,
-    "dsr": 0.9999155813335519
+    "expected_max_sharpe_annualised": 0.1190413668002328,
+    "dsr": 0.9999037749464884
    },
    {
     "trials": 100,
-    "expected_max_sharpe_annualised": 0.10487126227654107,
-    "dsr": 0.9998968485639161
+    "expected_max_sharpe_annualised": 0.13234020904602056,
+    "dsr": 0.9998762771858505
    },
    {
     "trials": 250,
-    "expected_max_sharpe_annualised": 0.11759678996060323,
-    "dsr": 0.9998690274600672
+    "expected_max_sharpe_annualised": 0.14839893626424372,
+    "dsr": 0.9998332628097211
    },
    {
     "trials": 1000,
-    "expected_max_sharpe_annualised": 0.13489619525740404,
-    "dsr": 0.9998198158875891
+    "expected_max_sharpe_annualised": 0.17022957760155677,
+    "dsr": 0.9997520979901122
    }
   ],
   "pbo": {
-   "pbo": 0.3083916083916084,
+   "pbo": 0.35765345765345763,
+   "splits": 12870,
+   "blocks": 16,
+   "median_logit": 0.8209805520698301
+  },
+  "pbo_pre_publication_shortlist": {
+   "pbo": 0.30885780885780884,
    "splits": 12870,
    "blocks": 16,
    "median_logit": 0.28768207245178085

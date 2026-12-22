@@ -457,16 +457,36 @@ def run_backtest(
     prices: pd.DataFrame,
     returns: pd.DataFrame,
     parameters: StrategyParameters = DEFAULT_STRATEGY_PARAMETERS,
+    *,
+    investable_from: pd.Timestamp | None = None,
+    eligibility: pd.DataFrame | None = None,
 ) -> BacktestRun:
     """Run one reusable, pre-specified parameter configuration.
 
     Future sensitivity analysis can call this exact function with parameter
     objects from ``SENSITIVITY_PARAMETER_GRID``; no parameter selection occurs
     inside the engine.
+
+    Optional, for comparison studies only (the published rule uses neither):
+      investable_from  the portfolio is set up on this date from the latest
+                       signal and held under the normal schedule; no position
+                       is held before it, and the entry trade is charged on
+                       that day. With earlier warm-up prices this lets settings
+                       with long look-backs, or other rebalance days, start on
+                       the same day as the published rule, so every version is
+                       measured over the same window.
+      eligibility      a boolean SHY/IEF/TLT frame known at each close, used in
+                       place of the momentum filter (e.g. a carry filter). Sizing,
+                       timing, costs and the look-ahead audit are unchanged.
     """
     momentum = compute_momentum(prices, window=parameters.momentum_window)
     rvol = compute_realized_vol(returns, window=parameters.volatility_window)
-    eligibility = compute_eligibility(momentum)
+    if eligibility is None:
+        eligibility = compute_eligibility(momentum)
+    else:
+        eligibility = eligibility.reindex(index=momentum.index, columns=TICKERS).fillna(False).astype(bool)
+        # Same warm-up as the momentum filter: nothing is eligible before the indicators exist.
+        eligibility = eligibility & momentum[TICKERS].notna().all(axis=1).to_numpy()[:, None]
     target_weights = compute_weights(
         eligibility,
         rvol,
@@ -480,9 +500,16 @@ def run_backtest(
         signal_to_weight_lag=parameters.signal_to_weight_lag,
     )
 
-    first_investable_date = determine_investable_start(
-        target_weights, rebalance_dates, returns, momentum, rvol
-    )
+    audited_weights = active_weights
+    if investable_from is None:
+        first_investable_date = determine_investable_start(
+            target_weights, rebalance_dates, returns, momentum, rvol
+        )
+    else:
+        first_investable_date = _setup_date(investable_from, active_weights, rebalance_dates, returns, momentum, rvol,
+                                            parameters.signal_to_weight_lag)
+        active_weights = active_weights.copy()
+        active_weights.loc[active_weights.index < first_investable_date] = 0.0
     first_position = returns.index.get_loc(first_investable_date)
     if first_position == 0:
         raise ValueError("A trading-day NAV base before the first investable return is required.")
@@ -505,7 +532,7 @@ def run_backtest(
 
     assert_no_lookahead(
         target_weights,
-        active_weights,
+        audited_weights,
         momentum,
         rvol,
         rebalance_dates,
@@ -544,6 +571,32 @@ def run_backtest(
         raw_return_start_date=returns.index[0],
         indicator_warmup_trading_days=first_position,
     )
+
+
+def _setup_date(
+    investable_from: pd.Timestamp,
+    active_weights: pd.DataFrame,
+    rebalance_dates: pd.DatetimeIndex,
+    returns: pd.DataFrame,
+    momentum: pd.DataFrame,
+    realized_volatility: pd.DataFrame,
+    lag: int,
+) -> pd.Timestamp:
+    """First trading date on/after ``investable_from``, checked to hold a full position from complete inputs."""
+    dates = returns.index
+    position = dates.searchsorted(pd.Timestamp(investable_from))
+    if position == 0 or position >= len(dates):
+        raise ValueError("investable_from needs at least one earlier trading date and must fall inside the data.")
+    start = dates[position]
+    signals = rebalance_dates[rebalance_dates <= dates[position - lag]]
+    if not len(signals):
+        raise ValueError(f"No signal date before {start.date()}")
+    signal = signals[-1]
+    complete = (momentum.loc[signal, TICKERS].notna().all() and realized_volatility.loc[signal, TICKERS].notna().all()
+                and returns.loc[start, TICKERS + [BENCHMARK]].notna().all())
+    if not complete or not _is_fully_invested(active_weights.loc[start]):
+        raise ValueError(f"Indicators are not warmed up by {start.date()}; supply earlier prices.")
+    return start
 
 
 def determine_investable_start(

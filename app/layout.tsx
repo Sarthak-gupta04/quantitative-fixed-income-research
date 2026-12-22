@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono, IBM_Plex_Mono, IBM_Plex_Sans, Newsreader } from "next/font/google";
 
 // Story site (/): editorial serif for reading, a plain sans for interface and charts, a mono for small labels.
-const serif = Newsreader({ subsets: ["latin"], variable: "--font-serif", axes: ["opsz"], style: ["normal", "italic"], display: "swap" });
+// The serif is one upright file (weight axis only, 58 KB). The optical-size axis and the italic
+// would add 220 KB, most of what a phone downloads before the first screen is complete.
+const serif = Newsreader({ subsets: ["latin"], variable: "--font-serif", style: ["normal"], display: "swap" });
 const ui = IBM_Plex_Sans({ subsets: ["latin"], variable: "--font-ui", display: "swap" });
 const data = IBM_Plex_Mono({ subsets: ["latin"], variable: "--font-data", weight: ["400", "500"], display: "swap", preload: false });
 // Research dashboard (/technical/appendix) keeps its original faces; not preloaded on the story page.

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import type { SiteData } from "@/lib/site-data";
 import { longDate } from "./ui";
 
@@ -9,11 +10,11 @@ export const TECHNICAL_ORDER: { id: string; title: string }[] = [
   { id: "bonds", title: "Duration and rate sensitivity of the three funds" },
   { id: "race", title: "Full-sample results, net of costs" },
   { id: "crises", title: "Stress episodes" },
-  { id: "worth", title: "Against simpler alternatives" },
+  { id: "worth", title: "Against simpler alternatives, carry and constant duration" },
   { id: "evidence", title: "Luck or skill: the statistical tests" },
   { id: "history", title: "Out of sample: rebuilt history back to 1962" },
   { id: "honesty", title: "Limitations" },
-  { id: "now", title: "Current signal" },
+  { id: "now", title: "Current signal and live record" },
   { id: "lab", title: "Strategy lab" },
   { id: "research", title: "Related literature" },
   { id: "sources", title: "Glossary, data sources and method" },
@@ -36,7 +37,7 @@ export function TechnicalHero({ data }: { data: SiteData }) {
             <p className="hero-sub">{hero.sub.expert}</p>
             <p className="level-note">
               <span className="level-tag">Technical</span>
-              The full detail behind <a href="/">the plain-English story</a>: exact figures, the rule as formulas, the statistical tests and open tables, without animation.
+              The full detail behind <Link href="/">the plain-English story</Link>: exact figures, the rule as formulas, the statistical tests and open tables, without animation.
             </p>
           </div>
           <p className="byline">By <strong>{person.name}</strong><span>{person.degree}, {person.university}</span><span>Data through {longDate(data.meta.end)}</span></p>

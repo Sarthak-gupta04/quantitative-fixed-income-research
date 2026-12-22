@@ -1,7 +1,12 @@
 """
 analytics/robustness.py
 =======================
-Backtest-overfitting diagnostics for the six pre-specified configurations.
+Backtest-overfitting diagnostics over every setting of the rule that was run.
+
+The trial count is the full 35-cell look-back × volatility grid of
+analytics/settings_map.py (which contains the six configurations examined
+before publication), so the multiple-testing penalty covers every setting the
+site reports, not only the pre-publication shortlist.
 
 * Probabilistic Sharpe Ratio (PSR) — Bailey & López de Prado (2012):
   probability that the true Sharpe ratio exceeds a threshold, given sample
@@ -14,9 +19,10 @@ Backtest-overfitting diagnostics for the six pre-specified configurations.
   the in-sample best configuration ranks below the median out of sample.
 
 Sharpe ratios are computed on daily returns in excess of 3-month T-bills
-(the more demanding convention); results on the baseline 0% convention are
-reported alongside. All configurations share the common evaluation window
-used by the sensitivity analysis.
+(the convention used everywhere on the site); results on a 0% risk-free rate
+are kept for reference. Every setting is measured over the published rule's
+own window (2 Jan 2004 onwards; longer look-backs warm up on 2002-2003
+prices), so the baseline Sharpe and PSR here are the headline figures.
 
 Run:  python -m analytics.robustness   (writes public/data/site/robustness.json)
 """
@@ -32,10 +38,8 @@ from statistics import NormalDist
 import numpy as np
 import pandas as pd
 
-from analytics.backtest import evaluate_from_date, run_backtest
 from analytics.config import ANNUALIZATION_FACTOR, DEFAULT_STRATEGY_PARAMETERS, PROJECT_ROOT, SENSITIVITY_PARAMETER_GRID
 from analytics.sensitivity import configuration_id
-from analytics.signals import load_processed
 from analytics.site_data import SITE_DIR, load_fred, tbill_daily_returns
 
 EULER_GAMMA = 0.5772156649015329
@@ -84,6 +88,8 @@ def probability_of_backtest_overfitting(matrix: np.ndarray, blocks: int = 16) ->
     the groups forms an in-sample set and its complement the out-of-sample
     set. For each split the in-sample best (by Sharpe) is ranked out of
     sample; λ = logit(relative rank). PBO = share of splits with λ ≤ 0.
+    Sharpe ratios per split come from per-block sums, so the 12,870 splits of
+    16 blocks are exact and fast for any number of configurations.
     """
     if blocks % 2:
         raise ValueError("blocks must be even")
@@ -91,33 +97,48 @@ def probability_of_backtest_overfitting(matrix: np.ndarray, blocks: int = 16) ->
     if n < 2:
         raise ValueError("PBO needs at least two configurations")
     groups = np.array_split(np.arange(t - t % blocks), blocks)
-    logits = []
-    for chosen in itertools.combinations(range(blocks), blocks // 2):
-        is_rows = np.concatenate([groups[g] for g in chosen])
-        oos_rows = np.concatenate([groups[g] for g in range(blocks) if g not in chosen])
-        is_sr = np.array([sharpe(matrix[is_rows, j]) for j in range(n)])
-        oos_sr = np.array([sharpe(matrix[oos_rows, j]) for j in range(n)])
-        best = int(np.argmax(is_sr))
-        rank = (oos_sr < oos_sr[best]).sum() + 1  # 1 = worst, n = best
-        omega = rank / (n + 1)
-        logits.append(math.log(omega / (1 - omega)))
-    logits_array = np.array(logits)
-    return {"pbo": float((logits_array <= 0).mean()), "splits": int(len(logits_array)), "blocks": blocks,
-            "median_logit": float(np.median(logits_array))}
+    count = np.array([len(g) for g in groups], dtype=float)
+    total = np.array([matrix[g].sum(axis=0) for g in groups])            # blocks × n
+    squares = np.array([(matrix[g] ** 2).sum(axis=0) for g in groups])   # blocks × n
+    chosen = np.array(list(itertools.combinations(range(blocks), blocks // 2)))
+    mask = np.zeros((len(chosen), blocks), dtype=bool)
+    mask[np.arange(len(chosen))[:, None], chosen] = True
+
+    def split_sharpe(rows: np.ndarray) -> np.ndarray:
+        k = rows.astype(float) @ count
+        s1 = rows.astype(float) @ total
+        s2 = rows.astype(float) @ squares
+        mean = s1 / k[:, None]
+        var = (s2 - k[:, None] * mean ** 2) / (k[:, None] - 1)
+        return np.where(var > 0, mean / np.sqrt(np.maximum(var, 1e-300)), 0.0)
+
+    is_sr, oos_sr = split_sharpe(mask), split_sharpe(~mask)
+    best = is_sr.argmax(axis=1)
+    rank = (oos_sr < oos_sr[np.arange(len(best)), best][:, None]).sum(axis=1) + 1  # 1 = worst, n = best
+    omega = rank / (n + 1)
+    logits = np.log(omega / (1 - omega))
+    return {"pbo": float((logits <= 0).mean()), "splits": int(len(logits)), "blocks": blocks,
+            "median_logit": float(np.median(logits))}
 
 
 def build_robustness() -> dict:
-    prices, returns = load_processed()
-    runs = [(p, run_backtest(prices, returns, p)) for p in SENSITIVITY_PARAMETER_GRID]
-    common_start = max(run.first_investable_date for _, run in runs)
-    windows = [(p, evaluate_from_date(run, common_start)) for p, run in runs]
-    dates = windows[0][1].net_daily_returns.index
-    base = windows[0][1].nav_base_date
+    from analytics.settings_map import run_grid
+    from analytics.warmup import MAIN_START, load_extended
+
+    _, returns = load_extended()
+    grid = run_grid(panels=("real",))
+    starts = {out["first_investable_date"] for *_, out in grid}
+    if starts != {MAIN_START}:
+        raise AssertionError(f"Every setting must start on {MAIN_START.date()}: {sorted(starts)}")
+    net = pd.DataFrame({f"mom_{m}_vol_{v}": out["net"] for _, m, v, out in grid})
+    dates = net.index
+    base = returns.index[returns.index.get_loc(dates[0]) - 1]
     cash = tbill_daily_returns(pd.DatetimeIndex([base, *dates]), load_fred("DTB3")).iloc[1:]
-    ids = [configuration_id(p) for p, _ in windows]
-    net = pd.DataFrame({configuration_id(p): w.net_daily_returns for p, w in windows})
     excess = net.sub(cash, axis=0)
+    ids = list(net.columns)
     baseline_id = configuration_id(DEFAULT_STRATEGY_PARAMETERS)
+    shortlist = [configuration_id(p) for p in SENSITIVITY_PARAMETER_GRID]
+    trials = len(ids)
 
     def evaluate(frame: pd.DataFrame, label: str) -> dict:
         srs = {c: sharpe(frame[c].to_numpy()) for c in ids}
@@ -126,7 +147,7 @@ def build_robustness() -> dict:
         skew, kurt = moments(r)
         n = len(r)
         sr = srs[baseline_id]
-        trial_counts = [1, 2, 6, 10, 20, 50, 100, 250, 1000]
+        trial_counts = sorted({1, 2, 6, 10, trials, 50, 100, 250, 1000})
         return {
             "convention": label,
             "observations": n,
@@ -135,20 +156,24 @@ def build_robustness() -> dict:
             "variance_of_trial_sharpes_daily": variance,
             "skewness": skew, "kurtosis": kurt,
             "psr_vs_zero": probabilistic_sharpe(sr, 0.0, n, skew, kurt),
-            "dsr_six_trials": deflated_sharpe(sr, n, skew, kurt, len(ids), variance),
-            "expected_max_sharpe_six_trials_annualised": expected_max_sharpe(len(ids), variance) * math.sqrt(ANNUALIZATION_FACTOR),
+            "trials": trials,
+            "dsr": deflated_sharpe(sr, n, skew, kurt, trials, variance),
+            "expected_max_sharpe_annualised": expected_max_sharpe(trials, variance) * math.sqrt(ANNUALIZATION_FACTOR),
             "dsr_by_trials": [{"trials": k, "expected_max_sharpe_annualised": expected_max_sharpe(k, variance) * math.sqrt(ANNUALIZATION_FACTOR),
                                "dsr": deflated_sharpe(sr, n, skew, kurt, k, variance)} for k in trial_counts],
             "pbo": probability_of_backtest_overfitting(frame[ids].to_numpy()),
+            "pbo_pre_publication_shortlist": probability_of_backtest_overfitting(frame[shortlist].to_numpy()),
         }
 
     return {
         "meta": {
             "generated_at_utc": datetime.now(timezone.utc).isoformat(),
-            "window": {"start_date": common_start.date().isoformat(), "end_date": dates[-1].date().isoformat()},
+            "window": {"start_date": dates[0].date().isoformat(), "end_date": dates[-1].date().isoformat()},
             "configurations": ids, "baseline_configuration_id": baseline_id,
-            "trials_assumption": "The six pre-specified configurations are treated as the number of trials. If more variants were explored "
-                                 "informally, the true penalty is larger; dsr_by_trials shows how the result changes with the trial count.",
+            "pre_publication_shortlist": shortlist,
+            "trials_assumption": f"All {trials} look-back × volatility settings run for the settings map count as trials. They include "
+                                 "the six configurations examined before publication. dsr_by_trials shows how the result changes "
+                                 "with the trial count.",
             "references": [
                 "Bailey & López de Prado (2012), The Sharpe Ratio Efficient Frontier — probabilistic Sharpe ratio.",
                 "Bailey & López de Prado (2014), The Deflated Sharpe Ratio, Journal of Portfolio Management.",
@@ -157,7 +182,7 @@ def build_robustness() -> dict:
             "note": "Sharpe ratios are per-day in the formulas and annualised (×√252) only for display. Kurtosis is non-excess.",
         },
         "tbill_excess": evaluate(excess, "Daily returns in excess of 3-month T-bills (DTB3)"),
-        "zero_risk_free": evaluate(net, "Daily returns with a 0% risk-free rate (baseline convention)"),
+        "zero_risk_free": evaluate(net, "Daily returns with a 0% risk-free rate (reference only)"),
     }
 
 
@@ -169,7 +194,8 @@ def main() -> None:
     print(f"Wrote {path.relative_to(PROJECT_ROOT)}")
     for key in ("tbill_excess", "zero_risk_free"):
         r = result[key]
-        print(f"{key}: SR {r['baseline_sharpe_annualised']:.3f}  PSR {r['psr_vs_zero']:.3f}  DSR(6) {r['dsr_six_trials']:.3f}  PBO {r['pbo']['pbo']:.3f}")
+        print(f"{key}: SR {r['baseline_sharpe_annualised']:.3f}  PSR {r['psr_vs_zero']:.3f}  DSR({r['trials']}) {r['dsr']:.3f}  "
+              f"PBO {r['pbo']['pbo']:.3f} (shortlist {r['pbo_pre_publication_shortlist']['pbo']:.3f})")
         print("   DSR by trials:", [(d['trials'], round(d['dsr'], 3)) for d in r["dsr_by_trials"]])
 
 

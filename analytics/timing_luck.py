@@ -7,8 +7,9 @@ on any other day?
 
 The same rule is run with every possible rebalance day, offset k = 0 (last
 trading day, the published rule) through the largest k that every complete
-month in the sample supports.  All variants are evaluated over a common
-window that starts when every variant is invested.  A "blended" series splits
+month in the sample supports.  Every variant starts on the published rule's
+first day (2 Jan 2004), set up from its own latest signal (indicators warm up
+on the funds' 2002-2003 prices), so all variants share the headline window.  A "blended" series splits
 money equally across all rebalance days (daily re-mixed), the standard way to
 remove timing luck.
 
@@ -69,9 +70,12 @@ def series_stats(daily: pd.Series, nav: pd.Series, cash: pd.Series) -> dict:
 
 
 def build_timing() -> dict:
-    prices, returns = load_processed()
-    offsets = list(range(max_supported_offset(prices.index) + 1))
-    runs = {k: run_backtest(prices, returns, replace(DEFAULT_STRATEGY_PARAMETERS, rebalance_offset=k)) for k in offsets}
+    from analytics.warmup import MAIN_START, load_extended
+    main_prices, _ = load_processed()
+    prices, returns = load_extended()
+    offsets = list(range(max_supported_offset(main_prices.index) + 1))
+    runs = {k: run_backtest(prices, returns, replace(DEFAULT_STRATEGY_PARAMETERS, rebalance_offset=k), investable_from=MAIN_START)
+            for k in offsets}
     common_start = max(run.first_investable_date for run in runs.values())
     windows = {k: evaluate_from_date(run, common_start) for k, run in runs.items()}
     base_date = windows[0].nav_base_date

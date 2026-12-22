@@ -39,9 +39,15 @@ def run_sensitivity(
     prices: pd.DataFrame,
     returns: pd.DataFrame,
     parameter_grid: tuple[StrategyParameters, ...] = SENSITIVITY_PARAMETER_GRID,
+    investable_from: pd.Timestamp | None = None,
 ) -> dict:
-    """Run the fixed grid and return results on a common non-optimised window."""
-    runs = [(parameters, run_backtest(prices, returns, parameters)) for parameters in parameter_grid]
+    """Run the fixed grid and return results on a common non-optimised window.
+
+    With ``investable_from`` (and prices that include earlier warm-up history,
+    see analytics/warmup.py) every configuration starts investing on that date,
+    so the common window is the published rule's own window.
+    """
+    runs = [(parameters, run_backtest(prices, returns, parameters, investable_from=investable_from)) for parameters in parameter_grid]
     common_start = max(run.first_investable_date for _, run in runs)
     rows: list[dict] = []
 
@@ -98,9 +104,13 @@ def run_sensitivity(
             "one_way_turnover_definition": "0.5 × trading notional.",
             "timing": "Month-end signals become effective on the next available trading date using the shared validated backtest engine.",
             "common_window_note": (
-                "The 90-day momentum configuration becomes investable later than the baseline. "
-                "All six rows are therefore reported over the latest first-investable date across the fixed grid, "
-                "so differences do not reflect unequal warm-up periods."
+                "Every configuration is reported over one common window, so differences do not reflect unequal "
+                "warm-up periods. Indicators warm up on the funds' 2002-2003 prices and every configuration starts "
+                "investing on the published rule's first day, so the baseline row equals the headline figures."
+                if investable_from is not None else
+                "The 90-day momentum configuration becomes investable later than the baseline. All six rows are therefore "
+                "reported over the latest first-investable date across the fixed grid, so differences do not reflect "
+                "unequal warm-up periods."
             ),
         },
         "results": rows,
@@ -140,7 +150,8 @@ def save_sensitivity(result: dict) -> None:
 
 
 if __name__ == "__main__":
-    prices, returns = load_processed()
-    result = run_sensitivity(prices, returns)
+    from analytics.warmup import MAIN_START, load_extended
+    prices, returns = load_extended()
+    result = run_sensitivity(prices, returns, investable_from=MAIN_START)
     save_sensitivity(result)
     print(f"Generated sensitivity analysis for {len(result['results'])} pre-specified configurations.")

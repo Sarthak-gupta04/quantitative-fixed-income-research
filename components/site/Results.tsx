@@ -1,12 +1,12 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { CartesianGrid, Line, LineChart, ReferenceArea, ResponsiveContainer, Tooltip, XAxis, YAxis, ReferenceLine } from "recharts";
 import type { SiteData, SeriesKey, Asset } from "@/lib/site-data";
-import { Chapter, COLOR, DataTable, FUND_NAME, INK, LegendKey, longDate, monthYear, NearView, niceTicks, pct, SERIES_NAME, spct, TipBody, Txt, usd, usdK, useMode, useMotion } from "./ui";
+import { useSeries } from "./series";
+import { Chapter, COLOR, DataTable, Figure, FUND_NAME, INK, LegendKey, longDate, monthYear, niceTicks, pct, SERIES_NAME, spct, TipBody, Txt, usd, usdK, useMode, useMotion } from "./ui";
 
-const AXIS = { fontSize: 12, fill: "var(--text-secondary)" };
-const GRID = "var(--grid)";
+const NOTE = { fontSize: 11, fill: "var(--text-tertiary)", fontFamily: "var(--mono)" };
+const BASE_RULE = { id: "base", y: 10000, stroke: "var(--text-tertiary)", dash: "2 4" };
 
 // ---------------------------------------------------------------------------
 // The $10,000 race
@@ -120,28 +120,19 @@ export function Race({ data }: { data: SiteData }) {
         </div>
         <LegendKey items={keys.map(k => ({ label: k === "inflation" ? "Inflation (what $10,000 needed to keep its buying power)" : SERIES_NAME[k], color: COLOR[k], dashed: k === "inflation" }))} />
         <div className="chart" style={{ height: 380 }}>
-          <NearView>
-          <ResponsiveContainer>
-            <LineChart data={visible} margin={{ top: 20, right: 24, left: 4, bottom: 0 }}>
-              <CartesianGrid stroke={GRID} vertical={false} />
-              {crises.filter(c => c.a <= idx).map(c => (
-                <ReferenceArea key={c.id} x1={c.a} x2={Math.min(c.b, idx)} fill="var(--highlight)" fillOpacity={1} ifOverflow="hidden"
-                  label={{ value: c.mid, position: "top", fontSize: 11, fill: "var(--text-tertiary)", fontFamily: "var(--mono)" }} />
-              ))}
-              <XAxis dataKey="t" type="number" domain={[0, n - 1]} tick={AXIS} tickLine={false} axisLine={false}
-                ticks={rows.filter(r => r.date.slice(5, 7) === "01" && Number(r.date.slice(0, 4)) % 4 === 0).map(r => r.t)}
-                tickFormatter={t => rows[t]?.date.slice(0, 4) ?? ""} />
-              <YAxis domain={[0, Math.ceil(yMax / step) * step]} ticks={Array.from({ length: Math.ceil(yMax / step) + 1 }, (_, k) => k * step)} tick={AXIS} tickLine={false} axisLine={false} width={56} tickFormatter={usdK} />
-              <ReferenceLine y={10000} stroke="var(--text-tertiary)" strokeDasharray="2 4" />
-              <Tooltip isAnimationActive={false} cursor={{ stroke: "var(--text-tertiary)" }} content={({ active, payload, label }) => {
-                if (!active || !payload?.length) return null;
-                const row = rows[Number(label)];
-                return <TipBody title={monthYear(row.date)} rows={keys.filter(k => row[k] != null).map(k => ({ name: SERIES_NAME[k], value: usd(row[k] as number), color: COLOR[k] }))} />;
-              }} />
-              {keys.map(k => <Line key={k} dataKey={k} stroke={COLOR[k]} strokeWidth={k === "strategy" ? 2.75 : 2} strokeDasharray={k === "inflation" ? "4 4" : undefined} dot={head(k)} activeDot={{ r: 4, strokeWidth: 2, stroke: "var(--surface-0)" }} isAnimationActive={false} connectNulls={false} />)}
-            </LineChart>
-          </ResponsiveContainer>
-          </NearView>
+          <Figure spec={{
+            data: visible, margin: { top: 20, right: 24, left: 4, bottom: 0 },
+            areas: crises.filter(c => c.a <= idx).map(c => ({ id: c.id, x1: c.a, x2: Math.min(c.b, idx), label: { value: c.mid, position: "top", ...NOTE } })),
+            rules: [BASE_RULE],
+            x: { key: "t", numeric: true, domain: [0, n - 1], ticks: rows.filter(r => r.date.slice(5, 7) === "01" && Number(r.date.slice(0, 4)) % 4 === 0).map(r => r.t), format: t => rows[Number(t)]?.date.slice(0, 4) ?? "" },
+            y: { domain: [0, Math.ceil(yMax / step) * step], ticks: Array.from({ length: Math.ceil(yMax / step) + 1 }, (_, k) => k * step), format: usdK, width: 56 },
+            cursor: true,
+            tip: label => {
+              const row = rows[Number(label)];
+              return <TipBody title={monthYear(row.date)} rows={keys.filter(k => row[k] != null).map(k => ({ name: SERIES_NAME[k], value: usd(row[k] as number), color: COLOR[k] }))} />;
+            },
+            lines: keys.map(k => ({ key: k, color: COLOR[k], width: k === "strategy" ? 2.75 : 2, dash: k === "inflation" ? "4 4" : undefined, dot: head(k), activeDot: { r: 4, strokeWidth: 2, stroke: "var(--surface-0)" }, connectNulls: false })),
+          }} />
         </div>
         <p className="fine">Shaded: the crises in the next chapter. {mode === "expert" ? `Month-end values, total return; the rule is net of ${data.meta.costBps} bp per trade. Inflation is CPI-U.` : "Drag the slider to stop at any month."}</p>
         <DataTable caption="Value of $10,000 at each year end" head={["Date", "The rule", "Bond market", "Stocks", "Cash", "Inflation"]}
@@ -210,11 +201,12 @@ export function Crises({ data }: { data: SiteData }) {
   }, [active]);
   const ep = data.episodes[active];
   const copy = crises.episodes.find(e => e.id === ep.id)!;
-  const path = ep.path.map(p => ({ ...p, ...Object.fromEntries(CRISIS_KEYS.map(k => [k, p[k] * 10000])) }));
+  const paths = useSeries("crises");
+  const path = (paths?.[ep.id] ?? []).map(p => ({ ...p, ...Object.fromEntries(CRISIS_KEYS.map(k => [k, p[k] * 10000])) }));
   const maxAbs = Math.max(...CRISIS_KEYS.map(k => Math.abs(ep.returns[k])), 0.05);
   const values = path.flatMap(p => CRISIS_KEYS.map(k => p[k] as number));
-  const y = niceTicks(Math.min(...values), Math.max(...values), 4);
-  const x = dateTicks(path.map(p => p.date));
+  const y = niceTicks(values.length ? Math.min(...values) : 9000, values.length ? Math.max(...values) : 11000, 4);
+  const x = path.length ? dateTicks(path.map(p => p.date)) : { ticks: [] as string[], format: (d: string) => d };
   const go = (i: number) => setActive((i + data.episodes.length) % data.episodes.length);
   const short = (i: number) => { const t = data.episodes[(i + data.episodes.length) % data.episodes.length].title; return t.match(/\d{4}(–\d{4})?/)?.[0] ?? t; };
   return (
@@ -261,22 +253,17 @@ export function Crises({ data }: { data: SiteData }) {
         <div className="crisis-chart">
           <LegendKey items={CRISIS_KEYS.map(k => ({ label: SERIES_NAME[k], color: COLOR[k] }))} />
           <div className="chart" style={{ height: 300 }}>
-            <NearView>
-            <ResponsiveContainer>
-              <LineChart data={path} margin={{ top: 8, right: 28, left: 4, bottom: 0 }}>
-                <CartesianGrid stroke={GRID} vertical={false} />
-                <XAxis dataKey="date" tick={AXIS} tickLine={false} axisLine={false} ticks={x.ticks} interval={0} tickFormatter={d => x.format(String(d))} />
-                <YAxis tick={AXIS} tickLine={false} axisLine={false} width={56} domain={y.domain} ticks={y.ticks} tickFormatter={usdK} />
-                <ReferenceLine y={10000} stroke="var(--text-tertiary)" strokeDasharray="2 4" />
-                <Tooltip isAnimationActive={false} content={({ active: on, payload, label }) => {
-                  if (!on || !payload?.length) return null;
-                  const row = path.find(p => p.date === label)!;
-                  return <TipBody title={longDate(String(label))} rows={CRISIS_KEYS.map(k => ({ name: SERIES_NAME[k], value: usd(row[k]), color: COLOR[k] }))} />;
-                }} />
-                {CRISIS_KEYS.map(k => <Line key={k} dataKey={k} stroke={COLOR[k]} strokeWidth={k === "strategy" ? 2.75 : 2} dot={false} isAnimationActive={motion} animationDuration={1400} animationEasing="ease-out" />)}
-              </LineChart>
-            </ResponsiveContainer>
-            </NearView>
+            {path.length > 0 && <Figure spec={{
+              data: path, margin: { top: 8, right: 28, left: 4, bottom: 0 },
+              rules: [BASE_RULE],
+              x: { key: "date", ticks: x.ticks, format: d => x.format(String(d)) },
+              y: { domain: y.domain, ticks: y.ticks, format: usdK, width: 56 },
+              tip: label => {
+                const row = path.find(p => p.date === label)!;
+                return <TipBody title={longDate(String(label))} rows={CRISIS_KEYS.map(k => ({ name: SERIES_NAME[k], value: usd(row[k]), color: COLOR[k] }))} />;
+              },
+              lines: CRISIS_KEYS.map(k => ({ key: k, color: COLOR[k], width: k === "strategy" ? 2.75 : 2, animate: motion ? { duration: 1400, easing: "ease-out" } : undefined })),
+            }} />}
           </div>
           <p className="fine">$10,000 invested at the start of the episode. {mode === "expert" ? ep.rule : ""}</p>
         </div>

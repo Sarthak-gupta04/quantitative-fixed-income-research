@@ -2,23 +2,57 @@
 
 import { useRef, useState } from "react";
 import type { SiteData, Asset } from "@/lib/site-data";
-import { Chapter, COLOR, FUND_NAME, INK, Segmented, Txt, longDate, pct, useInView, useMode, useMotion } from "./ui";
+import { Chapter, COLOR, FUND_NAME, INK, Segmented, Txt, longDate, monthYear, pct, spct, useInView, useMode, useMotion } from "./ui";
 
 const ASSETS: Asset[] = ["SHY", "IEF", "TLT"];
+
+/** The month after an ISO date's month, e.g. "2026-11-30" → "December 2026". */
+const nextMonth = (iso: string) => {
+  const d = new Date(Date.UTC(Number(iso.slice(0, 4)), Number(iso.slice(5, 7)), 1));
+  return d.toLocaleDateString("en-GB", { month: "long", year: "numeric", timeZone: "UTC" });
+};
 
 export function Now({ data }: { data: SiteData }) {
   const { current } = data.copy.chapters;
   const L = data.latest;
+  const live = data.live;
+  const expert = useMode() === "expert";
   const motion = useMotion();
   const [bar, seen] = useInView<HTMLDivElement>(0.6);
+  const digits = expert ? 2 : 1;
+  const month = (m: string) => monthYear(`${m}-01`);
+  const held = (w: Record<Asset, number>) => ASSETS.filter(a => w[a] > 0.005).map(a => `${FUND_NAME[a]} ${pct(w[a], 0)}`).join(" · ");
   return (
     <Chapter id="now" n="12" title={current.title}>
-      <div className="panel now">
-        <Txt c={current.text} />
-        <div className={`alloc-bar large${seen || !motion ? " in" : ""}`} ref={bar} aria-label="Latest allocation">
-          {ASSETS.map(a => L.weights[a] > 0.001 && <span key={a} style={{ flexGrow: L.weights[a], background: COLOR[a], color: INK[a] }}>{L.weights[a] > 0.08 ? `${FUND_NAME[a]} ${pct(L.weights[a], 0)}` : ""}</span>)}
+      <div className="split">
+        <div className="panel now">
+          <Txt c={current.text} />
+          <div className={`alloc-bar large${seen || !motion ? " in" : ""}`} ref={bar} aria-label="Latest allocation">
+            {ASSETS.map(a => L.weights[a] > 0.001 && <span key={a} style={{ flexGrow: L.weights[a], background: COLOR[a], color: INK[a] }}>{L.weights[a] > 0.08 ? `${FUND_NAME[a]} ${pct(L.weights[a], 0)}` : ""}</span>)}
+          </div>
+          <p className="fine now-next">Next check: the last trading day of {nextMonth(L.date)}. Data through {longDate(data.meta.end)}.</p>
         </div>
-        <p className="fine">Next decision: the last trading day of the month after {longDate(L.date)}. Data through {longDate(data.meta.end)}.</p>
+        <div className="panel">
+          <h3 className="panel-title">The live record, since the rule went public</h3>
+          <Txt c={current.live} />
+          <div className="table-scroll flat live-table" tabIndex={0} role="region" aria-label="Live record by month">
+            <table>
+              <thead><tr><th scope="col">Month</th><th scope="col">The rule</th><th scope="col">Short bonds</th><th scope="col">Bond market</th>{expert && <th scope="col">Held</th>}</tr></thead>
+              <tbody>
+                {live.months.map(m => (
+                  <tr key={m.month}><th scope="row">{month(m.month)}</th><td>{spct(m.rule, digits)}</td><td>{spct(m.shy, digits)}</td><td>{spct(m.agg, digits)}</td>{expert && <td>{held(m.weights)}</td>}</tr>
+                ))}
+                {live.mtd && (
+                  <tr className="partial"><th scope="row">{month(live.mtd.month)}, {live.mtd.days} days so far</th><td>{spct(live.mtd.rule, digits)}</td><td>{spct(live.mtd.shy, digits)}</td><td>{spct(live.mtd.agg, digits)}</td>{expert && <td>{held(live.mtd.weights)}</td>}</tr>
+                )}
+              </tbody>
+              {live.total && (
+                <tfoot><tr><th scope="row">Complete months</th><td>{spct(live.total.rule, digits)}</td><td>{spct(live.total.shy, digits)}</td><td>{spct(live.total.agg, digits)}</td>{expert && <td />}</tr></tfoot>
+              )}
+            </table>
+          </div>
+          <p className="fine">Each month is added once it ends, after every test passes, and is never rewritten. The partial month is shown for interest and not counted.</p>
+        </div>
       </div>
     </Chapter>
   );
@@ -50,29 +84,35 @@ export function Research({ data }: { data: SiteData }) {
   );
 }
 
-export function GlossaryList({ data }: { data: SiteData }) {
+type GlossaryItem = SiteData["copy"]["glossary"][number];
+
+export function GlossaryList({ items }: { items: GlossaryItem[] }) {
   const mode = useMode();
   const [q, setQ] = useState("");
-  const items = data.copy.glossary.filter(g => `${g.term} ${g.simple} ${g.expert}`.toLowerCase().includes(q.toLowerCase()));
+  const shown = items.filter(g => `${g.term} ${g.simple} ${g.expert}`.toLowerCase().includes(q.toLowerCase()));
   return (
     <div className="glossary">
       <input type="search" placeholder="Search terms…" aria-label="Search the glossary" value={q} onChange={e => setQ(e.target.value)} />
       <dl tabIndex={0} aria-label="Glossary terms">
-        {items.map(g => <div key={g.term}><dt>{g.term}</dt><dd>{mode === "expert" ? g.expert : g.simple}</dd></div>)}
-        {!items.length && <p className="fine">No matching term.</p>}
+        {shown.map(g => <div key={g.term}><dt>{g.term}</dt><dd>{mode === "expert" ? g.expert : g.simple}</dd></div>)}
+        {!shown.length && <p className="fine">No matching term.</p>}
       </dl>
     </div>
   );
 }
 
-export function GlossaryButton({ data }: { data: SiteData }) {
+/** The glossary, opened from the top bar. Its list is only built when it is first opened. */
+export function GlossaryButton({ items }: { items: GlossaryItem[] }) {
   const dialog = useRef<HTMLDialogElement>(null);
+  const [opened, setOpened] = useState(false);
   return (
     <>
-      <button type="button" className="glossary-fab" onClick={() => dialog.current?.showModal()} aria-haspopup="dialog"><span className="q" aria-hidden="true">?</span>Glossary</button>
+      <button type="button" className="glossary-open" onClick={() => { setOpened(true); dialog.current?.showModal(); }} aria-haspopup="dialog">
+        <span className="q" aria-hidden="true">?</span><span className="label">Glossary</span>
+      </button>
       <dialog ref={dialog} className="glossary-dialog" aria-labelledby="glossary-title" onClick={e => { if (e.target === dialog.current) dialog.current?.close(); }}>
         <div className="dialog-head"><h2 id="glossary-title">Glossary</h2><button type="button" className="chip" onClick={() => dialog.current?.close()}>Close</button></div>
-        <GlossaryList data={data} />
+        {opened && <GlossaryList items={items} />}
       </dialog>
     </>
   );
@@ -86,24 +126,27 @@ const SOURCES = [
 ];
 
 export function Sources({ data }: { data: SiteData }) {
-  return (
-    <Chapter id="sources" n="14" title="Glossary, sources and method">
-      <div className="cols-2">
-        <div className="panel"><h3 className="panel-title">Glossary</h3><GlossaryList data={data} /></div>
-        <div className="panel">
-          <h3 className="panel-title">Where the data comes from</h3>
-          <ul className="sources">{SOURCES.map(s => <li key={s.name}><a href={s.url} target="_blank" rel="noopener noreferrer">{s.by} ↗</a><span>{s.name}</span></li>)}</ul>
-          <h3 className="panel-title">Facts from outside this project</h3>
-          <ul className="sources">{data.copy.externalFacts.map(f => <li key={f.id}><span>{f.text}</span>{f.sources.map(u => <a key={u} href={u} target="_blank" rel="noopener noreferrer">{new URL(u).hostname.replace("www.", "")} ↗</a>)}</li>)}</ul>
-          <h3 className="panel-title">How it was checked</h3>
-          <p className="fine">Every number on this page is read from the saved research output; every sentence that depends on the data is re-checked by an automated test whenever the data changes. The lab’s browser engine is tested to match the research code to nine decimal places. A look-ahead audit confirms that no decision uses information from after its date.</p>
-          <div className="chip-row">
-            <a className="button small" href="/technical/appendix">Appendix: research dashboard</a>
-            <a className="button small" href="/research-brief" target="_blank" rel="noopener noreferrer">Printable research brief ↗</a>
-            <a className="button small" href={data.copy.person.repository} target="_blank" rel="noopener noreferrer">Source code ↗</a>
-          </div>
-        </div>
+  const expert = useMode() === "expert";
+  const method = (
+    <div className="panel">
+      <h3 className="panel-title">Where the data comes from</h3>
+      <ul className="sources">{SOURCES.map(s => <li key={s.name}><a href={s.url} target="_blank" rel="noopener noreferrer">{s.by} ↗</a><span>{s.name}</span></li>)}</ul>
+      {expert && <>
+        <h3 className="panel-title">Facts from outside this project</h3>
+        <ul className="sources">{data.copy.externalFacts.map(f => <li key={f.id}><span>{f.text}</span>{f.sources.map(u => <a key={u} href={u} target="_blank" rel="noopener noreferrer">{new URL(u).hostname.replace("www.", "")} ↗</a>)}</li>)}</ul>
+      </>}
+      <h3 className="panel-title">How it was checked</h3>
+      <p className="fine">Every number on this page is read from the saved research output, and every sentence that depends on the data is re-checked by an automated test whenever the data changes. The lab’s browser engine matches the research code to nine decimal places. A look-ahead audit confirms no decision uses information from after its date.</p>
+      <div className="chip-row">
+        {expert && <a className="button small" href="/technical/appendix">Appendix: research dashboard</a>}
+        <a className="button small" href="/research-brief" target="_blank" rel="noopener noreferrer">Printable research brief ↗</a>
+        <a className="button small" href={data.copy.person.repository} target="_blank" rel="noopener noreferrer">Source code ↗</a>
       </div>
+    </div>
+  );
+  return (
+    <Chapter id="sources" n="14" title="Sources and method">
+      {expert ? <div className="cols-2"><div className="panel"><h3 className="panel-title">Glossary</h3><GlossaryList items={data.copy.glossary} /></div>{method}</div> : method}
     </Chapter>
   );
 }
