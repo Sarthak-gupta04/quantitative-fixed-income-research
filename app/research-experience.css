@@ -178,7 +178,7 @@ input[type=range] { width:100%; accent-color:var(--blue); cursor:pointer; height
 .brief-card .secondary-link { display:block; }
 .brief-card .research-caption { font-size:11px; }
 .provenance-links { display:flex; flex-wrap:wrap; gap:20px 30px; margin:24px 0; font-size:12px; }
-.provenance-links a { color:var(--blue); }
+.provenance-links a { color:var(--blue); display:inline-block; padding:4px 0; } /* 24 px touch targets */
 .source-hashes p { max-width:100%; }
 .source-hashes code { display:block; font-size:11px; overflow-wrap:anywhere; margin-top:10px; }
 .glossary-search input { border:1px solid light-dark(#d2cabf,#37332d); padding:12px 14px; background:var(--paper); color:var(--ink); font-size:12px; width:240px; max-width:100%; }

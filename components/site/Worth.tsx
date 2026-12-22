@@ -1,12 +1,12 @@
 "use client";
 
 import { useMemo, useState, type CSSProperties } from "react";
-import { CartesianGrid, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import type { SiteData, AltSeries } from "@/lib/site-data";
-import { Chapter, COLOR, DataTable, LegendKey, longDate, monthYear, NearView, num, pct, spct, TipBody, Txt, usd, usdK, useInView, useMode, useMotion, useSize, yearTicks } from "./ui";
+import { Chapter, COLOR, DataTable, Figure, LegendKey, longDate, monthYear, num, pct, spct, TipBody, Txt, usd, usdK, useInView, useMode, useMotion, useSize, yearTicks } from "./ui";
 
-const AXIS = { fontSize: 12, fill: "var(--text-secondary)" };
-const POINT_TO_ALT: Record<string, string | null> = { shy: "shy", "shy-cost": "shy", static: "static_mix", filter: "inverse_vol", "agg-risk": "agg_vol_matched", uncertain: null };
+const POINT_TO_ALT: Record<string, string | null> = { shy: "shy", static: "static_mix", filter: "inverse_vol", duration: null, carry: null, uncertain: null };
+/** The story keeps the findings a general reader needs; the technical report shows them all. */
+const STORY_POINTS = new Set(["shy", "filter", "duration", "carry", "uncertain"]);
 const altColor = (key: string) => (key === "strategy" ? COLOR.strategy : key === "agg" ? COLOR.agg : "var(--compare)");
 
 type Box = { x0: number; x1: number; y0: number; y1: number };
@@ -126,6 +126,7 @@ function GapPlot({ data, selected, onSelect }: { data: SiteData; selected: strin
 
 export function Worth({ data }: { data: SiteData }) {
   const { alternatives: copy } = data.copy.chapters;
+  const expert = useMode() === "expert";
   const [selected, setSelected] = useState("shy");
   const series = data.alternatives.series;
   const rule = series.find(s => s.key === "strategy")!;
@@ -136,10 +137,14 @@ export function Worth({ data }: { data: SiteData }) {
   return (
     <Chapter id="worth" n="05" title={copy.title}>
       <Txt c={copy.intro} className="lede" />
-      <div className="split wide-left">
+      {expert ? (
+        <div className="split wide-left">
+          <div className="panel"><h3 className="panel-title">Growth against worst fall</h3><RiskMap series={series} selected={selected} onSelect={k => k !== "strategy" && setSelected(k)} /></div>
+          <div className="panel"><h3 className="panel-title">Was the difference luck?</h3><GapPlot data={data} selected={selected} onSelect={setSelected} /></div>
+        </div>
+      ) : (
         <div className="panel"><h3 className="panel-title">Growth against worst fall</h3><RiskMap series={series} selected={selected} onSelect={k => k !== "strategy" && setSelected(k)} /></div>
-        <div className="panel"><h3 className="panel-title">Was the difference luck?</h3><GapPlot data={data} selected={selected} onSelect={setSelected} /></div>
-      </div>
+      )}
       <div className="panel">
         <div className="panel-row">
           <h3 className="panel-title">The rule against: {alt.label}{alt.hindsight && <span className="badge">hindsight</span>}</h3>
@@ -150,27 +155,24 @@ export function Worth({ data }: { data: SiteData }) {
         <p className="fine">{alt.plain}</p>
         <LegendKey items={[{ label: `The rule · ${usd(rule.final)}`, color: COLOR.strategy }, { label: `${alt.label} · ${usd(alt.final)}`, color: altColor(alt.key) }]} />
         <div className="chart" style={{ height: 300 }}>
-          <NearView>
-          <ResponsiveContainer>
-            <LineChart data={rows} margin={{ top: 8, right: 24, left: 4, bottom: 0 }}>
-              <CartesianGrid stroke="var(--grid)" vertical={false} />
-              <XAxis dataKey="date" tick={AXIS} tickLine={false} axisLine={false} ticks={ticks} interval={0} tickFormatter={d => String(d).slice(0, 4)} />
-              <YAxis tick={AXIS} tickLine={false} axisLine={false} width={56} domain={["auto", "auto"]} tickFormatter={usdK} />
-              <ReferenceLine y={10000} stroke="var(--text-tertiary)" strokeDasharray="2 4" />
-              <Tooltip isAnimationActive={false} content={({ active, payload, label }) => {
-                if (!active || !payload?.length) return null;
-                const row = rows.find(r => r.date === label)!;
-                return <TipBody title={monthYear(String(label))} rows={[{ name: "The rule", value: usd(row.rule), color: COLOR.strategy }, { name: alt.label, value: usd(row.alt), color: altColor(alt.key) }]} />;
-              }} />
-              <Line key={alt.key} dataKey="alt" stroke={altColor(alt.key)} strokeWidth={2} dot={false} isAnimationActive={motion} animationDuration={1300} animationEasing="ease-out" />
-              <Line dataKey="rule" stroke={COLOR.strategy} strokeWidth={2.75} dot={false} isAnimationActive={false} />
-            </LineChart>
-          </ResponsiveContainer>
-          </NearView>
+          <Figure spec={{
+            data: rows, margin: { top: 8, right: 24, left: 4, bottom: 0 },
+            rules: [{ id: "base", y: 10000, stroke: "var(--text-tertiary)", dash: "2 4" }],
+            x: { key: "date", ticks, format: d => String(d).slice(0, 4) },
+            y: { domain: ["auto", "auto"], format: usdK, width: 56 },
+            tip: label => {
+              const row = rows.find(r => r.date === label)!;
+              return <TipBody title={monthYear(String(label))} rows={[{ name: "The rule", value: usd(row.rule), color: COLOR.strategy }, { name: alt.label, value: usd(row.alt), color: altColor(alt.key) }]} />;
+            },
+            lines: [
+              { key: "alt", id: alt.key, color: altColor(alt.key), width: 2, animate: motion ? { duration: 1300, easing: "ease-out" } : undefined },
+              { key: "rule", color: COLOR.strategy, width: 2.75 },
+            ],
+          }} />
         </div>
       </div>
       <ol className="findings">
-        {copy.points.map(p => {
+        {copy.points.filter(p => expert || STORY_POINTS.has(p.id)).map(p => {
           const target = POINT_TO_ALT[p.id];
           return (
             <li key={p.id} className={target && target === selected ? "active" : undefined}>
@@ -183,6 +185,50 @@ export function Worth({ data }: { data: SiteData }) {
       <DataTable caption={`Every approach, ${longDate(data.alternatives.dates[0])} to ${longDate(data.alternatives.dates[data.alternatives.dates.length - 1])}`}
         head={["Approach", "$10,000 became", "Per year", "Ups and downs", "Worst fall", "2022", "Uses hindsight"]}
         rows={series.map(s => [s.label, usd(s.final), pct(s.cagr, 2), pct(s.vol, 2), pct(s.mdd, 1), spct(s.r2022, 1), s.hindsight ? "Yes" : "No"])} />
+      {expert && <CarryTable data={data} />}
     </Chapter>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Carry and duration: two fixed-income tests of the rule (technical report)
+// ---------------------------------------------------------------------------
+function CarryTable({ data }: { data: SiteData }) {
+  const ci = (v: { diff: number; ci: number[] } | null) =>
+    v ? <>{spct(v.diff, 2)}<span className="ci">{spct(v.ci[0], 2)} to {spct(v.ci[1], 2)}</span></> : "—";
+  return (
+    <div className="panel">
+      <h3 className="panel-title">Carry and duration: two bond-market tests</h3>
+      <p className="fine">
+        Carry = yield at the fund’s maturity − 3-month T-bill + duration × local curve slope (roll-down), from FRED constant-maturity yields known at each month-end.
+        “Carry filter” allows IEF/TLT only while their carry is positive; “Trend and carry” requires both. “Same average duration” is a SHY/IEF mix reset monthly to the rule’s
+        average duration ({num(data.carry.real.durationTarget)}y since {data.carry.real.start.slice(0, 4)}, {num(data.carry.before.durationTarget)}y before), with hindsight.
+        Brackets: 95 percent stationary block-bootstrap interval for the CAGR difference. Both variants were run after publication and are not adopted.
+      </p>
+      {(["real", "before"] as const).map(k => {
+        const P = data.carry[k];
+        return (
+          <div className="data-table" key={k}>
+            <div className="table-scroll flat" tabIndex={0} role="region" aria-label={`${P.label}: carry and duration tests`}>
+            <table>
+              <caption>{P.label}, {longDate(P.start)} to {longDate(P.end)}</caption>
+              <thead><tr><th scope="col">Version</th><th scope="col">Per year</th><th scope="col">Volatility</th><th scope="col">Worst fall</th><th scope="col">Sharpe over T-bills</th><th scope="col">Avg duration</th>{k === "real" && <th scope="col">2022</th>}<th scope="col">Minus the rule</th><th scope="col">Minus short bonds</th></tr></thead>
+              <tbody>
+                {P.rows.map(r => (
+                  <tr key={r.key} className={r.key === "strategy" ? "base" : undefined}>
+                    <th scope="row">{r.label}{r.hindsight && <span className="badge">hindsight</span>}</th>
+                    <td>{pct(r.cagr, 2)}</td><td>{pct(r.vol, 2)}</td><td>{pct(r.mdd, 1)}</td><td>{num(r.sharpe)}</td>
+                    <td>{r.duration == null ? "—" : `${num(r.duration)}y`}</td>
+                    {k === "real" && <td>{r.r2022 == null ? "—" : spct(r.r2022, 1)}</td>}
+                    <td>{ci(r.vsRule)}</td><td>{ci(r.vsShy)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            </div>
+          </div>
+        );
+      })}
+    </div>
   );
 }

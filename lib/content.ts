@@ -15,6 +15,8 @@ export interface ContentSources {
   timing: Record<string, unknown>;
   longHistory: LongHistorySource;
   settingsMap: SettingsMapSource;
+  carry: Record<string, unknown>;
+  trackRecord: Record<string, unknown>;
   rebalanceCount: number;
   startDollars: number;
 }
@@ -71,6 +73,8 @@ export function buildContext(src: ContentSources): ContentContext {
     hist_stress: Object.fromEntries(src.longHistory.stress.map(e => [e.id, e])),
     smap: src.settingsMap,
     smap_facts: settingsFacts(src.settingsMap),
+    carry: src.carry,
+    live: src.trackRecord,
     alt_extra_vs_shy: src.alternatives.series.strategy.final_value_of_10000 - src.alternatives.series.shy.final_value_of_10000,
     beat_agg_years: full.filter(y => y.strategy > y.agg).length,
     years_count: full.length,

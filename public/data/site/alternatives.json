@@ -1,6 +1,6 @@
 {
  "meta": {
-  "generated_at_utc": "2026-12-08T05:43:30.984843+00:00",
+  "generated_at_utc": "2026-12-22T06:08:35.981630+00:00",
   "nav_base_date": "2003-12-31",
   "first_return_date": "2004-01-02",
   "end_date": "2026-12-04",
@@ -13,6 +13,11 @@
    "seed": 20261204
   },
   "note": "All monthly alternatives use the strategy's rebalance dates, one-day execution lag and 2 bp per unit traded (including entry). Items marked hindsight use information from the whole sample.",
+  "drifting_weights": {
+   "final_value_of_10000": 16700.18211920953,
+   "cagr": 0.02265827809901122,
+   "max_drawdown": -0.07081548706346774
+  },
   "static_mix_weights": {
    "SHY": 0.8575575497199968,
    "IEF": 0.09708703303472876,

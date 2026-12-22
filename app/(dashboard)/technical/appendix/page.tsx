@@ -25,7 +25,9 @@ async function loadData(): Promise<DashboardData> {
     read("signal_diagnostics.json"), read("failure_modes.json"),
     read("signals.json"), read("rebalance_log.json"), read("monthly_returns.json"), read("reproducibility.json"),
   ]);
-  return { summary, nav, rollingMetrics, weights, meta, sensitivity, regimeAnalysis, researcherView, references, yieldCurve, holdout, rateShock, signalDiagnostics, failureModes, signals, rebalances, monthlyReturns, reproducibility } as DashboardData;
+  const metrics = await read<{ series: Record<string, { sharpe_tbill: number }> }>("site/metrics.json");
+  const tbillSharpe = { strategy: metrics.series.strategy.sharpe_tbill, agg: metrics.series.agg.sharpe_tbill };
+  return { summary, nav, rollingMetrics, weights, meta, sensitivity, regimeAnalysis, researcherView, references, yieldCurve, holdout, rateShock, signalDiagnostics, failureModes, signals, rebalances, monthlyReturns, reproducibility, tbillSharpe } as DashboardData;
 }
 
 export default async function Page() {

@@ -127,6 +127,34 @@ def build_daily(run: BacktestRun, returns: pd.DataFrame, tc_rate: float) -> tupl
     return daily.assign(cash=universe["cash"]), details
 
 
+def drifting_weights_check(run: BacktestRun, returns: pd.DataFrame, tc_rate: float) -> dict:
+    """The rule with weights left to drift between rebalances, instead of held at target.
+
+    The engine holds each month's target weights constant every day (a daily
+    re-mix that is not charged). A real account would let them drift with
+    prices and trade back to target only at the next rebalance, paying cost on
+    that larger trade. This reruns the rule that way, as a check of the
+    simplification.
+    """
+    audit = run.rebalance_audit.set_index("effective_date")
+    dates = returns.loc[run.first_investable_date:].index
+    held = pd.Series(0.0, index=TICKERS)
+    nav, path = 1.0, []
+    for date in dates:
+        if date in audit.index:
+            target = audit.loc[date, [f"weight_{t}" for t in TICKERS]].to_numpy(dtype=float)
+            nav *= 1 - tc_rate * float(np.abs(target - held.to_numpy()).sum())
+            held = pd.Series(target, index=TICKERS)
+        r = returns.loc[date, TICKERS]
+        growth = float((held * (1 + r)).sum())
+        nav *= growth
+        held = held * (1 + r) / growth
+        path.append(nav)
+    navs = pd.Series([1.0, *path], index=[run.nav_base_date, *dates])
+    return {"final_value_of_10000": float(navs.iloc[-1] * START_DOLLARS), "cagr": annualized_return(navs),
+            "max_drawdown": max_drawdown(navs)}
+
+
 def nav_frame(daily: pd.DataFrame, base: pd.Timestamp) -> pd.DataFrame:
     navs = (1 + daily).cumprod()
     base_row = pd.DataFrame([[1.0] * daily.shape[1]], index=[base], columns=daily.columns)
@@ -247,6 +275,7 @@ def build_alternatives() -> dict:
                           "mean_block_length_days": BOOTSTRAP_MEAN_BLOCK, "seed": BOOTSTRAP_SEED},
             "note": "All monthly alternatives use the strategy's rebalance dates, one-day execution lag and "
                     "2 bp per unit traded (including entry). Items marked hindsight use information from the whole sample.",
+            "drifting_weights": drifting_weights_check(run, returns, tc_rate),
             **details,
         },
         "order": list(ALTERNATIVES),

@@ -17,8 +17,11 @@ tried" count used for the multiple-testing penalty elsewhere refers to the six
 versions examined before publication and is not changed by this map.
 
 Two panels, each on one common window so every cell covers the same days:
-    real   2004-2026, the real funds (common start after the longest warm-up)
-    before 1962-2003, the Treasury stand-ins from analytics/bond_proxies.py
+    real   2004-2026, the real funds. Look-backs warm up on the funds' 2002-2003
+           prices and every cell starts investing on the published rule's first
+           day (2 Jan 2004), so the 60/20 cell equals the headline figures.
+    before 1962-2003, the Treasury stand-ins from analytics/bond_proxies.py,
+           from the first day every cell has a full look-back (early 1963).
 
 Each cell reports CAGR, worst fall, Sharpe ratio over T-bills, and the CAGR
 difference against holding short bonds (SHY or its stand-in) over the same
@@ -54,8 +57,8 @@ def _load(panel: str) -> tuple[pd.DataFrame, pd.DataFrame]:
     if panel not in _DATA:
         logging.disable(logging.INFO)
         if panel == "real":
-            from analytics.signals import load_processed
-            _DATA[panel] = load_processed()
+            from analytics.warmup import load_extended
+            _DATA[panel] = load_extended()
         else:
             from analytics.bond_proxies import build_proxies
             index, returns, _ = build_proxies()
@@ -68,7 +71,9 @@ def _load(panel: str) -> tuple[pd.DataFrame, pd.DataFrame]:
 def _run(task: tuple[str, int, int]) -> tuple[str, int, int, dict]:
     panel, momentum, volatility = task
     prices, returns = _load(panel)
-    run = run_backtest(prices, returns, StrategyParameters(momentum_window=momentum, volatility_window=volatility))
+    from analytics.warmup import MAIN_START
+    run = run_backtest(prices, returns, StrategyParameters(momentum_window=momentum, volatility_window=volatility),
+                       investable_from=MAIN_START if panel == "real" else None)
     return panel, momentum, volatility, {
         "first_investable_date": run.first_investable_date,
         "net": run.net_daily_returns,
@@ -87,14 +92,19 @@ def _cell(net: pd.Series, shy: pd.Series, cash: pd.Series, start: pd.Timestamp, 
     }
 
 
-def build_settings_map(workers: int = 4) -> dict:
-    tasks = [(p, m, v) for p in ("real", "before") for m in MOMENTUM for v in VOLATILITY]
+def run_grid(panels: tuple[str, ...] = ("real", "before"), workers: int = 4) -> list[tuple[str, int, int, dict]]:
+    """Every look-back × volatility cell of the given panels: (panel, momentum, volatility, outputs)."""
+    tasks = [(p, m, v) for p in panels for m in MOMENTUM for v in VOLATILITY]
     with ProcessPoolExecutor(max_workers=workers) as pool:
-        results = list(pool.map(_run, tasks))
+        return list(pool.map(_run, tasks))
+
+
+def build_settings_map(workers: int = 4) -> dict:
+    results = run_grid(workers=workers)
 
     panels = {}
     for panel in ("real", "before"):
-        prices, returns = _load(panel)
+        _, returns = _load(panel)
         rows = [r for r in results if r[0] == panel]
         start = max(r[3]["first_investable_date"] for r in rows)
         dates = returns.index
@@ -133,7 +143,9 @@ def build_settings_map(workers: int = 4) -> dict:
                          "volatility": DEFAULT_STRATEGY_PARAMETERS.volatility_window},
             "transaction_cost_bps": DEFAULT_STRATEGY_PARAMETERS.transaction_cost_rate * 10_000,
             "note": "Descriptive map made after publication; not used to choose settings. Each panel uses one common "
-                    "window starting after the longest warm-up, so the 60/20 cell differs slightly from the headline figures.",
+                    "window. Real funds: every cell starts investing on 2 Jan 2004 after warming up on 2002-2003 prices, "
+                    "so the 60/20 cell equals the headline figures. Rebuilt 1962-2003: from the first day every cell has a "
+                    "full look-back.",
         },
         "panels": panels,
     }

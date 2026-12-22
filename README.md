@@ -1,372 +1,112 @@
-# Quantitative Fixed-Income Strategy & Risk Dashboard
+# Bond rule, tested
 
-An educational quantitative investment research project demonstrating a rules-based, momentum-driven fixed-income ETF strategy with full backtesting, risk analysis, and an interactive dashboard.
+**Live site: [quantitative-fixed-income-research.vercel.app](https://quantitative-fixed-income-research.vercel.app)**
+ · [Technical report](https://quantitative-fixed-income-research.vercel.app/technical)
+ · [Appendix: research dashboard](https://quantitative-fixed-income-research.vercel.app/technical/appendix)
 
-> **Disclaimer:** This is an educational project based on public historical data. All results are historical backtest statistics. This is not investment advice. Not affiliated with any investment firm. Historical results do not guarantee future performance.
+[![The story page](docs/images/story.jpg)](https://quantitative-fixed-income-research.vercel.app)
 
----
+An independent research project on one simple rule for U.S. Treasury funds. The rule is tested
+against simpler alternatives, against luck and on 1962–2003 history it never saw. It also has a live
+record that grows by one month at a time. The site has two levels:
 
-## Project Overview
+- **[The story](https://quantitative-fixed-income-research.vercel.app)** (`/`): plain English, about 1,800 words, with interactive charts, a game and a lab that reruns the backtest in your browser.
+- **[The technical report](https://quantitative-fixed-income-research.vercel.app/technical)** (`/technical`): exact figures, formulas, bootstrap intervals, Deflated Sharpe, CSCV overfitting, timing luck, the settings map, carry and duration tests, and every table.
 
-This project implements and backtests a quantitative fixed-income strategy across three U.S. Treasury ETFs (SHY, IEF, TLT), benchmarked against the AGG U.S. aggregate bond ETF. The project demonstrates:
+Built by Sarthak Gupta. This is not investment advice.
 
-- Rules-based signal generation (60-day momentum)
-- Volatility-aware position sizing (inverse realized volatility)
-- Monthly portfolio rebalancing with event-level look-ahead timing checks
-- Transaction costs based on traded notional (gross vs. net returns)
-- Standard risk metrics (Sharpe, MDD, VaR, CVaR, Tracking Error, IR)
-- Interactive visualization built on real calculated outputs (no fabricated numbers)
+## The rule
 
----
+Once a month, at the last close:
 
-## Research Question
+1. Measure each fund's 60-trading-day total return (SHY 1–3y, IEF 7–10y, TLT 20y+ Treasuries).
+2. IEF and TLT are eligible only if that return is positive. SHY is always eligible.
+3. Weight the eligible funds by 1 / (20-day realised volatility).
+4. Trade on the next day's return. Each trade costs 2 bp × traded notional.
 
-*Does a simple momentum-based strategy across U.S. Treasury ETFs, sized by inverse realized volatility, deliver a materially different risk/return profile compared to a passive aggregate bond benchmark?*
+## What it found
 
-Answer (honest): The strategy underperforms the AGG benchmark in absolute return (~2.27% CAGR vs. ~2.96% CAGR) but achieves meaningfully lower volatility (2.54% vs. 5.17%) and maximum drawdown (7.08% vs. 18.43%), resulting in a higher Sharpe ratio (0.90 vs. 0.59). The information ratio is negative, indicating active returns are not sufficient to justify the tracking error.
+Data through 4 Dec 2026. The site updates itself monthly, so its figures are the current ones.
 
----
+| 2 Jan 2004 → 4 Dec 2026 | $10,000 became | Per year | Worst fall | 2022 | Sharpe over T-bills |
+|---|---:|---:|---:|---:|---:|
+| **The rule** | **$16,720** | **2.27%** | **−7.1%** | **−4.8%** | **0.19** |
+| Short bonds only (SHY) | $15,346 | 1.89% | −5.7% | −3.9% | 0.06 |
+| Bond market (AGG) | $19,505 | 2.96% | −18.4% | −13.0% | 0.24 |
+| Cash (3-month T-bills) | $15,059 | 1.80% | 0.0% | +2.0% | — |
 
-## Investment Universe
+- **The rule avoided the big bond crashes but did not reliably beat short bonds.** Against SHY its CAGR difference is +0.38% a year, with a 95% block-bootstrap interval of −0.12% to +0.94%. Every comparison with the simpler alternatives has an interval that includes zero.
+- **Luck or skill.** One Sharpe is used throughout: daily excess return over T-bills on the window above. PSR is 0.82. The Deflated Sharpe over all 35 settings run is 0.63, and the CSCV probability of backtest overfitting is 0.43. All are below the 0.95 convention.
+- **Timing and settings luck.** Trading on each of the last 19 days of the month, the published day ranks 10th of 19. Of the 35 look-back settings, 86% beat SHY since 2004. The best setting before 2004 ranks 33rd of 35 after it.
+- **Out of sample, 1962–2003.** The three funds were rebuilt daily from FRED constant-maturity yields, and the rule was run unchanged. Its worst fall was −8.4%, against −18.7% for the medium-bond stand-in and −26.1% for the long one. Simply holding short bonds did about as well: 7.46% a year against 7.58%.
+- **Fixed-income checks.** A mix with the rule's average duration and no timing grew less and fell further in both periods. Adding a carry filter (yield over cash plus roll-down) helped a little in both periods. Since 2004 the gain is +0.10% a year, with an interval of −0.06% to +0.29%. It was tested after publication, so it is **not adopted**.
+- **Live record.** The settings went public on 27 Sep 2026. Since then, the rule is +1.02% over two complete months, SHY +1.02% and AGG +2.48%. That is far too early to judge.
 
-| Ticker | Name | Role |
-|--------|------|------|
-| SHY | iShares 1–3 Year Treasury Bond ETF | Short duration / Defensive asset |
-| IEF | iShares 7–10 Year Treasury Bond ETF | Intermediate duration |
-| TLT | iShares 20+ Year Treasury Bond ETF | Long duration |
-| AGG | iShares Core U.S. Aggregate Bond ETF | Passive benchmark |
+[![The technical report](docs/images/technical.jpg)](https://quantitative-fixed-income-research.vercel.app/technical#worth)
 
----
+## How the numbers stay honest
 
-## Data Sources
+- **One source of truth.** Every figure on the site is read from JSON that the Python pipeline writes. Site text uses placeholders such as `{{s.strategy.cagr|pct2}}`, never typed numbers, and a test rejects any hand-typed `%` or `$` figure.
+- **Checked claims.** Each sentence that depends on the data has a claim that is evaluated against the data in `tests/test_site_content.py`. If a monthly update changes the data so that a sentence stops being true, the build fails.
+- **One engine, two languages.** The browser lab runs a TypeScript port of the backtest. A parity test requires it to match Python to 1e-9 for every daily NAV, rebalance and metric.
+- **No look-ahead.** Every rebalance is audited, so no decision uses data from after its signal date.
+- **Append-only live record.** `analytics/track_record.py` adds a month only once the month is complete. It refuses to run if an earlier month would change by more than 5 bp.
 
-- **Source:** Yahoo Finance via `yfinance` (Python)
-- **Price field:** Adjusted Close (`Adj Close`) — total-return proxy (dividends reinvested, splits adjusted)
-- **Raw price history:** 2003-10-01 → 2026-12-04 (pinned; read from the committed snapshot in `data/external/yahoo/`, or re-downloaded with `--live`)
-- **Frequency:** Daily
+## Run it
 
-### Evaluation Window and Warm-up
+Requirements: Python 3.11+ and Node 20+.
 
-The raw price history is retained in full. Momentum and volatility indicators
-warm up on that history, but no zero-return strategy period is compared with an
-invested benchmark. Comparative performance begins on the first effective
-trading date for which the prior signal date has complete momentum, realized
-volatility, target weights, and benchmark data.
+```bash
+pip install -r requirements.txt
+npm ci
 
-For the bundled data snapshot:
-
-- Raw price start: 2003-10-01
-- Raw return start: 2003-10-02
-- Indicator warm-up: 63 trading days
-- First investable comparative return: 2004-01-02
-- NAV base date: 2003-12-31, with `NAV_0 = 1.0`
-
----
-
-## Strategy Methodology
-
-### Momentum Signal (60-day)
-```
-Mom(i, t) = P(i, t) / P(i, t - 60) - 1
-Eligible(i, t) = 1 if Mom(i, t) > 0, else 0
-SHY is always eligible (defensive asset)
+python run_pipeline.py          # prices → signals → backtest → metrics → JSON in public/data
+python -m pytest -q             # 150+ tests, including content claims and TS/Python parity
+npm run lint && npm run build   # static site
+npm run dev                     # http://localhost:3000
 ```
 
-### Realized Volatility (20-day)
-```
-RVol(i, t) = std(r(i, t-19..t)) × sqrt(252)
-```
+### Monthly update
 
-### Inverse-Volatility Weights
-```
-InvVol(i, t) = 1 / RVol(i, t)
-w(i, t) = InvVol(i, t) / sum(InvVol(j, t))  for j in eligible set
+```bash
+python -m analytics.monthly_update   # fetch → pin the last complete month → rerun every study
 ```
 
-Missing, zero, or effectively-zero annualized realized volatility (≤ 1e-6) is
-excluded from inverse-volatility sizing rather than clipped to a tiny value.
-If no eligible asset has estimable volatility, the strategy uses a transparent
-100% SHY defensive fallback; this is not an inverse-volatility allocation.
+The script fetches fresh prices and yields, from Yahoo Finance, FRED, the U.S. Treasury and iShares.
+It sets the data end to the last complete month and reruns the pipeline and every study (robustness,
+alternatives, timing, 1962 history, settings map, carry, live record). The
+`Monthly update` GitHub Actions workflow runs it on the 3rd of each month. It commits the new data
+only if all tests and the production build pass, and the Vercel deployment follows that commit.
 
-### Defensive Rule
-If neither IEF nor TLT is eligible → 100% SHY
+## Repository
 
-### Rebalancing
-Monthly (last trading day of each month)
-
-### Look-Ahead Bias Prevention
-Signals computed with information available through the close of rebalance date
-`t` become effective on the next available trading date. The return on that
-effective date is the first return earned by the new weights. A programmatic
-audit checks every valid event's signal date, effective date, target weights,
-and holding period; synthetic tests verify future data cannot alter an earlier
-signal.
-
-### Transaction Costs
-The economic cost assumption is 2 basis points (0.0002) per unit of traded
-notional. Trading notional is `Σ|w_new - w_old|`, including both sides of a
-switch. Conventional one-way turnover is reported separately as half of traded
-notional. Both gross and net results are reported.
-
-### NAV and Metric Convention
-
-Each strategy and benchmark NAV begins at `NAV_0 = 1.0` on the trading date
-immediately before the first investable return. Each subsequent row applies one
-daily return: `NAV_t = NAV_(t-1) × (1 + r_t)`. Cumulative return is
-`NAV_final / NAV_0 - 1`; CAGR uses the number of realized daily returns. The
-Sharpe ratio is the annualized mean daily excess return divided by the standard
-deviation of daily excess returns, using a 0% risk-free-rate assumption. It is
-not CAGR divided by volatility.
-
----
-
-## Backtest Results (2004-01-02 → 2026-12-04)
-
-| Metric | Strategy (Net) | Benchmark (AGG) |
-|--------|----------------|-----------------|
-| Cumulative Return | ~67.2% | ~95.1% |
-| Ann. Return (CAGR) | ~2.27% | ~2.96% |
-| Ann. Volatility | ~2.54% | ~5.17% |
-| Sharpe Ratio (Rf=0) | ~0.90 | ~0.59 |
-| Max Drawdown | ~-7.1% | ~-18.4% |
-| Calmar Ratio | ~0.32 | ~0.16 |
-| Win Rate | ~51.4% | ~52.5% |
-| Historical VaR 95% (daily) | ~-0.23% | ~-0.45% |
-
-VaR is the historical 5th percentile of daily returns; CVaR is the mean of
-returns at or below that threshold. Results are computed from the included data
-snapshot and will update when the pipeline is re-run.
-
----
+```
+analytics/        Python research code: data, backtest, metrics and each study
+  backtest.py       the engine (signals, weights, lag, costs, look-ahead audit)
+  alternatives.py   simpler alternatives with block-bootstrap differences
+  robustness.py     PSR, Deflated Sharpe, CSCV probability of backtest overfitting
+  timing_luck.py    every rebalance day of the month
+  settings_map.py   35 look-back settings, real funds and rebuilt history
+  long_history.py   1962–2003 funds rebuilt from FRED yields
+  carry.py          carry signal and duration-matched benchmark
+  track_record.py   append-only live record since publication
+  monthly_update.py the scheduled refresh
+app/              Next.js routes: / (story), /technical, /technical/appendix
+components/site/  story and report chapters
+content/site.ts   all site text, plain and technical, with data placeholders and claims
+lib/              data loading, text rendering, the browser backtest engine
+public/data/      generated JSON read by the site
+tests/            pytest suite
+docs/             design and method notes by phase
+```
 
 ## Limitations
 
-1. Historical backtest ≠ live performance
-2. ETF proxy limitations (management fees, tracking error)
-3. Parameter sensitivity (momentum window, vol window not optimized)
-4. Sharpe ratio uses Rf = 0% (documented assumption)
-5. Transaction cost estimate (2 bps per traded-notional unit) is approximate
-6. Period includes a long Treasury bull market (2003–2021) and 2022 rate shock
-7. Baseline figures are nominal; inflation-adjusted figures are in `public/data/site/metrics.json`
-8. Against short bonds only (SHY) and other simple alternatives, no difference is statistically conclusive (`public/data/site/alternatives.json`)
-8. Data source quality (Yahoo Finance may contain errors)
+- These are backtests on public data. The 2004 start is set by when the funds began trading. Before 2004 the funds are rebuilt from yields, and that rebuild ignores bid–ask costs, which were larger then.
+- Weights are held at target between rebalances. Letting them drift and trading back each month ends at $16,700 instead of $16,720.
+- The appendix (`/technical/appendix`) is the full research workbench. It sends every daily series and is slow on phones; the story and the technical report are built for phones.
+- The rule was designed after 2004–2026 had happened. The only truly out-of-sample evidence is the 1962–2003 rebuild and the live record.
 
----
+## Licence
 
-## Supplemental fixed-income research (separate from the baseline)
-
-The editorial site also reads five independently generated analytical layers.
-None changes the SHY/IEF/TLT signal, portfolio weights, cost rule, benchmark,
-or validated baseline result.
-
-- **Treasury curve:** The official U.S. Treasury daily par-yield feed supplies
-  2-, 5-, and 10-year constant-maturity yields (the Treasury counterparts to
-  FRED DGS2/DGS5/DGS10). The saved sample runs from 2003-01-02 through
-  2026-12-03 (latest Treasury observation in the fetched feed). Yields are percentage points. Level = 10Y, 2s10s = 10Y − 2Y,
-  5s10s = 10Y − 5Y, and butterfly curvature = 2×5Y − 2Y − 10Y. Rows missing
-  any required tenor are excluded; no tenor or date is fabricated. Curve and
-  model allocation are joined on exact dates only. The relationship is
-  descriptive, not a causal or forecasting model. Yearly source URLs,
-  retrieval timestamps, row counts, date ranges, and SHA-256 hashes are
-  recorded in `public/data/yield_curve.json`; cached XML is under ignored
-  `data/raw/treasury_curve/`.
-- **Holdout:** A fixed-parameter, full-history backtest is evaluated over
-  full/development/holdout windows. Development ends 2019-12-31; holdout
-  starts on the first investable trading date in 2020. Historical data before
-  the split are retained for indicator warm-up. Period NAVs are rebased at the
-  preceding trading date. No parameters are fitted or chosen using either
-  window, so this is not presented as optimized out-of-sample testing.
-- **Rate shock:** Issuer-published effective durations as of 2026-12-03/04 are
-  SHY 1.83, IEF 6.93, and TLT 14.88 years. Fund-page source URLs are in
-  `public/data/rate_shock.json`. Each hypothetical parallel shift uses
-  approximate price return `−duration × (basis points / 10,000)`, then weights
-  the three impacts by current target or latest effective model allocation.
-  This illustrative price-only sensitivity is **not a forecast**; it omits
-  convexity, income, spreads, changing duration, transaction costs, and
-  subsequent rebalancing. Current issuer durations are not historical values.
-- **Decision trace:** Material changes are effective rebalances with at least
-  1% gross traded notional. The output includes prior/new weights, dated
-  momentum, eligibility, realized volatility, effective date, notional, cost,
-  and explanations formed only from explicit predicates. It cannot establish
-  a unique causal contribution of each input to a weight change.
-- **Pressure periods:** Peak-to-trough drawdowns, recovery dates (or an open
-  episode), worst compounded calendar months and quarters, and the five lowest
-  overlapping 63-trading-day strategy-minus-AGG windows are reported. These
-  windows can describe the same event and should not be counted as independent
-  episodes. Allocation and signal state are observed, not asserted as causes.
-
-Regenerate these outputs with `python -m analytics.research_outputs` **after**
-the existing baseline pipeline has produced `data/processed/prices_clean.csv`,
-`returns_simple.csv`, and the full-precision `summary_stats.json`. The command
-reruns the shared validated backtest and stops *before writing public outputs*
-if cumulative return, CAGR, volatility, Sharpe, maximum drawdown, or first investable date differs
-from that full-precision checkpoint. It does not overwrite baseline outputs.
-The processed market snapshot and downloaded Treasury XML are git-ignored;
-public research JSON files are checked in. A fresh market-data refresh may
-legitimately differ and must be reviewed against a new documented checkpoint,
-not silently accepted as the same baseline.
-
-Treasury source: [U.S. Treasury daily rates](https://home.treasury.gov/resource-center/data-chart-center/interest-rates).
-
----
-
-## Website
-
-- `/` — the interactive story site (`app/(site)/`, `components/site/`): plain-English
-  and expert modes, the $10,000 race, crisis chapters, alternatives, timing luck,
-  "Beat the model", animated yield curve and an in-browser strategy lab. See
-  `docs/PHASE3_INTERACTIVE_SITE.md`.
-- `/research` — the full research dashboard with every saved table and diagnostic.
-
-## Website data layer (redesign, phase 2)
-
-The redesigned site reads `public/data/site/*.json`, built on top of the
-validated baseline. Nothing in this layer changes the strategy or the files
-above. See `docs/PHASE2_DATA_LAYER.md` for what each file contains and how it
-was checked.
-
-```bash
-python -m analytics.fetch_site_data   # external sources -> data/external/ (manifest + hashes)
-python run_pipeline.py                # baseline from the committed price snapshot (pinned to 2026-12-04); --live re-downloads
-python -m analytics.research_outputs  # supplemental research outputs
-python -m analytics.site_data         # growth, metrics, crises, curve, funds, game, engine
-python -m analytics.robustness        # PSR, Deflated Sharpe, PBO
-python -m analytics.alternatives      # the rule vs simpler alternatives, with bootstrap intervals
-python -m analytics.timing_luck       # the rule on every rebalance day of the month
-python -m analytics.long_history      # the rule on Treasuries rebuilt from yields, 1962-2026; duration; break-even cost
-python -m analytics.settings_map      # every look-back x volatility window, 2004-2026 and 1962-2003
-pytest -q                             # engine parity and content tests need Node.js >= 22.6
-```
-
-- `lib/engine.ts` is a TypeScript port of the backtest for the in-browser lab;
-  `tests/test_engine_parity.py` requires it to match the Python engine to 1e-9.
-- `content/site.ts` holds all site copy (plain and expert versions). Numbers are
-  placeholders filled from the data; every qualitative claim has a checked
-  condition (`tests/test_site_content.py`).
-- `analytics/bond_proxies.py` rebuilds daily SHY/IEF/TLT-like returns from
-  Federal Reserve yields so the unchanged rule can be tested from 1962. See
-  `docs/PHASE5_LONG_HISTORY.md` for the method, the validation against the real
-  funds, and the results.
-
----
-
-## Reproducibility
-
-### Prerequisites
-```bash
-pip install yfinance pandas numpy pytest
-npm install  # (in project root)
-```
-
-### Step 1: Load raw prices
-```bash
-python analytics/download_data.py          # committed snapshot (reproducible)
-python analytics/download_data.py --live   # fresh yfinance download (adjusted closes drift slightly)
-```
-
-### Step 2: Clean data
-```bash
-python analytics/clean_data.py
-```
-
-### Step 3: Compute signals
-```bash
-python analytics/signals.py
-```
-
-### Step 4: Run backtest
-```bash
-python analytics/backtest.py
-```
-
-### Step 5: Compute metrics
-```bash
-python analytics/metrics.py
-```
-
-### Step 6: Generate JSON outputs
-```bash
-python analytics/generate_outputs.py
-```
-
-### Or run the full pipeline
-```bash
-python run_pipeline.py
-```
-
-### Step 7: Start the dashboard
-```bash
-npm run dev
-```
-
-Visit http://localhost:3000
-
-### Refresh data
-Re-run steps 1–6 (or `python run_pipeline.py`), then run
-`python -m analytics.research_outputs` after reviewing any baseline checkpoint
-difference, and refresh the browser.
-
-### Run tests
-```bash
-pytest -q
-```
-
----
-
-## Technology Stack
-
-**Python Analytics:**
-- `yfinance` 1.7.x — data acquisition
-- `pandas` 2.x — data manipulation
-- `numpy` 2.x — numerical computation
-- `pytest` — unit testing
-
-**Frontend:**
-- `Next.js` 16 (App Router, SSR)
-- `TypeScript`
-- `Tailwind CSS` v4
-- `Recharts` — charts
-
----
-
-## Project Structure
-
-```
-quantitative-fixed-income-research/
-├── analytics/
-│   ├── config.py           # All configurable parameters
-│   ├── download_data.py    # yfinance data acquisition
-│   ├── clean_data.py       # Validation and cleaning
-│   ├── signals.py          # Momentum, vol, weights
-│   ├── backtest.py         # Portfolio backtest engine
-│   ├── metrics.py          # Performance & risk metrics
-│   └── generate_outputs.py # JSON output for frontend
-├── data/
-│   ├── raw/                # Raw prices (git-ignored)
-│   └── processed/          # Cleaned/computed data (git-ignored)
-├── tests/
-│   └── test_analytics.py   # unit and timing tests
-├── app/
-│   ├── layout.tsx
-│   ├── page.tsx            # Main dashboard
-│   └── globals.css
-├── components/             # React components
-├── public/data/            # JSON outputs (served to frontend)
-├── types/data.ts           # TypeScript interfaces
-├── lib/formatters.ts       # Display utilities
-├── run_pipeline.py         # One-command pipeline runner
-├── requirements.txt
-├── package.json
-└── README.md
-```
-
----
-
-## Author
-
-**BBA (Decision Science), CHRIST University, Bengaluru**  
-Educational project for quantitative finance skill development.
-
----
-
-*Last pipeline run: see `public/data/meta.json`*
+[MIT](LICENSE). Data belongs to its providers: Yahoo Finance, FRED (Federal Reserve Bank of St. Louis), the U.S. Treasury and iShares.

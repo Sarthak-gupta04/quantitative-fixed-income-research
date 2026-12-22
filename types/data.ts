@@ -400,4 +400,6 @@ export interface DashboardData {
   rateShock: RateShockData;
   signalDiagnostics: SignalDiagnosticsData;
   failureModes: FailureModesData;
+  /** Sharpe over 3-month T-bills, the convention the story and report use (the dashboard's own Sharpe uses 0% cash). */
+  tbillSharpe: { strategy: number; agg: number };
 }

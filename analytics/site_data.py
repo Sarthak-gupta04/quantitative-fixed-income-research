@@ -237,7 +237,7 @@ def episode_windows(spy_close: pd.Series, ten_year: pd.Series) -> list[dict]:
         {"id": "covid", "title": "The 2020 COVID crash", "kind": "stock crash",
          "rule": "S&P 500 highest close of Jan–Feb 2020 to its lowest close by Apr 2020.",
          "start": covid_peak, "end": covid_trough},
-        {"id": "2022", "title": "2022: the worst year for bonds on record", "kind": "bond crash",
+        {"id": "2022", "title": "2022: the great bond sell-off", "kind": "bond crash",
          "rule": "Calendar year 2022 (last close of 2021 to last close of 2022).",
          "start": pd.Timestamp("2021-12-31"), "end": pd.Timestamp("2022-12-30")},
     ]

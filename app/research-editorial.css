@@ -89,3 +89,6 @@ html[data-mode="expert"] .reveal-ready { opacity: 1; transform: none; transition
 
 /* Every control shows where keyboard focus is (zero specificity: existing focus styles win). */
 :where(a, button, input, select, summary, [tabindex]):focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+/* Screen-reader-only labels are absolutely positioned; without a positioned scroll box they escape it and widen the page on phones. */
+.research-scroll, .walkthrough-steps { position: relative; }

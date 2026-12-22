@@ -1,0 +1,533 @@
+{
+ "meta": {
+  "generated_at_utc": "2026-12-22T06:05:28.872653+00:00",
+  "labels": {
+   "strategy": "The rule (trend filter)",
+   "carry": "Carry filter",
+   "trend_and_carry": "Trend and carry",
+   "duration_matched": "Same average duration, no timing",
+   "shy": "Short bonds only"
+  },
+  "hindsight": [
+   "duration_matched"
+  ],
+  "maturities_years": {
+   "SHY": 1.94,
+   "IEF": 8.5,
+   "TLT": 26.07
+  },
+  "carry_definition": "y(M) \u2212 3-month T-bill (bond-equivalent, from DTB3) + D(M) \u00d7 local slope; yields are FRED H.15 constant-maturity, interpolated at each fund's maturity.",
+  "bootstrap": {
+   "method": "stationary block bootstrap (Politis & Romano 1994)",
+   "resamples": 2000,
+   "mean_block_length_days": 63,
+   "seed": 20261204
+  },
+  "transaction_cost_bps": 2.0,
+  "note": "Made after the rule was published, to test it against a standard bond signal; it does not change the rule.",
+  "references": [
+   "Koijen, Moskowitz, Pedersen & Vrugt (2018), Carry, Journal of Financial Economics 127(2), 197-225.",
+   "Fama & Bliss (1987), The Information in Long-Maturity Forward Rates, American Economic Review 77(4), 680-692.",
+   "Cochrane & Piazzesi (2005), Bond Risk Premia, American Economic Review 95(1), 138-160."
+  ]
+ },
+ "periods": {
+  "real": {
+   "label": "2004 onwards, real funds",
+   "start": "2004-01-02",
+   "end": "2026-12-04",
+   "series": {
+    "strategy": {
+     "label": "The rule (trend filter)",
+     "hindsight": false,
+     "final_value_of_10000": 16720.462420052372,
+     "cagr": 0.022712504023121305,
+     "annualized_volatility": 0.025431912529472918,
+     "max_drawdown": -0.07075870593438427,
+     "sharpe_tbill": 0.1920541559813847,
+     "average_duration": 3.0951412176180777,
+     "return_2022": -0.048228815948524795,
+     "months_long_bonds_allowed": {
+      "IEF": 0.6195652173913043,
+      "TLT": 0.5797101449275363
+     }
+    },
+    "carry": {
+     "label": "Carry filter",
+     "hindsight": false,
+     "final_value_of_10000": 16973.672926030988,
+     "cagr": 0.023384299431439493,
+     "annualized_volatility": 0.028078779303609983,
+     "max_drawdown": -0.10966265662012353,
+     "sharpe_tbill": 0.19992474437281552,
+     "average_duration": 3.4886283449835656,
+     "return_2022": -0.08247607725114248,
+     "months_long_bonds_allowed": {
+      "IEF": 0.8586956521739131,
+      "TLT": 0.8586956521739131
+     }
+    },
+    "trend_and_carry": {
+     "label": "Trend and carry",
+     "hindsight": false,
+     "final_value_of_10000": 17092.995660070043,
+     "cagr": 0.023697560050394806,
+     "annualized_volatility": 0.024043448039178624,
+     "max_drawdown": -0.07075870593438371,
+     "sharpe_tbill": 0.2417033247059001,
+     "average_duration": 2.9071432249316174,
+     "return_2022": -0.048228815948524684,
+     "months_long_bonds_allowed": {
+      "IEF": 0.532608695652174,
+      "TLT": 0.5144927536231884
+     }
+    },
+    "duration_matched": {
+     "label": "Same average duration, no timing",
+     "hindsight": true,
+     "final_value_of_10000": 16412.4338114439,
+     "cagr": 0.021882028902068917,
+     "annualized_volatility": 0.024908909203844174,
+     "max_drawdown": -0.09381728897072805,
+     "sharpe_tbill": 0.1629738745521444,
+     "average_duration": 3.0951412176180777,
+     "return_2022": -0.06293544067048307
+    },
+    "shy": {
+     "label": "Short bonds only",
+     "hindsight": false,
+     "final_value_of_10000": 15345.550107027073,
+     "cagr": 0.018885653938171876,
+     "annualized_volatility": 0.015093858910011542,
+     "max_drawdown": -0.05707100889988681,
+     "sharpe_tbill": 0.061767019015320564,
+     "average_duration": 1.8920554165956762,
+     "return_2022": -0.0388003184411736
+    }
+   },
+   "versus_rule": {
+    "carry": {
+     "cagr_difference": 0.0006717954083192978,
+     "active_return_annualised": 0.0007275439750682707,
+     "tracking_error": 0.011039400727513556,
+     "information_ratio": 0.06590429979183646,
+     "probability_information_ratio_above_zero": 0.6237063001387508,
+     "bootstrap": {
+      "cagr_difference_ci95": [
+       -0.0034217742765738136,
+       0.004405414543335627
+      ],
+      "share_of_resamples_strategy_ahead": 0.638
+     },
+     "rolling_3y": {
+      "windows": 241,
+      "share_strategy_ahead": 0.6058091286307054,
+      "worst_relative": -0.044452008084430394,
+      "best_relative": 0.02235371822267007
+     }
+    },
+    "trend_and_carry": {
+     "cagr_difference": 0.0009850560272728348,
+     "active_return_annualised": 0.0009284590074785935,
+     "tracking_error": 0.005213795665901274,
+     "information_ratio": 0.17807736761737808,
+     "probability_information_ratio_above_zero": 0.8039772508670373,
+     "bootstrap": {
+      "cagr_difference_ci95": [
+       -0.0005979881720972246,
+       0.002857750395964692
+      ],
+      "share_of_resamples_strategy_ahead": 0.8855
+     },
+     "rolling_3y": {
+      "windows": 241,
+      "share_strategy_ahead": 0.6265560165975104,
+      "worst_relative": -0.004983446595867913,
+      "best_relative": 0.015107802817754035
+     }
+    },
+    "duration_matched": {
+     "cagr_difference": -0.0008304751210503891,
+     "active_return_annualised": -0.0008255699437094068,
+     "tracking_error": 0.010244535848504361,
+     "information_ratio": -0.08058636876456779,
+     "probability_information_ratio_above_zero": 0.3499048573698623,
+     "bootstrap": {
+      "cagr_difference_ci95": [
+       -0.004409645697954784,
+       0.002658391043408675
+      ],
+      "share_of_resamples_strategy_ahead": 0.3205
+     },
+     "rolling_3y": {
+      "windows": 241,
+      "share_strategy_ahead": 0.3775933609958506,
+      "worst_relative": -0.030837825548622577,
+      "best_relative": 0.02672953950309731
+     }
+    },
+    "shy": {
+     "cagr_difference": -0.003826850084954092,
+     "active_return_annualised": -0.003958547151174958,
+     "tracking_error": 0.014390869741589063,
+     "information_ratio": -0.2750735169073839,
+     "probability_information_ratio_above_zero": 0.09330478164950023,
+     "bootstrap": {
+      "cagr_difference_ci95": [
+       -0.00937790486744965,
+       0.0012409096587622558
+      ],
+      "share_of_resamples_strategy_ahead": 0.078
+     },
+     "rolling_3y": {
+      "windows": 241,
+      "share_strategy_ahead": 0.2572614107883817,
+      "worst_relative": -0.05899134201878209,
+      "best_relative": 0.027807621131701543
+     }
+    }
+   },
+   "versus_shy": {
+    "strategy": {
+     "cagr_difference": 0.003826850084954092,
+     "active_return_annualised": 0.003958547151174958,
+     "tracking_error": 0.014390869741589063,
+     "information_ratio": 0.2750735169073839,
+     "probability_information_ratio_above_zero": 0.9066952183504997,
+     "bootstrap": {
+      "cagr_difference_ci95": [
+       -0.0012409096587622625,
+       0.009377904867449634
+      ],
+      "share_of_resamples_strategy_ahead": 0.922
+     },
+     "rolling_3y": {
+      "windows": 241,
+      "share_strategy_ahead": 0.7427385892116183,
+      "worst_relative": -0.027055278205743494,
+      "best_relative": 0.06268947848507445
+     }
+    },
+    "carry": {
+     "cagr_difference": 0.00449864549327339,
+     "active_return_annualised": 0.004686091126243229,
+     "tracking_error": 0.016833252598950816,
+     "information_ratio": 0.2783829862171322,
+     "probability_information_ratio_above_zero": 0.9089232933099858,
+     "bootstrap": {
+      "cagr_difference_ci95": [
+       -0.0017618164024458983,
+       0.010986112987448574
+      ],
+      "share_of_resamples_strategy_ahead": 0.9215
+     },
+     "rolling_3y": {
+      "windows": 241,
+      "share_strategy_ahead": 0.7842323651452282,
+      "worst_relative": -0.052859987308052636,
+      "best_relative": 0.06121321848384209
+     }
+    },
+    "trend_and_carry": {
+     "cagr_difference": 0.004811906112226927,
+     "active_return_annualised": 0.004887006158653551,
+     "tracking_error": 0.013368950794140135,
+     "information_ratio": 0.3655489674474394,
+     "probability_information_ratio_above_zero": 0.960786402575514,
+     "bootstrap": {
+      "cagr_difference_ci95": [
+       0.00020565064729490828,
+       0.010220062833616638
+      ],
+      "share_of_resamples_strategy_ahead": 0.9795
+     },
+     "rolling_3y": {
+      "windows": 241,
+      "share_strategy_ahead": 0.8091286307053942,
+      "worst_relative": -0.017684658599038228,
+      "best_relative": 0.062689478485072
+     }
+    },
+    "duration_matched": {
+     "cagr_difference": 0.002996374963903703,
+     "active_return_annualised": 0.003132977207465551,
+     "tracking_error": 0.012150782714818578,
+     "information_ratio": 0.25784159596934486,
+     "probability_information_ratio_above_zero": 0.8915079749345395,
+     "bootstrap": {
+      "cagr_difference_ci95": [
+       -0.0017053734729834957,
+       0.007554117025040431
+      ],
+      "share_of_resamples_strategy_ahead": 0.8985
+     },
+     "rolling_3y": {
+      "windows": 241,
+      "share_strategy_ahead": 0.7385892116182573,
+      "worst_relative": -0.044134968523237506,
+      "best_relative": 0.05050387282176638
+     }
+    }
+   },
+   "duration_target_years": 3.0951412176180777,
+   "carry_positive_share": {
+    "IEF": 0.8586956521739131,
+    "TLT": 0.8586956521739131
+   },
+   "carry_average": {
+    "IEF": 0.017676155091133204,
+    "TLT": 0.01973968017514418
+   },
+   "signal_agreement": {
+    "IEF": 0.5869565217391305,
+    "TLT": 0.5905797101449275
+   }
+  },
+  "before": {
+   "label": "1962-2003, Treasuries rebuilt from yields",
+   "start": "1962-04-02",
+   "end": "2003-12-31",
+   "series": {
+    "strategy": {
+     "label": "The rule (trend filter)",
+     "hindsight": false,
+     "final_value_of_10000": 204802.67078380653,
+     "cagr": 0.07576330635457174,
+     "annualized_volatility": 0.03456188272042128,
+     "max_drawdown": -0.08433591589802147,
+     "sharpe_tbill": 0.4191553278325458,
+     "average_duration": 3.390693107788225,
+     "months_long_bonds_allowed": {
+      "IEF": 0.6846307385229541,
+      "TLT": 0.6327345309381237
+     }
+    },
+    "carry": {
+     "label": "Carry filter",
+     "hindsight": false,
+     "final_value_of_10000": 229457.864629179,
+     "cagr": 0.07872502448148477,
+     "annualized_volatility": 0.03614204589486861,
+     "max_drawdown": -0.09676974790665449,
+     "sharpe_tbill": 0.4786049143659089,
+     "average_duration": 3.7099628108602505,
+     "months_long_bonds_allowed": {
+      "IEF": 0.8163672654690619,
+      "TLT": 0.8143712574850299
+     }
+    },
+    "trend_and_carry": {
+     "label": "Trend and carry",
+     "hindsight": false,
+     "final_value_of_10000": 227120.53362832815,
+     "cagr": 0.07845792679103303,
+     "annualized_volatility": 0.032791117642849775,
+     "max_drawdown": -0.08433591589802081,
+     "sharpe_tbill": 0.5169040500819445,
+     "average_duration": 3.1579850698192193,
+     "months_long_bonds_allowed": {
+      "IEF": 0.5828343313373253,
+      "TLT": 0.5489021956087824
+     }
+    },
+    "duration_matched": {
+     "label": "Same average duration, no timing",
+     "hindsight": true,
+     "final_value_of_10000": 202650.08875458158,
+     "cagr": 0.07548842060906447,
+     "annualized_volatility": 0.03872708227819262,
+     "max_drawdown": -0.10735288769966433,
+     "sharpe_tbill": 0.3711215426260199,
+     "average_duration": 3.390693107788224
+    },
+    "shy": {
+     "label": "Short bonds only",
+     "hindsight": false,
+     "final_value_of_10000": 196157.20914670537,
+     "cagr": 0.07464167715452152,
+     "annualized_volatility": 0.02338196079431387,
+     "max_drawdown": -0.05872818364637722,
+     "sharpe_tbill": 0.5635660210539707,
+     "average_duration": 1.7920997432397732
+    }
+   },
+   "versus_rule": {
+    "carry": {
+     "cagr_difference": 0.0029617181269128157,
+     "active_return_annualised": 0.0028058665698607902,
+     "tracking_error": 0.011239750817201742,
+     "information_ratio": 0.249637791397171,
+     "probability_information_ratio_above_zero": 0.9463746276776739,
+     "bootstrap": {
+      "cagr_difference_ci95": [
+       -0.0006194482333545303,
+       0.006880738689397482
+      ],
+      "share_of_resamples_strategy_ahead": 0.947
+     },
+     "rolling_3y": {
+      "windows": 466,
+      "share_strategy_ahead": 0.5429184549356223,
+      "worst_relative": -0.03336264274661127,
+      "best_relative": 0.08130601318822883
+     }
+    },
+    "trend_and_carry": {
+     "cagr_difference": 0.0026946204364615145,
+     "active_return_annualised": 0.0024427903260317557,
+     "tracking_error": 0.0064346930529913205,
+     "information_ratio": 0.3796281043889369,
+     "probability_information_ratio_above_zero": 0.993521215367535,
+     "bootstrap": {
+      "cagr_difference_ci95": [
+       0.00023917428194710215,
+       0.005625481520954805
+      ],
+      "share_of_resamples_strategy_ahead": 0.9865
+     },
+     "rolling_3y": {
+      "windows": 466,
+      "share_strategy_ahead": 0.5171673819742489,
+      "worst_relative": -0.01882112347727516,
+      "best_relative": 0.08922043491370313
+     }
+    },
+    "duration_matched": {
+     "cagr_difference": -0.0002748857455072695,
+     "active_return_annualised": -0.0001034375799917848,
+     "tracking_error": 0.01291224259776959,
+     "information_ratio": -0.008010814481572101,
+     "probability_information_ratio_above_zero": 0.47946496327394134,
+     "bootstrap": {
+      "cagr_difference_ci95": [
+       -0.0037343647931072366,
+       0.003148708743982308
+      ],
+      "share_of_resamples_strategy_ahead": 0.4465
+     },
+     "rolling_3y": {
+      "windows": 466,
+      "share_strategy_ahead": 0.4248927038626609,
+      "worst_relative": -0.03422945743798789,
+      "best_relative": 0.03844294332202525
+     }
+    },
+    "shy": {
+     "cagr_difference": -0.0011216292000502115,
+     "active_return_annualised": -0.0013670982561392684,
+     "tracking_error": 0.01629288925352808,
+     "information_ratio": -0.0839076627150851,
+     "probability_information_ratio_above_zero": 0.29478758477164085,
+     "bootstrap": {
+      "cagr_difference_ci95": [
+       -0.007925813967448143,
+       0.0052290909668442935
+      ],
+      "share_of_resamples_strategy_ahead": 0.3555
+     },
+     "rolling_3y": {
+      "windows": 466,
+      "share_strategy_ahead": 0.48283261802575106,
+      "worst_relative": -0.08728266608870738,
+      "best_relative": 0.09878345197595739
+     }
+    }
+   },
+   "versus_shy": {
+    "strategy": {
+     "cagr_difference": 0.0011216292000502115,
+     "active_return_annualised": 0.0013670982561392684,
+     "tracking_error": 0.01629288925352808,
+     "information_ratio": 0.0839076627150851,
+     "probability_information_ratio_above_zero": 0.7052124152283592,
+     "bootstrap": {
+      "cagr_difference_ci95": [
+       -0.005229090966844296,
+       0.00792581396744814
+      ],
+      "share_of_resamples_strategy_ahead": 0.6445
+     },
+     "rolling_3y": {
+      "windows": 466,
+      "share_strategy_ahead": 0.5171673819742489,
+      "worst_relative": -0.08990256615014902,
+      "best_relative": 0.09562946034417097
+     }
+    },
+    "carry": {
+     "cagr_difference": 0.004083347326963027,
+     "active_return_annualised": 0.004172964826000058,
+     "tracking_error": 0.01769313031615734,
+     "information_ratio": 0.23585226307802146,
+     "probability_information_ratio_above_zero": 0.935361794449569,
+     "bootstrap": {
+      "cagr_difference_ci95": [
+       -0.0024787223097825608,
+       0.0108260314412027
+      ],
+      "share_of_resamples_strategy_ahead": 0.8935
+     },
+     "rolling_3y": {
+      "windows": 466,
+      "share_strategy_ahead": 0.5793991416309013,
+      "worst_relative": -0.043642898822300547,
+      "best_relative": 0.09587143150460897
+     }
+    },
+    "trend_and_carry": {
+     "cagr_difference": 0.003816249636511726,
+     "active_return_annualised": 0.0038098885821710245,
+     "tracking_error": 0.01489247149054414,
+     "information_ratio": 0.2558264814936919,
+     "probability_information_ratio_above_zero": 0.950012283272776,
+     "bootstrap": {
+      "cagr_difference_ci95": [
+       -0.0018432232557298977,
+       0.009818641928294491
+      ],
+      "share_of_resamples_strategy_ahead": 0.9115
+     },
+     "rolling_3y": {
+      "windows": 466,
+      "share_strategy_ahead": 0.5579399141630901,
+      "worst_relative": -0.05596083793965145,
+      "best_relative": 0.09562946034417164
+     }
+    },
+    "duration_matched": {
+     "cagr_difference": 0.000846743454542942,
+     "active_return_annualised": 0.0012636606761474841,
+     "tracking_error": 0.01879999066755252,
+     "information_ratio": 0.0672160267785917,
+     "probability_information_ratio_above_zero": 0.6673054531859326,
+     "bootstrap": {
+      "cagr_difference_ci95": [
+       -0.005841937135270708,
+       0.007573629409077929
+      ],
+      "share_of_resamples_strategy_ahead": 0.599
+     },
+     "rolling_3y": {
+      "windows": 466,
+      "share_strategy_ahead": 0.5214592274678111,
+      "worst_relative": -0.11049519597994317,
+      "best_relative": 0.10211052923635555
+     }
+    }
+   },
+   "duration_target_years": 3.390693107788225,
+   "carry_positive_share": {
+    "IEF": 0.8163672654690619,
+    "TLT": 0.8143712574850299
+   },
+   "carry_average": {
+    "IEF": 0.013725094522392855,
+    "TLT": 0.013674618223258316
+   },
+   "signal_agreement": {
+    "IEF": 0.640926640926641,
+    "TLT": 0.6280566280566281
+   }
+  }
+ }
+}

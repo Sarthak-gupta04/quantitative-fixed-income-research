@@ -1,58 +1,68 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import type { SiteData, Asset } from "@/lib/site-data";
-import { AnimatedNumber, CHAPTER_LABEL, Chapter, COLOR, CountUp, FUND_NAME, INK, ModeToggle, ThemeToggle, Txt, longDate, monthYear, pct, setMode, spct, useInView, useMode, useMotion, usd, type Copy } from "./ui";
+import { AnimatedNumber, CHAPTER_LABEL, Chapter, COLOR, CountUp, FUND_NAME, INK, ThemeToggle, Txt, longDate, monthYear, pct, spct, useInView, useMode, useMotion, usd, type Copy } from "./ui";
 import { HeroChart } from "./HeroChart";
+import { GlossaryButton } from "./Closing";
 
 const ASSETS: Asset[] = ["SHY", "IEF", "TLT"];
 
-export const NAV = ["bonds", "rule", "race", "crises", "worth", "evidence", "history", "game", "curve", "lab"].map(id => ({ id, label: CHAPTER_LABEL[id] }));
+const navOf = (ids: string[]) => ids.map(id => ({ id, label: CHAPTER_LABEL[id] }));
+export const NAV = navOf(["bonds", "rule", "race", "crises", "worth", "evidence", "history", "game", "curve", "lab"]);
+export const TECHNICAL_NAV = navOf(["rule", "race", "crises", "worth", "evidence", "history", "honesty", "lab"]);
 
-/** Masthead: brand, chapter links with the current one marked, reading progress, detail level and theme. */
-export function TopBar() {
+/**
+ * Masthead: brand, chapter links with the current one marked, reading progress, a link to the
+ * other page (story ↔ technical report) and the theme.
+ */
+export function TopBar({ technical = false, glossary }: { technical?: boolean; glossary: SiteData["copy"]["glossary"] }) {
+  const nav = technical ? TECHNICAL_NAV : NAV;
   const bar = useRef<HTMLSpanElement>(null);
   const [active, setActive] = useState<{ id: string; label: string } | null>(null);
 
   useEffect(() => {
     let raf = 0;
+    let current: string | null = null;
     const update = () => {
       raf = 0;
       const max = document.documentElement.scrollHeight - window.innerHeight;
       if (bar.current) bar.current.style.transform = `scaleX(${max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0})`;
+      // The chapter crossing the middle of the screen is the one being read. Looked up each frame:
+      // chapters are re-rendered as they come into view (Defer), so nodes cannot be kept.
+      const middle = window.innerHeight / 2;
+      const el = Array.from(document.querySelectorAll<HTMLElement>("main section[id]"))
+        .find(s => { const r = s.getBoundingClientRect(); return r.top <= middle && r.bottom > middle; });
+      const id = el?.dataset.chapter ? el.id : null;
+      if (id !== current) {
+        current = id;
+        setActive(el && id ? { id, label: `${el.dataset.chapter} · ${el.dataset.label}` } : null);
+      }
     };
     const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
     update();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
-
-    // The chapter crossing the middle of the screen is the one being read.
-    const sections = Array.from(document.querySelectorAll<HTMLElement>("main section[id]"));
-    const observer = new IntersectionObserver(entries => {
-      for (const e of entries) {
-        if (!e.isIntersecting) continue;
-        const el = e.target as HTMLElement;
-        setActive(el.dataset.chapter ? { id: el.id, label: `${el.dataset.chapter} · ${el.dataset.label}` } : null);
-      }
-    }, { rootMargin: "-45% 0px -54% 0px" });
-    sections.forEach(el => observer.observe(el));
     return () => {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
       if (raf) cancelAnimationFrame(raf);
-      observer.disconnect();
     };
   }, []);
 
   return (
     <header className="topbar">
       <div className="wrap topbar-inner">
-        <a className="brand" href="#top">Bond rule, <em>tested</em></a>
-        <nav aria-label="Chapters" className="topnav">
-          {NAV.map(item => <a key={item.id} href={`#${item.id}`} aria-current={active?.id === item.id ? "true" : undefined}>{item.label}</a>)}
+        <a className="brand" href="#top">Bond rule, <em>tested</em>{technical && <span className="brand-sub">Technical report</span>}</a>
+        <nav aria-label={technical ? "Sections" : "Chapters"} className="topnav">
+          {nav.map(item => <a key={item.id} href={`#${item.id}`} aria-current={active?.id === item.id ? "true" : undefined}>{item.label}</a>)}
         </nav>
         <span className="now-reading" aria-hidden="true">{active?.label ?? ""}</span>
-        <ModeToggle />
+        {technical
+          ? <Link className="page-switch" href="/"><span aria-hidden="true">←</span>The story</Link>
+          : <a className="page-switch" href="/technical"><span className="long">Technical report</span><span className="short">Report</span><span aria-hidden="true"> →</span></a>}
+        <GlossaryButton items={glossary} />
         <ThemeToggle />
       </div>
       <span className="progress" aria-hidden="true"><span ref={bar} /></span>
@@ -60,34 +70,13 @@ export function TopBar() {
   );
 }
 
-/**
- * Says which reading level is on and how to change it. Both versions are in the page and CSS shows
- * one, so an expert link never shows the plain invitation first.
- */
-function LevelNote({ repository }: { repository: string }) {
-  const [copied, setCopied] = useState<string | null>(null);
-  const copyLink = async () => {
-    const url = `${window.location.origin}${window.location.pathname}?mode=expert`;
-    try { await navigator.clipboard.writeText(url); setCopied("Link copied"); }
-    catch { setCopied(url); } // No clipboard access: show the link to copy by hand.
-  };
+/** Under the story's opening: where readers who work in finance find the full detail. */
+function TechnicalNote() {
   return (
-    <>
-      <p className="level-note only-plain">
-        <span className="level-tag">Plain English</span>
-        Written for everyone. <strong>Work in finance?</strong> <button type="button" className="link-button" onClick={() => setMode("expert")}>Switch to Expert</button> for the rule as formulas, exact figures and the statistical tests, without animation.
-      </p>
-      <p className="level-note only-expert">
-        <span className="level-tag">Expert</span>
-        Exact figures, the rule as formulas, statistical tests and open tables; no animation.{" "}
-        <button type="button" className="link-button" onClick={copyLink}>Copy a link to this view</button>
-        {copied && <span className="copied" role="status"> {copied}</span>}
-        <span className="sep" aria-hidden="true">·</span><a href="/research">Research dashboard</a>
-        <span className="sep" aria-hidden="true">·</span><a href="/research-brief" target="_blank" rel="noopener noreferrer">Brief&nbsp;↗</a>
-        <span className="sep" aria-hidden="true">·</span><a href={repository} target="_blank" rel="noopener noreferrer">Code and tests&nbsp;↗</a>
-        <span className="sep" aria-hidden="true">·</span><button type="button" className="link-button" onClick={() => setMode("simple")}>Back to Plain English</button>
-      </p>
-    </>
+    <p className="level-note">
+      <span className="level-tag">Plain English</span>
+      Written for everyone. <strong>Work in finance?</strong> <a href="/technical">Read the technical report</a> for the rule as formulas, exact figures and the statistical tests.
+    </p>
   );
 }
 
@@ -102,7 +91,7 @@ export function Hero({ data }: { data: SiteData }) {
         <div className="hero-deck">
           <div>
             <Txt c={hero.sub} className="hero-sub" />
-            <LevelNote repository={person.repository} />
+            <TechnicalNote />
           </div>
           <p className="byline">By <strong>{person.name}</strong><span>{person.degree}, {person.university}</span><span>Data through {longDate(data.meta.end)}</span></p>
         </div>
@@ -157,7 +146,6 @@ export function Bonds({ data }: { data: SiteData }) {
     }
     let raf = 0;
     let t0: number | null = null;
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     setDemo(true);
     const tick = (now: number) => {
       if (touched.current) { setDemo(false); return; }
@@ -250,7 +238,7 @@ export function Rule({ data }: { data: SiteData }) {
   }, [motion, seen]);
   useEffect(() => {
     if (!auto) return;
-    if (step >= 3) { setAuto(false); return; }
+    if (step >= 3) return; // the last step stays on screen; nothing left to play
     const timer = window.setTimeout(() => setStep(k => k + 1), STEP_MS);
     return () => window.clearTimeout(timer);
   }, [auto, step]);
@@ -275,7 +263,7 @@ export function Rule({ data }: { data: SiteData }) {
           <div className="table-scroll flat"><table className="decision">
             <thead><tr><th scope="col">Fund</th><th scope="col">Trend</th><th scope="col">Allowed?</th><th scope="col">Jumpiness</th><th scope="col">Money</th></tr></thead>
             <tbody>
-              {ASSETS.map((a, i) => (
+              {ASSETS.map(a => (
                 <tr key={a}>
                   <th scope="row"><span className="dot" style={{ background: COLOR[a] }} />{FUND_NAME[a]} <small>{a}</small></th>
                   <td className={step >= 0 ? "on" : ""}>{L.momentum[a] > 0 ? "▲ rising" : "▼ falling"}{mode === "expert" && <small> {spct(L.momentum[a], 2)}</small>}</td>

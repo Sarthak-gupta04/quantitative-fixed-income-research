@@ -1,63 +1,99 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import dynamic from "next/dynamic";
+import { LIVE_EVENT } from "./Defer";
+import type { FigureSpec } from "./LineFigure";
 
 export type Copy = { simple: string; expert: string };
 export type Mode = "simple" | "expert";
 
 // ---------------------------------------------------------------------------
-// Reading level. Two ways to read the same page:
-//   Plain English: everyday words, and charts that draw, count and demo themselves.
-//   Expert: exact figures, methods and tests, open tables, and no motion at all.
-// The level lives on <html data-mode>, set before the first paint by the head
-// script (from ?mode= or the saved choice), so CSS-switched copy never flashes.
+// Reading level. The site has two pages for two readers:
+//   / (the story): everyday words, and charts that draw, count and demo themselves.
+//   /technical (the report): exact figures, methods and tests, open tables, and no motion.
+// The page sets the level with <ModeProvider>, so the server renders the right version of every
+// passage. <html data-mode> mirrors it (set before the first paint by the head script) for the
+// CSS that switches motion and the .only-plain / .only-expert blocks.
 // ---------------------------------------------------------------------------
-const MODE_EVENT = "qfi-mode";
-const readMode = (): Mode => (document.documentElement.dataset.mode === "expert" ? "expert" : "simple");
-const subscribeMode = (onChange: () => void) => {
-  window.addEventListener(MODE_EVENT, onChange);
-  return () => window.removeEventListener(MODE_EVENT, onChange);
-};
-let flashTimer = 0;
+type Level = { mode: Mode; numbers?: Record<string, string>; titles?: Record<string, string> };
+const LevelContext = createContext<Level>({ mode: "simple" });
 
-/** The block being read: the element under the reading line, lifted to a figure or section that will not itself swap out. */
-function readingAnchor() {
-  const hit = document.elementFromPoint(window.innerWidth / 2, Math.min(160, window.innerHeight / 3));
-  return hit?.closest<HTMLElement>(".panel, .card, .chapter-head, .guess, .hero-figure, .proof, .steps, .limits, .findings, section") ?? null;
+/**
+ * Puts a chapter at the top of the screen and keeps it there for a moment. Chapters off screen are
+ * not laid out until they are near (content-visibility on .chapter) and are rebuilt as they come
+ * into view (Defer), so the chapters above a target change height just after a jump. Each frame
+ * for 1.2 s the target is put back if it has moved, until the reader scrolls, touches or presses a key.
+ */
+function settleOn(id: string) {
+  let raf = 0;
+  let done = false;
+  const stop = () => {
+    done = true;
+    cancelAnimationFrame(raf);
+    window.removeEventListener("wheel", stop);
+    window.removeEventListener("touchstart", stop);
+    window.removeEventListener("keydown", stop);
+  };
+  window.addEventListener("wheel", stop, { passive: true });
+  window.addEventListener("touchstart", stop, { passive: true });
+  window.addEventListener("keydown", stop);
+  const place = () => {
+    const el = document.getElementById(id);
+    if (!el) return null;
+    el.scrollIntoView({ block: "start", behavior: "instant" });
+    return el.getBoundingClientRect().top;
+  };
+  let want = place();
+  const until = performance.now() + 1200;
+  const check = (now: number) => {
+    if (done) return;
+    const el = document.getElementById(id);
+    if (el && want != null && Math.abs(el.getBoundingClientRect().top - want) > 1) want = place();
+    if (now < until) raf = requestAnimationFrame(check);
+    else stop();
+  };
+  raf = requestAnimationFrame(check);
+  return stop;
 }
 
-export function setMode(next: Mode) {
-  const root = document.documentElement;
-  if (readMode() === next) return;
-  // Text above the reader changes length (and tables open in Expert); keep what is being read in place.
-  const anchor = readingAnchor();
-  const before = anchor?.getBoundingClientRect().top ?? 0;
-  root.dataset.mode = next;
-  try { window.localStorage.setItem("qfi-mode", next); } catch { /* storage unavailable */ }
-  // Mark the passages that changed for a moment, so the reader sees what the switch did.
-  root.setAttribute("data-flash", "");
-  window.clearTimeout(flashTimer);
-  flashTimer = window.setTimeout(() => root.removeAttribute("data-flash"), 2200);
-  window.dispatchEvent(new Event(MODE_EVENT));
-  if (anchor) {
-    requestAnimationFrame(() => requestAnimationFrame(() => {
-      const delta = anchor.getBoundingClientRect().top - before;
-      if (Math.abs(delta) > 1) window.scrollBy({ top: delta, behavior: "instant" });
-    }));
-  }
+export function ModeProvider({ mode, numbers, titles, children }: Level & { children: ReactNode }) {
+  useEffect(() => { document.documentElement.dataset.mode = mode; }, [mode]);
+  useEffect(() => {
+    // Arriving from a "Go deeper" link (/technical#worth): settle on the target (see settleOn).
+    const id = window.location.hash ? decodeURIComponent(window.location.hash.slice(1)) : "";
+    const stopFirst = id && document.getElementById(id) ? settleOn(id) : () => {};
+    // Links within the page (the top bar, the report's contents) jump the same way, not by the
+    // browser's smooth scroll, which aims at where the target was before the chapters it passes
+    // were drawn.
+    let stop = () => {};
+    const onClick = (e: MouseEvent) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const link = (e.target as Element | null)?.closest?.<HTMLAnchorElement>('a[href^="#"]');
+      const to = link ? decodeURIComponent(link.getAttribute("href")!.slice(1)) : "";
+      if (!to || !document.getElementById(to)) return;
+      e.preventDefault();
+      if (window.location.hash !== `#${to}`) window.history.pushState(null, "", `#${to}`);
+      stop();
+      stop = settleOn(to);
+    };
+    // Back and Forward between chapters: the saved scroll position predates chapters drawn since.
+    const onPop = () => {
+      const to = decodeURIComponent(window.location.hash.slice(1));
+      if (!to || !document.getElementById(to)) return;
+      stop();
+      stop = settleOn(to);
+    };
+    document.addEventListener("click", onClick);
+    window.addEventListener("popstate", onPop);
+    return () => { stopFirst(); stop(); document.removeEventListener("click", onClick); window.removeEventListener("popstate", onPop); };
+  }, []);
+  return <LevelContext.Provider value={{ mode, numbers, titles }}>{children}</LevelContext.Provider>;
 }
 
-export const useMode = (): Mode => useSyncExternalStore(subscribeMode, readMode, () => "simple");
+export const useMode = (): Mode => useContext(LevelContext).mode;
 
-export function ModeToggle() {
-  const mode = useMode();
-  return (
-    <div className="mode-toggle" role="group" aria-label="Reading level">
-      <button type="button" aria-pressed={mode === "simple"} onClick={() => setMode("simple")} title="Everyday words, with charts that move">Plain<span className="long"> English</span></button>
-      <button type="button" aria-pressed={mode === "expert"} onClick={() => setMode("expert")} title="Exact figures, methods and tests, without animation">Expert</button>
-    </div>
-  );
-}
+/** Where each story chapter continues in the technical report. Chapters not listed have no technical version. */
 
 export { ThemeToggle } from "../ThemeToggle";
 
@@ -84,13 +120,6 @@ export function MotionLayer() {
   useEffect(() => {
     const root = document.documentElement;
     if (!motion) { root.classList.remove("reveal-on"); return; }
-    const targets = Array.from(document.querySelectorAll<HTMLElement>(REVEAL));
-    const fold = window.innerHeight * 0.92;
-    targets.forEach(el => {
-      el.setAttribute("data-reveal", "");
-      if (el.getBoundingClientRect().top < fold) el.classList.add("is-in");
-    });
-    root.classList.add("reveal-on");
     const observer = new IntersectionObserver(entries => {
       let k = 0;
       for (const e of entries) {
@@ -101,8 +130,28 @@ export function MotionLayer() {
         observer.unobserve(el);
       }
     }, { rootMargin: "0px 0px -6% 0px", threshold: 0.06 });
-    targets.filter(el => !el.classList.contains("is-in")).forEach(el => observer.observe(el));
-    return () => observer.disconnect();
+    // What is on screen (or above it) shows at once; the rest fades up on arrival. Chapters are
+    // rendered again when they come near (Defer), so each is enrolled once more when it does.
+    // Measured chapter by chapter: reading the position of anything inside a chapter that is off
+    // screen would force the browser to lay out content it skips (content-visibility on .chapter).
+    const enrol = (scope: ParentNode) => {
+      const fold = window.innerHeight * 0.92;
+      const chapters = scope instanceof HTMLElement && scope.matches(".chapter") ? [scope] : Array.from(scope.querySelectorAll<HTMLElement>(".chapter"));
+      const groups: HTMLElement[][] = chapters.map(c => Array.from(c.querySelectorAll<HTMLElement>(REVEAL)));
+      groups.forEach((targets, i) => {
+        const below = chapters[i].getBoundingClientRect().top >= fold;
+        targets.forEach(el => {
+          el.setAttribute("data-reveal", "");
+          if (!below && el.getBoundingClientRect().top < fold) el.classList.add("is-in");
+          else observer.observe(el);
+        });
+      });
+    };
+    enrol(document);
+    root.classList.add("reveal-on");
+    const onLive = (e: Event) => enrol(e.target as HTMLElement);  // the Defer wrapper of one chapter
+    document.addEventListener(LIVE_EVENT, onLive);
+    return () => { observer.disconnect(); document.removeEventListener(LIVE_EVENT, onLive); };
   }, [motion]);
   return null;
 }
@@ -136,6 +185,13 @@ export function useInView<T extends Element>(threshold = 0.35, rootMargin = "0px
 export function NearView({ children }: { children: ReactNode }) {
   const [ref, near] = useInView<HTMLDivElement>(0, "600px 0px");
   return <div ref={ref} style={{ width: "100%", height: "100%" }}>{near ? children : null}</div>;
+}
+
+const LineFigure = dynamic(() => import("./LineFigure"), { ssr: false, loading: () => null });
+
+/** A line chart (see LineFigure). The chart library loads with the first one to near the screen. */
+export function Figure({ spec }: { spec: FigureSpec }) {
+  return <NearView><LineFigure spec={spec} /></NearView>;
 }
 
 /** 0 → 1 over `duration` ms once `run` turns true (ease-out). Jumps to 1 when motion is off. */
@@ -232,13 +288,9 @@ export function useSize<T extends HTMLElement>() {
   return [ref, size] as const;
 }
 
-/**
- * Renders both versions of a piece of copy; CSS shows the one for the current reading level.
- * Because the level is on <html> before the first paint, an expert link never flashes plain text.
- */
+/** Renders the version of a piece of copy for this page's reading level. */
 export function Txt({ c, as: Tag = "p", className }: { c: Copy; as?: "p" | "span" | "h1" | "h2" | "h3" | "li"; className?: string }) {
-  if (c.simple === c.expert) return <Tag className={className}>{c.simple}</Tag>;
-  return <Tag className={className}><span className="v-simple">{c.simple}</span><span className="v-expert">{c.expert}</span></Tag>;
+  return <Tag className={className}>{c[useMode()]}</Tag>;
 }
 
 // ---------------------------------------------------------------------------
@@ -301,15 +353,39 @@ export const CHAPTER_LABEL: Record<string, string> = {
   evidence: "Luck or skill?", history: "Since 1962", game: "Play", curve: "Yield curve", lab: "Lab", now: "Today", research: "Research", sources: "Sources",
 };
 
+/** What the technical report adds to each story chapter: the text of its "go deeper" link. */
+const DEEPER: Record<string, string> = {
+  bonds: "the three funds' durations and rate sensitivity",
+  rule: "the rule as formulas, and how look-ahead is ruled out",
+  race: "full results net of costs, with Sharpe ratios",
+  crises: "exact dates, yield moves and holdings in each episode",
+  worth: "bootstrap intervals, and the carry and duration tests",
+  honesty: "inflation, Sharpe and the calendar-year record",
+  evidence: "Deflated Sharpe, the overfitting test, every trading day and every setting",
+  history: "rate eras, the six rate shocks, duration and trading costs",
+  now: "exact weights and the live record month by month",
+  lab: "how the browser engine is checked against the research code",
+};
+
 export function Chapter({ id, n, title, children }: { id: string; n?: string; title: string; children: ReactNode }) {
+  const { mode, numbers, titles } = useContext(LevelContext);
+  const number = numbers ? numbers[id] : n;
+  const heading = titles?.[id] ?? title;
+  // In the story, a chapter that the technical report covers ends with a link to its version there.
+  const deeper = mode === "simple" ? DEEPER[id] : undefined;
   return (
-    <section id={id} className="chapter" aria-labelledby={`${id}-title`} data-chapter={n} data-label={CHAPTER_LABEL[id] ?? title}>
+    <section id={id} className="chapter" aria-labelledby={`${id}-title`} data-chapter={number} data-label={CHAPTER_LABEL[id] ?? heading}>
       <div className="wrap">
         <header className="chapter-head">
-          <p className="kicker">{n && <span className="chapter-n">{n}</span>}<span>{CHAPTER_LABEL[id] ?? ""}</span></p>
-          <h2 id={`${id}-title`}>{title}</h2>
+          <p className="kicker">{number && <span className="chapter-n">{number}</span>}<span>{CHAPTER_LABEL[id] ?? ""}</span></p>
+          <h2 id={`${id}-title`}>{heading}</h2>
         </header>
         {children}
+        {deeper && (
+          <p className="deeper">
+            <a href={`/technical#${id}`}><span className="deeper-tag">In the technical report</span>{deeper}{"\u00a0"}<span aria-hidden="true">→</span></a>
+          </p>
+        )}
       </div>
     </section>
   );

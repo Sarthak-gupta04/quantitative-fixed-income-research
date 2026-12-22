@@ -11,7 +11,8 @@ const context = buildContext({
   holdout: read("holdout_analysis.json"), researcherView: read("researcher_view.json"), sensitivity: read("sensitivity.json"),
   alternatives: read("site/alternatives.json"), timing: read("site/timing.json"),
   longHistory: read("site/long_history.json"), settingsMap: read("site/settings_map.json"),
+  carry: read("site/carry.json"), trackRecord: read("site/track_record.json"),
   rebalanceCount: read("rebalance_log.json").length, startDollars: read("site/growth.json").meta.start_dollars,
 });
-const { claims, ...copy } = site;
+const { claims: _claims, ...copy } = site; // eslint-disable-line @typescript-eslint/no-unused-vars
 writeFileSync(process.argv[2], JSON.stringify({ rendered: renderAll(copy, context), context }));

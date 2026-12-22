@@ -44,6 +44,12 @@ export function HeroChart({ data }: { data: SiteData }) {
   const started = useRef(false);
   const frame = useRef<number | null>(null);
 
+  const w = size?.width ?? 0, h = size?.height ?? 0;
+  const narrow = w < 560;
+  const M = { t: 30, r: narrow ? 104 : 168, b: 30, l: narrow ? 40 : 48 };
+  // A box narrower than the margins (0 wide before layout, or while hidden) has no plot area: wait.
+  const drawable = !!size && w > M.l + M.r + 40 && h > M.t + M.b + 40;
+
   // Draw once, the first time at least a third of the chart is on screen.
   const [seen, setSeen] = useState(false);
   useEffect(() => {
@@ -55,7 +61,7 @@ export function HeroChart({ data }: { data: SiteData }) {
   }, [box]);
 
   useEffect(() => {
-    if (!size || !seen) return;
+    if (!drawable || !seen) return;
     if (!motion) {
       // Expert mode and reduced motion: the finished chart, at once (also ends a draw in progress).
       if (frame.current) cancelAnimationFrame(frame.current);
@@ -74,26 +80,23 @@ export function HeroChart({ data }: { data: SiteData }) {
       if (t < 1) frame.current = requestAnimationFrame(tick);
     };
     frame.current = requestAnimationFrame(tick);
-  }, [size, seen, motion]);
+  }, [drawable, seen, motion]);
   useEffect(() => () => { if (frame.current) cancelAnimationFrame(frame.current); }, []);
 
   const finish = () => { if (frame.current) cancelAnimationFrame(frame.current); setProgress(1); };
 
-  const w = size?.width ?? 0, h = size?.height ?? 0;
-  const narrow = w < 560;
-  const M = { t: 30, r: narrow ? 104 : 168, b: 30, l: narrow ? 40 : 48 };
   const lo = Math.floor(Math.min(...KEYS.flatMap(k => values[k])) / 1000) * 1000;
   const hi = Math.ceil(Math.max(...KEYS.flatMap(k => values[k])) / 2000) * 2000;
   const x = (i: number) => M.l + (i / (n - 1)) * (w - M.l - M.r);
   const y = (v: number) => M.t + (1 - (v - lo) / (hi - lo)) * (h - M.t - M.b);
   const paths = useMemo(() => {
-    if (!size) return null;
+    if (!drawable) return null;
     return Object.fromEntries(KEYS.map(k => [k, values[k].map((v, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join("")])) as Record<Key, string>;
     // x and y depend only on size and the data.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [size, values]);
+  }, [drawable, size, values]);
 
-  if (!size || !paths) return <div className="hero-chart" ref={box} aria-hidden="true" />;
+  if (!drawable || !paths) return <div className="hero-chart" ref={box} aria-hidden="true" />;
 
   const head = progress * (n - 1);
   const at = (k: Key, idx: number) => { const a = Math.floor(idx), b = Math.min(n - 1, a + 1), f = idx - a; return values[k][a] * (1 - f) + values[k][b] * f; };
@@ -134,12 +137,12 @@ export function HeroChart({ data }: { data: SiteData }) {
           <clipPath id="hero-reveal"><rect x={0} y={0} width={Math.max(0, x(head) + 2)} height={h} /></clipPath>
         </defs>
 
-        {/* 2022, the worst year for U.S. bonds on record */}
+        {/* 2022: the bond crash */}
         <g className={`hero-2022${show22 ? " on" : ""}`}>
           <rect x={x(i22a)} y={M.t - 8} width={x(i22b) - x(i22a)} height={h - M.t - M.b + 8} className="band" />
           <text x={(x(i22a) + x(i22b)) / 2} y={M.t - 14} textAnchor="middle" className="band-label">2022</text>
           {!narrow && <>
-            <text x={x(i22a) - 10} y={noteY} textAnchor="end" className="note strong">2022, the worst year for U.S. bonds on record</text>
+            <text x={x(i22a) - 10} y={noteY} textAnchor="end" className="note strong">2022: the bond crash</text>
             <text x={x(i22a) - 10} y={noteY + 17} textAnchor="end" className="note">{`Bond market ${spct(ep2022.returns.agg, 1)} · the rule ${spct(ep2022.returns.strategy, 1)}`}</text>
           </>}
         </g>
